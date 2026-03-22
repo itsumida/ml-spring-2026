@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EBA3530 Lectures 10 &amp; 11 — Visual Summary</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  :root {
+    --bg: #0f0f13;
+    --surface: #1a1a24;
+    --surface2: #22223a;
+    --border: #2d2d4a;
+    --text: #e4e4ef;
+    --text-muted: #8888a8;
+    --accent: #6c63ff;
+    --accent-light: #8b83ff;
+    --green: #22c55e;
+    --green-bg: rgba(34,197,94,0.1);
+    --red: #ef4444;
+    --red-bg: rgba(239,68,68,0.1);
+    --orange: #f59e0b;
+    --orange-bg: rgba(245,158,11,0.1);
+    --blue: #3b82f6;
+    --blue-bg: rgba(59,130,246,0.1);
+    --pink: #ec4899;
+    --pink-bg: rgba(236,72,153,0.1);
+    --cyan: #06b6d4;
+    --cyan-bg: rgba(6,182,212,0.1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    text-align: center;
+    padding: 4rem 2rem;
+    margin-bottom: 3rem;
+    background: linear-gradient(135deg, #1e1b4b, #312e81, #1e1b4b);
+    border-radius: 24px;
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 40%, rgba(108,99,255,0.15), transparent 60%),
+                radial-gradient(circle at 70% 60%, rgba(236,72,153,0.1), transparent 60%);
+  }
+  .hero * { position: relative; }
+  .hero h1 {
+    font-size: 2.8rem;
+    font-weight: 900;
+    letter-spacing: -1px;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(135deg, #fff, #c7d2fe);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero .subtitle {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+  }
+  .hero .tag {
+    display: inline-block;
+    background: rgba(108,99,255,0.2);
+    border: 1px solid rgba(108,99,255,0.3);
+    padding: 0.35rem 1rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    color: var(--accent-light);
+    font-weight: 600;
+  }
+
+  /* ── Exam Alert ── */
+  .exam-alert {
+    background: linear-gradient(135deg, rgba(245,158,11,0.08), rgba(239,68,68,0.06));
+    border: 1px solid rgba(245,158,11,0.25);
+    border-radius: 16px;
+    padding: 1.5rem 2rem;
+    margin-bottom: 3rem;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+  .exam-alert .icon { font-size: 1.6rem; flex-shrink: 0; margin-top: 2px; }
+  .exam-alert h3 { color: var(--orange); font-size: 1rem; margin-bottom: 0.3rem; }
+  .exam-alert p { font-size: 0.9rem; color: var(--text-muted); }
+  .exam-alert ul { font-size: 0.88rem; color: var(--text-muted); margin-top: 0.4rem; padding-left: 1.2rem; }
+  .exam-alert li { margin-bottom: 0.2rem; }
+
+  /* ── Section ── */
+  .section {
+    margin-bottom: 3rem;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+  .section-num {
+    width: 40px; height: 40px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .section-header h2 {
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+
+  /* ── Cards ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.8rem;
+    margin-bottom: 1.25rem;
+  }
+  .card h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+  }
+  .card p, .card li {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+  }
+  .card ul { padding-left: 1.2rem; }
+  .card li { margin-bottom: 0.3rem; }
+
+  /* ── Visual Diagrams ── */
+  .diagram {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin: 1rem 0;
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    overflow-x: auto;
+  }
+
+  /* ── Compare Grid ── */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+  @media (max-width: 700px) {
+    .compare-grid { grid-template-columns: 1fr; }
+  }
+  .compare-card {
+    border-radius: 16px;
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+  }
+  .compare-card h4 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .compare-card p, .compare-card li {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.75;
+  }
+  .compare-card ul { padding-left: 1.1rem; }
+
+  /* Color Variants */
+  .green-card { background: var(--green-bg); border-color: rgba(34,197,94,0.2); }
+  .green-card h4 { color: var(--green); }
+  .red-card { background: var(--red-bg); border-color: rgba(239,68,68,0.2); }
+  .red-card h4 { color: var(--red); }
+  .blue-card { background: var(--blue-bg); border-color: rgba(59,130,246,0.2); }
+  .blue-card h4 { color: var(--blue); }
+  .pink-card { background: var(--pink-bg); border-color: rgba(236,72,153,0.2); }
+  .pink-card h4 { color: var(--pink); }
+  .orange-card { background: var(--orange-bg); border-color: rgba(245,158,11,0.2); }
+  .orange-card h4 { color: var(--orange); }
+  .cyan-card { background: var(--cyan-bg); border-color: rgba(6,182,212,0.2); }
+  .cyan-card h4 { color: var(--cyan); }
+
+  /* ── Formula Box ── */
+  .formula {
+    background: var(--surface2);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 10px 10px 0;
+    padding: 1.2rem 1.5rem;
+    margin: 1rem 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.92rem;
+    color: var(--accent-light);
+    overflow-x: auto;
+  }
+  .formula .label {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+  }
+
+  /* ── Pipeline ── */
+  .pipeline {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 1rem 0;
+  }
+  .pipe-step {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 0.7rem 1.1rem;
+    border-radius: 10px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .pipe-arrow {
+    color: var(--accent);
+    font-size: 1.2rem;
+    padding: 0 0.3rem;
+    font-weight: 700;
+  }
+
+  /* ── Table ── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.88rem;
+  }
+  th {
+    background: var(--surface2);
+    color: var(--accent-light);
+    padding: 0.75rem 1rem;
+    text-align: left;
+    font-weight: 600;
+    border-bottom: 2px solid var(--border);
+  }
+  td {
+    padding: 0.65rem 1rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+  tr:hover td { background: rgba(108,99,255,0.04); }
+
+  /* ── SVG Diagrams ── */
+  svg text { font-family: 'Inter', sans-serif; }
+
+  /* ── Key Takeaway ── */
+  .takeaway {
+    background: linear-gradient(135deg, rgba(108,99,255,0.08), rgba(59,130,246,0.06));
+    border: 1px solid rgba(108,99,255,0.2);
+    border-radius: 14px;
+    padding: 1.3rem 1.6rem;
+    margin: 1rem 0;
+  }
+  .takeaway strong { color: var(--accent-light); }
+  .takeaway p { font-size: 0.9rem; color: var(--text-muted); }
+
+  /* ── Spacing helpers ── */
+  .mt { margin-top: 1rem; }
+  .mb { margin-bottom: 1rem; }
+
+  /* ── Three-col grid ── */
+  .three-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+  @media (max-width: 800px) {
+    .three-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ── Inline highlight ── */
+  .hl {
+    background: rgba(108,99,255,0.15);
+    padding: 0.15rem 0.5rem;
+    border-radius: 5px;
+    font-weight: 600;
+    color: var(--accent-light);
+    font-size: 0.88rem;
+  }
+
+  /* ── Footer ── */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    border-top: 1px solid var(--border);
+    margin-top: 2rem;
+  }
+</style>
+</head>
+<body>
+
+<!-- ════════════════ HERO ════════════════ -->
+<div class="hero">
+  <h1>Machine Learning &mdash; Lectures 10 &amp; 11</h1>
+  <p class="subtitle">EBA3530 &middot; BI Norwegian Business School &middot; Spring 2026</p>
+  <span class="tag">Perceptron, Neural Networks &amp; Backpropagation</span>
+</div>
+
+<!-- ════════════════ EXAM ALERT ════════════════ -->
+<div class="exam-alert">
+  <span class="icon">&#9888;&#65039;</span>
+  <div>
+    <h3>What the Exam Tests from Lectures 10 &amp; 11</h3>
+    <p>Based on past exams (2023&ndash;2025), these topics appear heavily:</p>
+    <ul>
+      <li><strong>Perceptron update rule</strong> &mdash; manual step-by-step weight updates given data points and targets</li>
+      <li><strong>XOR problem</strong> &mdash; explain why a single perceptron fails, draw/describe the two-layer solution</li>
+      <li><strong>Parameter counting</strong> &mdash; compute total weights in a network given D, M, K</li>
+      <li><strong>Backpropagation derivation</strong> &mdash; compute output deltas, hidden deltas, weight gradients by hand</li>
+      <li><strong>Loss function selection</strong> &mdash; which loss + activation for regression vs. binary vs. multiclass</li>
+      <li><strong>Forward pass computation</strong> &mdash; given weights, compute all activations and outputs numerically</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- ═══════ PART I: LECTURE 10 — PERCEPTRON ═══════ -->
+<!-- ══════════════════════════════════════════════ -->
+
+<div class="card" style="background: linear-gradient(135deg, rgba(59,130,246,0.08), rgba(108,99,255,0.06)); border-color: rgba(59,130,246,0.3); text-align:center; padding:1.2rem;">
+  <h3 style="color:var(--blue); font-size:1.3rem; margin-bottom:0.2rem;">PART I &mdash; Lecture 10: Perceptron &amp; Neural Networks</h3>
+  <p style="font-size:0.85rem;">From single linear classifiers to universal function approximators</p>
+</div>
+
+<!-- ════════════════ SECTION 1: PERCEPTRON ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--blue-bg);color:var(--blue);">1</div>
+    <h2>The Perceptron</h2>
+  </div>
+
+  <div class="card">
+    <h3>History &amp; Core Idea</h3>
+    <p>Introduced by <strong>Frank Rosenblatt (1962)</strong>, the perceptron is the simplest neural network &mdash; a single neuron that makes binary decisions. It is a <strong>linear classifier</strong> that separates two classes with a hyperplane.</p>
+
+    <div class="formula">
+      <div class="label">Perceptron Discriminant Function</div>
+      y(x) = f(w<sup>T</sup> &phi;(x))
+    </div>
+
+    <p>Where <span class="hl">f</span> is the <strong>step activation function</strong>:</p>
+
+    <div class="formula">
+      <div class="label">Step Activation</div>
+      f(a) = +1 &nbsp; if a &ge; 0<br>
+      f(a) = &minus;1 &nbsp; if a &lt; 0
+    </div>
+
+    <div class="compare-grid mt">
+      <div class="compare-card blue-card">
+        <h4>Target Coding</h4>
+        <p>Uses <span class="hl">t &isin; {&minus;1, +1}</span> (not 0/1). This is crucial for the update rule to work correctly.</p>
+      </div>
+      <div class="compare-card cyan-card">
+        <h4>Correct Classification</h4>
+        <p>Pattern x<sub>n</sub> is correctly classified when:<br>
+        <span class="hl">w<sup>T</sup>&phi;(x<sub>n</sub>) &middot; t<sub>n</sub> &gt; 0</span><br>
+        This elegant product is positive iff sign matches target.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 2: PERCEPTRON CRITERION ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--green-bg);color:var(--green);">2</div>
+    <h2>Perceptron Criterion</h2>
+  </div>
+
+  <div class="card">
+    <h3>Error Function</h3>
+    <p>We define the <strong>perceptron criterion</strong> as a loss that sums over <em>misclassified</em> points only:</p>
+
+    <div class="formula">
+      <div class="label">Perceptron Criterion</div>
+      E<sub>P</sub>(w) = &minus; &sum;<sub>n &isin; M</sub> w<sup>T</sup>&phi;<sub>n</sub> t<sub>n</sub>
+    </div>
+
+    <p>Where <span class="hl">M</span> is the set of all misclassified patterns.</p>
+
+    <div class="takeaway">
+      <p><strong>Key Properties:</strong></p>
+      <ul style="margin-top:0.5rem;padding-left:1.2rem;">
+        <li style="color:var(--text-muted);font-size:0.9rem;">E<sub>P</sub>(w) &ge; 0 always (non-negative)</li>
+        <li style="color:var(--text-muted);font-size:0.9rem;">E<sub>P</sub>(w) = 0 if and only if <strong>all patterns are correctly classified</strong></li>
+        <li style="color:var(--text-muted);font-size:0.9rem;">The loss is <strong>piecewise linear</strong> in w (not differentiable everywhere, but gradient exists almost everywhere)</li>
+        <li style="color:var(--text-muted);font-size:0.9rem;">Minimizing E<sub>P</sub> is equivalent to reducing misclassifications</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 3: SGD FOR PERCEPTRON ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--pink-bg);color:var(--pink);">3</div>
+    <h2>SGD for the Perceptron</h2>
+  </div>
+
+  <div class="card">
+    <h3>Stochastic Gradient Descent Update Rule</h3>
+    <p>Taking the gradient of E<sub>P</sub> with respect to w and applying SGD (one misclassified point at a time):</p>
+
+    <div class="formula">
+      <div class="label">Gradient</div>
+      &nabla;E<sub>P</sub>(w) = &minus;&phi;<sub>n</sub> t<sub>n</sub> &nbsp;&nbsp; (for a single misclassified point n)
+    </div>
+
+    <div class="formula">
+      <div class="label">Perceptron Update Rule</div>
+      w<sup>(&tau;+1)</sup> = w<sup>(&tau;)</sup> + &eta; &middot; &phi;<sub>n</sub> &middot; t<sub>n</sub>
+    </div>
+
+    <div class="takeaway">
+      <p><strong>Intuition:</strong> When we misclassify point n, we nudge the weight vector <em>towards</em> the correct side. Since &phi;<sub>n</sub>t<sub>n</sub> points in the right direction, adding it to w corrects the boundary. We can set <span class="hl">&eta; = 1</span> without loss of generality (scaling w doesn't change the decision boundary for a step function).</p>
+    </div>
+
+    <div class="pipeline mt">
+      <div class="pipe-step" style="border-color:var(--pink);color:var(--pink);">Initialize<br>w = 0</div>
+      <span class="pipe-arrow">&rarr;</span>
+      <div class="pipe-step" style="border-color:var(--blue);color:var(--blue);">Pick<br>misclassified n</div>
+      <span class="pipe-arrow">&rarr;</span>
+      <div class="pipe-step" style="border-color:var(--green);color:var(--green);">Update<br>w += &phi;<sub>n</sub>t<sub>n</sub></div>
+      <span class="pipe-arrow">&rarr;</span>
+      <div class="pipe-step" style="border-color:var(--orange);color:var(--orange);">Repeat until<br>no errors</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 4: CONVERGENCE ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--orange-bg);color:var(--orange);">4</div>
+    <h2>Perceptron Convergence Theorem</h2>
+  </div>
+
+  <div class="card">
+    <h3>Guarantee &amp; Limitations</h3>
+
+    <div class="compare-grid">
+      <div class="compare-card green-card">
+        <h4>The Theorem</h4>
+        <p>If the training set is <strong>linearly separable</strong>, the perceptron learning algorithm is guaranteed to find a solution (all points correctly classified) in a <strong>finite number of steps</strong>.</p>
+      </div>
+      <div class="compare-card red-card">
+        <h4>Three Critical Limitations</h4>
+        <ul>
+          <li><strong>Oscillates forever</strong> if data is NOT linearly separable (never converges)</li>
+          <li><strong>No probabilistic output</strong> &mdash; only gives hard +1/&minus;1, no confidence measure</li>
+          <li><strong>Fixed basis functions</strong> &phi;(x) &mdash; cannot learn new features, only adjusts the linear boundary in feature space</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="takeaway">
+      <p><strong>Exam insight:</strong> When asked "why did we move beyond the perceptron?", cite all three limitations. The third one &mdash; fixed basis functions &mdash; directly motivates neural networks with <em>learned</em> hidden representations.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 5: XOR PROBLEM ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--red-bg);color:var(--red);">5</div>
+    <h2>The XOR Problem</h2>
+  </div>
+
+  <div class="card">
+    <h3>Why a Single Perceptron Fails</h3>
+    <p>The XOR (exclusive or) function is the classic example of a problem that is <strong>not linearly separable</strong>. No single straight line can separate the two classes.</p>
+
+    <table>
+      <thead><tr><th>x<sub>1</sub></th><th>x<sub>2</sub></th><th>XOR Output</th></tr></thead>
+      <tbody>
+        <tr><td>0</td><td>0</td><td style="color:var(--red);">0 (class &minus;1)</td></tr>
+        <tr><td>0</td><td>1</td><td style="color:var(--green);">1 (class +1)</td></tr>
+        <tr><td>1</td><td>0</td><td style="color:var(--green);">1 (class +1)</td></tr>
+        <tr><td>1</td><td>1</td><td style="color:var(--red);">0 (class &minus;1)</td></tr>
+      </tbody>
+    </table>
+
+    <!-- SVG: XOR visualization -->
+    <div class="diagram">
+      <svg width="700" height="280" viewBox="0 0 700 280">
+        <!-- Left: XOR input space (not separable) -->
+        <text x="120" y="20" fill="#ef4444" font-size="14" font-weight="700" text-anchor="middle">Input Space (NOT separable)</text>
+        <!-- Axes -->
+        <line x1="30" y1="250" x2="230" y2="250" stroke="#444" stroke-width="1.5"/>
+        <line x1="30" y1="250" x2="30" y2="50" stroke="#444" stroke-width="1.5"/>
+        <text x="235" y="255" fill="#888" font-size="12">x&#8321;</text>
+        <text x="15" y="48" fill="#888" font-size="12">x&#8322;</text>
+        <!-- Grid labels -->
+        <text x="70" y="268" fill="#666" font-size="11">0</text>
+        <text x="190" y="268" fill="#666" font-size="11">1</text>
+        <text x="10" y="240" fill="#666" font-size="11">0</text>
+        <text x="10" y="100" fill="#666" font-size="11">1</text>
+        <!-- Points -->
+        <circle cx="80" cy="230" r="12" fill="#ef4444" opacity="0.9"/>
+        <text x="80" y="235" fill="white" font-size="10" font-weight="700" text-anchor="middle">0,0</text>
+        <circle cx="200" cy="90" r="12" fill="#ef4444" opacity="0.9"/>
+        <text x="200" y="95" fill="white" font-size="10" font-weight="700" text-anchor="middle">1,1</text>
+        <circle cx="200" cy="230" r="12" fill="#22c55e" opacity="0.9"/>
+        <text x="200" y="235" fill="white" font-size="10" font-weight="700" text-anchor="middle">1,0</text>
+        <circle cx="80" cy="90" r="12" fill="#22c55e" opacity="0.9"/>
+        <text x="80" y="95" fill="white" font-size="10" font-weight="700" text-anchor="middle">0,1</text>
+        <!-- No line works -->
+        <line x1="40" y1="170" x2="220" y2="130" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="6,4" opacity="0.6"/>
+        <text x="130" y="180" fill="#f59e0b" font-size="11" font-weight="600" text-anchor="middle">No single line works!</text>
+
+        <!-- Arrow -->
+        <text x="270" y="165" fill="#6c63ff" font-size="28" font-weight="700">&rarr;</text>
+        <text x="270" y="190" fill="#888" font-size="10">2-layer</text>
+        <text x="270" y="203" fill="#888" font-size="10">network</text>
+
+        <!-- Right: Feature space (separable) -->
+        <text x="520" y="20" fill="#22c55e" font-size="14" font-weight="700" text-anchor="middle">New Feature Space (separable!)</text>
+        <!-- Axes -->
+        <line x1="370" y1="250" x2="670" y2="250" stroke="#444" stroke-width="1.5"/>
+        <line x1="370" y1="250" x2="370" y2="50" stroke="#444" stroke-width="1.5"/>
+        <text x="675" y="255" fill="#888" font-size="12">z&#8321; = OR</text>
+        <text x="340" y="48" fill="#888" font-size="12">z&#8322; = AND</text>
+        <!-- Grid labels -->
+        <text x="420" y="268" fill="#666" font-size="11">0</text>
+        <text x="620" y="268" fill="#666" font-size="11">1</text>
+        <text x="350" y="240" fill="#666" font-size="11">0</text>
+        <text x="350" y="100" fill="#666" font-size="11">1</text>
+        <!-- Mapped points: (0,0)->OR=0,AND=0  (0,1)->OR=1,AND=0  (1,0)->OR=1,AND=0  (1,1)->OR=1,AND=1 -->
+        <circle cx="430" cy="230" r="12" fill="#ef4444" opacity="0.9"/>
+        <text x="430" y="235" fill="white" font-size="9" font-weight="700" text-anchor="middle">(0,0)</text>
+        <circle cx="630" cy="230" r="12" fill="#22c55e" opacity="0.9"/>
+        <text x="630" y="235" fill="white" font-size="9" font-weight="700" text-anchor="middle">(0,1)</text>
+        <circle cx="630" cy="230" r="12" fill="#22c55e" opacity="0.9"/>
+        <!-- Note: both (0,1) and (1,0) map to z=(1,0), shown as single point -->
+        <text x="620" y="218" fill="#888" font-size="9">(0,1)&(1,0)</text>
+        <circle cx="630" cy="90" r="12" fill="#ef4444" opacity="0.9"/>
+        <text x="630" y="95" fill="white" font-size="9" font-weight="700" text-anchor="middle">(1,1)</text>
+        <!-- Separating line -->
+        <line x1="390" y1="70" x2="660" y2="250" stroke="#22c55e" stroke-width="2.5" stroke-dasharray="8,4"/>
+        <text x="490" y="130" fill="#22c55e" font-size="12" font-weight="700">Now separable!</text>
+      </svg>
+    </div>
+
+    <div class="card" style="background:var(--surface2);border-color:var(--accent);">
+      <h3 style="color:var(--accent-light);">Two-Layer XOR Solution</h3>
+      <p>The hidden layer computes two features: <span class="hl">z<sub>1</sub> = OR(x<sub>1</sub>, x<sub>2</sub>)</span> and <span class="hl">z<sub>2</sub> = AND(x<sub>1</sub>, x<sub>2</sub>)</span>. The output neuron then computes:</p>
+
+      <div class="formula">
+        <div class="label">XOR via Two-Layer Network</div>
+        XOR(x<sub>1</sub>, x<sub>2</sub>) = z<sub>1</sub> AND (NOT z<sub>2</sub>)<br>
+        <br>
+        Equivalently: XOR = OR &minus; AND<br>
+        <br>
+        In the (z<sub>1</sub>, z<sub>2</sub>) space, the mapping is:<br>
+        (0,0) &rarr; (0,0) &rarr; class 0 &nbsp;&nbsp; (neither OR nor AND)<br>
+        (0,1) &rarr; (1,0) &rarr; class 1 &nbsp;&nbsp; (OR but not AND)<br>
+        (1,0) &rarr; (1,0) &rarr; class 1 &nbsp;&nbsp; (OR but not AND)<br>
+        (1,1) &rarr; (1,1) &rarr; class 0 &nbsp;&nbsp; (both OR and AND)
+      </div>
+
+      <div class="takeaway">
+        <p><strong>The key insight:</strong> The hidden layer learns a <em>new feature space</em> (z<sub>1</sub>, z<sub>2</sub>) where the classes become linearly separable. This is the fundamental power of neural networks: learning useful representations.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 6: CLASSIFICATION CAPABILITIES ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--cyan-bg);color:var(--cyan);">6</div>
+    <h2>Classification Capabilities by Network Depth</h2>
+  </div>
+
+  <div class="card">
+    <h3>What Can Each Architecture Classify?</h3>
+
+    <div class="three-grid mt">
+      <div class="compare-card blue-card">
+        <h4>Single Layer (Perceptron)</h4>
+        <ul>
+          <li>Half-planes only</li>
+          <li>One linear boundary</li>
+          <li>Fails on XOR</li>
+        </ul>
+      </div>
+      <div class="compare-card green-card">
+        <h4>Two Layers</h4>
+        <ul>
+          <li><strong>Convex polyhedral regions</strong></li>
+          <li>Inputs mapped to hypercube vertices in hidden space</li>
+          <li>Can solve XOR</li>
+        </ul>
+      </div>
+      <div class="compare-card pink-card">
+        <h4>Three Layers</h4>
+        <ul>
+          <li><strong>Any union of polyhedral regions</strong></li>
+          <li>Arbitrary decision boundaries</li>
+          <li>Can approximate any function</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="takeaway">
+      <p><strong>Exam point:</strong> Two-layer networks create convex decision regions. Three-layer networks can form <em>non-convex</em> regions by taking unions. This is directly tied to the Universal Approximation Theorem.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 7: FEED-FORWARD NN ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:rgba(108,99,255,0.12);color:var(--accent);">7</div>
+    <h2>Feed-Forward Neural Networks</h2>
+  </div>
+
+  <div class="card">
+    <h3>Motivation: Why Go Beyond Fixed Basis Functions?</h3>
+    <p>Linear models use <strong>fixed basis functions</strong> &phi;(x). This suffers from the <strong>curse of dimensionality</strong> &mdash; the number of basis functions grows exponentially with input dimension. The solution: make the basis functions <strong>adaptive</strong> (learnable).</p>
+
+    <div class="compare-grid mt">
+      <div class="compare-card red-card">
+        <h4>Fixed Basis (Old)</h4>
+        <p>&phi;(x) chosen by hand. Model: y = w<sup>T</sup>&phi;(x). Only w is learned. Basis quality limits performance.</p>
+      </div>
+      <div class="compare-card green-card">
+        <h4>Adaptive Basis (Neural Net)</h4>
+        <p>&phi;(x) = hidden layer output. Both the basis functions AND the final weights are learned jointly.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Network Architecture</h3>
+
+    <!-- SVG: Neural network architecture -->
+    <div class="diagram">
+      <svg width="700" height="360" viewBox="0 0 700 360">
+        <!-- Title -->
+        <text x="350" y="22" fill="#e4e4ef" font-size="15" font-weight="700" text-anchor="middle">Feed-Forward Neural Network (D=3, M=4, K=2)</text>
+
+        <!-- Input layer -->
+        <text x="80" y="55" fill="#3b82f6" font-size="13" font-weight="700" text-anchor="middle">Input Layer</text>
+        <circle cx="80" cy="100" r="22" fill="none" stroke="#3b82f6" stroke-width="2"/>
+        <text x="80" y="105" fill="#3b82f6" font-size="12" font-weight="600" text-anchor="middle">x&#8321;</text>
+        <circle cx="80" cy="170" r="22" fill="none" stroke="#3b82f6" stroke-width="2"/>
+        <text x="80" y="175" fill="#3b82f6" font-size="12" font-weight="600" text-anchor="middle">x&#8322;</text>
+        <circle cx="80" cy="240" r="22" fill="none" stroke="#3b82f6" stroke-width="2"/>
+        <text x="80" y="245" fill="#3b82f6" font-size="12" font-weight="600" text-anchor="middle">x&#8323;</text>
+        <!-- Bias input -->
+        <rect x="55" y="290" width="50" height="24" rx="6" fill="none" stroke="#888" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <text x="80" y="307" fill="#888" font-size="11" font-weight="600" text-anchor="middle">+1</text>
+        <text x="80" y="335" fill="#666" font-size="10" text-anchor="middle">bias</text>
+
+        <!-- Hidden layer -->
+        <text x="320" y="55" fill="#22c55e" font-size="13" font-weight="700" text-anchor="middle">Hidden Layer</text>
+        <circle cx="320" cy="80" r="22" fill="rgba(34,197,94,0.15)" stroke="#22c55e" stroke-width="2"/>
+        <text x="320" y="85" fill="#22c55e" font-size="12" font-weight="600" text-anchor="middle">z&#8321;</text>
+        <circle cx="320" cy="150" r="22" fill="rgba(34,197,94,0.15)" stroke="#22c55e" stroke-width="2"/>
+        <text x="320" y="155" fill="#22c55e" font-size="12" font-weight="600" text-anchor="middle">z&#8322;</text>
+        <circle cx="320" cy="220" r="22" fill="rgba(34,197,94,0.15)" stroke="#22c55e" stroke-width="2"/>
+        <text x="320" y="225" fill="#22c55e" font-size="12" font-weight="600" text-anchor="middle">z&#8323;</text>
+        <circle cx="320" cy="290" r="22" fill="rgba(34,197,94,0.15)" stroke="#22c55e" stroke-width="2"/>
+        <text x="320" y="295" fill="#22c55e" font-size="12" font-weight="600" text-anchor="middle">z&#8324;</text>
+
+        <!-- Activation labels -->
+        <text x="320" y="340" fill="#888" font-size="10" text-anchor="middle">z<tspan font-size="8" dy="2">j</tspan><tspan dy="-2"> = h(a</tspan><tspan font-size="8" dy="2">j</tspan><tspan dy="-2">)</tspan></text>
+
+        <!-- Output layer -->
+        <text x="560" y="55" fill="#ec4899" font-size="13" font-weight="700" text-anchor="middle">Output Layer</text>
+        <circle cx="560" cy="150" r="22" fill="rgba(236,72,153,0.15)" stroke="#ec4899" stroke-width="2"/>
+        <text x="560" y="155" fill="#ec4899" font-size="12" font-weight="600" text-anchor="middle">y&#8321;</text>
+        <circle cx="560" cy="230" r="22" fill="rgba(236,72,153,0.15)" stroke="#ec4899" stroke-width="2"/>
+        <text x="560" y="235" fill="#ec4899" font-size="12" font-weight="600" text-anchor="middle">y&#8322;</text>
+
+        <!-- Connections: input to hidden (sample lines) -->
+        <line x1="102" y1="100" x2="298" y2="80" stroke="#3b82f6" stroke-width="0.8" opacity="0.3"/>
+        <line x1="102" y1="100" x2="298" y2="150" stroke="#3b82f6" stroke-width="0.8" opacity="0.3"/>
+        <line x1="102" y1="100" x2="298" y2="220" stroke="#3b82f6" stroke-width="0.8" opacity="0.3"/>
+        <line x1="102" y1="100" x2="298" y2="290" stroke="#3b82f6" stroke-width="0.8" opacity="0.3"/>
+        <line x1="102" y1="170" x2="298" y2="80" stroke="#3b82f6" stroke-width="0.8" opacity="0.3"/>
+        <line x1="102" y1="170" x2="298" y2="150" stroke="#3b82f6" stroke-width="0.8" opacity="0.3"/>
+        <line x1="102" y1="170" x2="298" y2="220" stroke="#3b82f6" stroke-width="0.8" opacity="0.3"/>
+        <line x1="102" y1="170" x2="298" y2="290" stroke="#3b82f6" stroke-width="0.8" opacity="0.3"/>
+        <line x1="102" y1="240" x2="298" y2="80" stroke="#3b82f6" stroke-width="0.8" opacity="0.3"/>
+        <line x1="102" y1="240" x2="298" y2="150" stroke="#3b82f6" stroke-width="0.8" opacity="0.3"/>
+        <line x1="102" y1="240" x2="298" y2="220" stroke="#3b82f6" stroke-width="0.8" opacity="0.3"/>
+        <line x1="102" y1="240" x2="298" y2="290" stroke="#3b82f6" stroke-width="0.8" opacity="0.3"/>
+
+        <!-- Connections: hidden to output -->
+        <line x1="342" y1="80" x2="538" y2="150" stroke="#22c55e" stroke-width="0.8" opacity="0.4"/>
+        <line x1="342" y1="80" x2="538" y2="230" stroke="#22c55e" stroke-width="0.8" opacity="0.4"/>
+        <line x1="342" y1="150" x2="538" y2="150" stroke="#22c55e" stroke-width="0.8" opacity="0.4"/>
+        <line x1="342" y1="150" x2="538" y2="230" stroke="#22c55e" stroke-width="0.8" opacity="0.4"/>
+        <line x1="342" y1="220" x2="538" y2="150" stroke="#22c55e" stroke-width="0.8" opacity="0.4"/>
+        <line x1="342" y1="220" x2="538" y2="230" stroke="#22c55e" stroke-width="0.8" opacity="0.4"/>
+        <line x1="342" y1="290" x2="538" y2="150" stroke="#22c55e" stroke-width="0.8" opacity="0.4"/>
+        <line x1="342" y1="290" x2="538" y2="230" stroke="#22c55e" stroke-width="0.8" opacity="0.4"/>
+
+        <!-- Weight labels -->
+        <text x="190" y="82" fill="#3b82f6" font-size="11" font-weight="600" text-anchor="middle">w<tspan font-size="8" dy="2">ji</tspan></text>
+        <text x="440" y="140" fill="#22c55e" font-size="11" font-weight="600" text-anchor="middle">w<tspan font-size="8" dy="2">kj</tspan></text>
+      </svg>
+    </div>
+
+    <div class="formula">
+      <div class="label">Hidden Layer Pre-Activation</div>
+      a<sub>j</sub> = &sum;<sub>i=1</sub><sup>D</sup> w<sub>ji</sub> x<sub>i</sub> + w<sub>j0</sub> &nbsp;&nbsp; (j = 1, ..., M)
+    </div>
+    <div class="formula">
+      <div class="label">Hidden Layer Activation</div>
+      z<sub>j</sub> = h(a<sub>j</sub>) &nbsp;&nbsp; where h is a nonlinear activation (sigmoid, tanh, ReLU)
+    </div>
+    <div class="formula">
+      <div class="label">Output Layer</div>
+      y<sub>k</sub> = &sigma;( &sum;<sub>j=1</sub><sup>M</sup> w<sub>kj</sub> z<sub>j</sub> + w<sub>k0</sub> ) &nbsp;&nbsp; (k = 1, ..., K)
+    </div>
+    <div class="formula">
+      <div class="label">Complete Network Function</div>
+      y<sub>k</sub>(x, w) = &sigma;( &sum;<sub>j=1</sub><sup>M</sup> w<sub>kj</sub><sup>(2)</sup> &middot; h( &sum;<sub>i=1</sub><sup>D</sup> w<sub>ji</sub><sup>(1)</sup> x<sub>i</sub> + w<sub>j0</sub><sup>(1)</sup> ) + w<sub>k0</sub><sup>(2)</sup> )
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 8: PARAMETER COUNTING ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--orange-bg);color:var(--orange);">8</div>
+    <h2>Parameter Counting</h2>
+  </div>
+
+  <div class="card">
+    <h3>How Many Weights?</h3>
+
+    <div class="formula">
+      <div class="label">Total Parameters Formula</div>
+      Total = M(D + 1) + K(M + 1)
+    </div>
+
+    <p>Where: <span class="hl">D</span> = number of inputs, <span class="hl">M</span> = number of hidden units, <span class="hl">K</span> = number of outputs. The "+1" terms account for <strong>bias weights</strong>.</p>
+
+    <div class="card" style="border-color:var(--accent);border-width:2px;background:var(--surface2);">
+      <h3 style="color:var(--accent-light);">Worked Example (Exam-Style)</h3>
+      <p>Given <span class="hl">D = 3</span> inputs, <span class="hl">M = 4</span> hidden units, <span class="hl">K = 2</span> outputs:</p>
+
+      <div class="formula">
+        <div class="label">Layer 1: Input &rarr; Hidden</div>
+        M &times; (D + 1) = 4 &times; (3 + 1) = 4 &times; 4 = <strong>16 weights</strong><br>
+        (3 input weights + 1 bias per hidden unit, times 4 hidden units)
+      </div>
+      <div class="formula">
+        <div class="label">Layer 2: Hidden &rarr; Output</div>
+        K &times; (M + 1) = 2 &times; (4 + 1) = 2 &times; 5 = <strong>10 weights</strong><br>
+        (4 hidden weights + 1 bias per output unit, times 2 output units)
+      </div>
+      <div class="formula">
+        <div class="label">Total</div>
+        16 + 10 = <strong style="color:var(--green);font-size:1.1rem;">26 parameters</strong>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 9: UNIVERSAL APPROXIMATION ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--green-bg);color:var(--green);">9</div>
+    <h2>Universal Approximation Theorem</h2>
+  </div>
+
+  <div class="card">
+    <h3>Statement</h3>
+    <p>A feed-forward network with a <strong>single hidden layer</strong> containing a <strong>finite number of neurons</strong> can approximate any continuous function on compact subsets of R<sup>n</sup> to any desired accuracy, provided the activation function is non-constant, bounded, and continuous (e.g., sigmoid).</p>
+
+    <div class="compare-grid mt">
+      <div class="compare-card green-card">
+        <h4>What It Says</h4>
+        <ul>
+          <li>One hidden layer is <strong>theoretically sufficient</strong></li>
+          <li>Can get arbitrarily close to any continuous function</li>
+          <li>Neural networks are <strong>universal function approximators</strong></li>
+        </ul>
+      </div>
+      <div class="compare-card red-card">
+        <h4>The Caveat</h4>
+        <ul>
+          <li>Says nothing about <strong>how many</strong> neurons you need (could be astronomically large)</li>
+          <li>Says nothing about <strong>how to find</strong> the right weights (training difficulty)</li>
+          <li>In practice, <strong>deep networks</strong> (many layers) are far more parameter-efficient than wide shallow ones</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="takeaway">
+      <p><strong>Exam-ready summary:</strong> "A single hidden layer neural network can approximate any continuous function, but the theorem is an <em>existence</em> result &mdash; it does not guarantee we can <em>learn</em> the approximation efficiently."</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════ -->
+<!-- ═══════ PART II: LECTURE 11 — BACKPROP ═══════ -->
+<!-- ══════════════════════════════════════════════ -->
+
+<div class="card" style="background: linear-gradient(135deg, rgba(236,72,153,0.08), rgba(108,99,255,0.06)); border-color: rgba(236,72,153,0.3); text-align:center; padding:1.2rem; margin-top:3rem;">
+  <h3 style="color:var(--pink); font-size:1.3rem; margin-bottom:0.2rem;">PART II &mdash; Lecture 11: Backpropagation</h3>
+  <p style="font-size:0.85rem;">The algorithm that makes training neural networks possible</p>
+</div>
+
+<!-- ════════════════ SECTION 10: WEIGHT-SPACE SYMMETRIES ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--pink-bg);color:var(--pink);">10</div>
+    <h2>Weight-Space Symmetries</h2>
+  </div>
+
+  <div class="card">
+    <h3>Multiple Weight Vectors, Same Function</h3>
+    <p>A neural network's weight space has <strong>symmetries</strong> &mdash; different weight configurations that produce <em>exactly the same</em> input-output mapping. This means the loss surface has many equivalent minima.</p>
+
+    <div class="compare-grid mt">
+      <div class="compare-card pink-card">
+        <h4>Sign-Flip Symmetry</h4>
+        <p>Flip the sign of <em>all</em> weights going <strong>into</strong> a hidden unit AND <em>all</em> weights going <strong>out</strong> of it. The network computes the same function (for odd activation functions like tanh).</p>
+        <p class="mt"><strong>Count:</strong> M hidden units &rarr; <span class="hl">2<sup>M</sup></span> sign-flip configurations</p>
+      </div>
+      <div class="compare-card cyan-card">
+        <h4>Interchange Symmetry</h4>
+        <p>Swap two hidden units (all their incoming and outgoing weights). The network computes the same function &mdash; hidden units are <strong>interchangeable</strong>.</p>
+        <p class="mt"><strong>Count:</strong> M hidden units &rarr; <span class="hl">M!</span> permutations</p>
+      </div>
+    </div>
+
+    <div class="formula">
+      <div class="label">Total Equivalent Weight Vectors</div>
+      M! &times; 2<sup>M</sup>
+    </div>
+
+    <div class="takeaway">
+      <p><strong>Why it matters:</strong> Every point in weight space that is a minimum has at least M! &times; 2<sup>M</sup> &minus; 1 other equivalent minima. This is why neural network optimization is inherently non-convex with many equivalent solutions.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 11: LOSS FUNCTIONS ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--blue-bg);color:var(--blue);">11</div>
+    <h2>Loss Functions for Neural Networks</h2>
+  </div>
+
+  <div class="card">
+    <h3>Choosing the Right Loss + Activation</h3>
+
+    <table>
+      <thead><tr><th>Task</th><th>Output Activation</th><th>Loss Function</th><th>Output &delta;<sub>k</sub></th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Regression</strong></td>
+          <td>Linear (identity)</td>
+          <td>Sum-of-squares</td>
+          <td>y<sub>k</sub> &minus; t<sub>k</sub></td>
+        </tr>
+        <tr>
+          <td><strong>Binary classification</strong></td>
+          <td>Sigmoid &sigma;</td>
+          <td>Binary cross-entropy</td>
+          <td>y &minus; t</td>
+        </tr>
+        <tr>
+          <td><strong>Multiclass (K classes)</strong></td>
+          <td>Softmax</td>
+          <td>Multiclass cross-entropy</td>
+          <td>y<sub>k</sub> &minus; t<sub>k</sub></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="formula">
+      <div class="label">Sum-of-Squares (Regression)</div>
+      E(w) = &frac12; &sum;<sub>n=1</sub><sup>N</sup> &sum;<sub>k=1</sub><sup>K</sup> (y<sub>nk</sub> &minus; t<sub>nk</sub>)&sup2;
+    </div>
+
+    <div class="formula">
+      <div class="label">Binary Cross-Entropy</div>
+      E(w) = &minus; &sum;<sub>n=1</sub><sup>N</sup> [ t<sub>n</sub> ln y<sub>n</sub> + (1 &minus; t<sub>n</sub>) ln(1 &minus; y<sub>n</sub>) ]
+    </div>
+
+    <div class="formula">
+      <div class="label">Multiclass Cross-Entropy (with Softmax)</div>
+      E(w) = &minus; &sum;<sub>n=1</sub><sup>N</sup> &sum;<sub>k=1</sub><sup>K</sup> t<sub>nk</sub> ln y<sub>nk</sub><br><br>
+      where &nbsp; y<sub>k</sub> = softmax(a<sub>k</sub>) = exp(a<sub>k</sub>) / &sum;<sub>j</sub> exp(a<sub>j</sub>)
+    </div>
+
+    <div class="takeaway">
+      <p><strong>The canonical link miracle:</strong> When you pair the right activation with the right loss (e.g., sigmoid + cross-entropy, or softmax + cross-entropy, or identity + sum-of-squares), the output delta always simplifies to <span class="hl">&delta;<sub>k</sub> = y<sub>k</sub> &minus; t<sub>k</sub></span>. This is NOT a coincidence &mdash; it comes from the theory of generalized linear models.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 12: BACKPROPAGATION CORE ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--green-bg);color:var(--green);">12</div>
+    <h2>Backpropagation &mdash; What It IS and ISN'T</h2>
+  </div>
+
+  <div class="card">
+    <h3>Clarifying the Most Misunderstood Concept</h3>
+
+    <div class="compare-grid mt">
+      <div class="compare-card green-card">
+        <h4>Backprop IS:</h4>
+        <ul>
+          <li>An efficient algorithm for <strong>computing gradients</strong></li>
+          <li>An application of the <strong>chain rule</strong> of calculus</li>
+          <li>A method to compute &part;E/&part;w<sub>ji</sub> for <em>every</em> weight in the network</li>
+          <li>O(W) complexity where W = number of weights</li>
+        </ul>
+      </div>
+      <div class="compare-card red-card">
+        <h4>Backprop is NOT:</h4>
+        <ul>
+          <li><strong>NOT an optimizer</strong> (that's gradient descent, Adam, SGD, etc.)</li>
+          <li>NOT a training algorithm by itself</li>
+          <li>NOT the same as gradient descent</li>
+          <li>Backprop computes the gradient; the optimizer <em>uses</em> the gradient to update weights</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="formula">
+      <div class="label">Delta Definition</div>
+      &delta;<sub>j</sub> &equiv; &part;E / &part;a<sub>j</sub>
+    </div>
+    <p>The "error signal" at unit j. It tells us how the total error changes with respect to the <strong>pre-activation</strong> a<sub>j</sub> of unit j.</p>
+
+    <div class="formula">
+      <div class="label">Core Backpropagation Formula</div>
+      &part;E / &part;w<sub>ji</sub> = &delta;<sub>j</sub> &middot; z<sub>i</sub>
+    </div>
+
+    <div class="takeaway">
+      <p><strong>The beauty:</strong> Every weight gradient is simply the product of the <em>delta of the receiving unit</em> times the <em>activation of the sending unit</em>. Backprop's job is to efficiently compute all the deltas.</p>
+    </div>
+  </div>
+
+  <!-- SVG: Backprop flow diagram -->
+  <div class="card">
+    <h3>Backpropagation Data Flow</h3>
+    <div class="diagram">
+      <svg width="700" height="240" viewBox="0 0 700 240">
+        <!-- Forward pass arrow (top) -->
+        <text x="350" y="25" fill="#3b82f6" font-size="14" font-weight="700" text-anchor="middle">FORWARD PASS (compute activations left to right)</text>
+        <defs>
+          <marker id="arrowBlue" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#3b82f6"/></marker>
+          <marker id="arrowRed" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#ef4444"/></marker>
+        </defs>
+        <line x1="60" y1="40" x2="640" y2="40" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+        <!-- Boxes -->
+        <rect x="40" y="70" width="120" height="60" rx="12" fill="rgba(59,130,246,0.12)" stroke="#3b82f6" stroke-width="1.5"/>
+        <text x="100" y="95" fill="#3b82f6" font-size="13" font-weight="700" text-anchor="middle">Inputs</text>
+        <text x="100" y="115" fill="#888" font-size="11" text-anchor="middle">x<tspan font-size="8" dy="2">i</tspan></text>
+
+        <rect x="200" y="70" width="120" height="60" rx="12" fill="rgba(34,197,94,0.12)" stroke="#22c55e" stroke-width="1.5"/>
+        <text x="260" y="90" fill="#22c55e" font-size="13" font-weight="700" text-anchor="middle">Hidden</text>
+        <text x="260" y="115" fill="#888" font-size="11" text-anchor="middle">a<tspan font-size="8" dy="2">j</tspan><tspan dy="-2"> &rarr; z</tspan><tspan font-size="8" dy="2">j</tspan><tspan dy="-2"> = h(a</tspan><tspan font-size="8" dy="2">j</tspan><tspan dy="-2">)</tspan></text>
+
+        <rect x="360" y="70" width="120" height="60" rx="12" fill="rgba(236,72,153,0.12)" stroke="#ec4899" stroke-width="1.5"/>
+        <text x="420" y="90" fill="#ec4899" font-size="13" font-weight="700" text-anchor="middle">Output</text>
+        <text x="420" y="115" fill="#888" font-size="11" text-anchor="middle">a<tspan font-size="8" dy="2">k</tspan><tspan dy="-2"> &rarr; y</tspan><tspan font-size="8" dy="2">k</tspan></text>
+
+        <rect x="520" y="70" width="140" height="60" rx="12" fill="rgba(245,158,11,0.12)" stroke="#f59e0b" stroke-width="1.5"/>
+        <text x="590" y="95" fill="#f59e0b" font-size="13" font-weight="700" text-anchor="middle">Loss</text>
+        <text x="590" y="115" fill="#888" font-size="11" text-anchor="middle">E(y, t)</text>
+
+        <!-- Backward pass arrow (bottom) -->
+        <line x1="640" y1="200" x2="60" y2="200" stroke="#ef4444" stroke-width="2" marker-end="url(#arrowRed)"/>
+        <text x="350" y="230" fill="#ef4444" font-size="14" font-weight="700" text-anchor="middle">BACKWARD PASS (propagate deltas right to left)</text>
+
+        <!-- Delta labels -->
+        <text x="590" y="165" fill="#f59e0b" font-size="11" font-weight="600" text-anchor="middle">&part;E/&part;y<tspan font-size="8" dy="2">k</tspan></text>
+        <text x="420" y="165" fill="#ec4899" font-size="11" font-weight="600" text-anchor="middle">&delta;<tspan font-size="8" dy="2">k</tspan><tspan dy="-2"> = y</tspan><tspan font-size="8" dy="2">k</tspan><tspan dy="-2"> &minus; t</tspan><tspan font-size="8" dy="2">k</tspan></text>
+        <text x="260" y="165" fill="#22c55e" font-size="11" font-weight="600" text-anchor="middle">&delta;<tspan font-size="8" dy="2">j</tspan><tspan dy="-2"> = h'(a</tspan><tspan font-size="8" dy="2">j</tspan><tspan dy="-2">)&sum;</tspan><tspan font-size="8" dy="2">k</tspan><tspan dy="-2">w</tspan><tspan font-size="8" dy="2">kj</tspan><tspan dy="-2">&delta;</tspan><tspan font-size="8" dy="2">k</tspan></text>
+        <text x="100" y="165" fill="#3b82f6" font-size="11" font-weight="600" text-anchor="middle">&part;E/&part;w<tspan font-size="8" dy="2">ji</tspan><tspan dy="-2"> = &delta;</tspan><tspan font-size="8" dy="2">j</tspan><tspan dy="-2">z</tspan><tspan font-size="8" dy="2">i</tspan></text>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 13: OUTPUT DELTAS ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--cyan-bg);color:var(--cyan);">13</div>
+    <h2>Output Layer Deltas</h2>
+  </div>
+
+  <div class="card">
+    <h3>The Canonical Link Result</h3>
+    <p>For all standard activation/loss pairings, the output delta has the same beautiful form:</p>
+
+    <div class="formula">
+      <div class="label">Output Delta (Canonical Link)</div>
+      &delta;<sub>k</sub> = y<sub>k</sub> &minus; t<sub>k</sub>
+    </div>
+
+    <p>This works for:</p>
+    <ul>
+      <li><strong>Linear output + sum-of-squares loss</strong> (regression)</li>
+      <li><strong>Sigmoid output + binary cross-entropy</strong> (binary classification)</li>
+      <li><strong>Softmax output + multiclass cross-entropy</strong> (multiclass classification)</li>
+    </ul>
+
+    <div class="takeaway">
+      <p><strong>Exam tip:</strong> You will never need to compute a complicated output delta. The answer is <em>always</em> <span class="hl">y<sub>k</sub> &minus; t<sub>k</sub></span> when using the canonical pairing. Memorize this.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 14: PROOF ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--orange-bg);color:var(--orange);">14</div>
+    <h2>Proof: &delta; = y &minus; t for Sigmoid + Cross-Entropy</h2>
+  </div>
+
+  <div class="card">
+    <h3>The 3-Step Derivation</h3>
+    <p>For a single output with sigmoid activation &sigma; and binary cross-entropy loss, we want to show &delta; = &part;E/&part;a = y &minus; t.</p>
+
+    <div class="formula">
+      <div class="label">Step 1: Write the Loss</div>
+      E = &minus;[ t ln y + (1 &minus; t) ln(1 &minus; y) ]<br>
+      where y = &sigma;(a) = 1/(1 + e<sup>&minus;a</sup>)
+    </div>
+
+    <div class="formula">
+      <div class="label">Step 2: Recall that &sigma;'(a) = &sigma;(a)(1 &minus; &sigma;(a)) = y(1 &minus; y)</div>
+      &part;E/&part;a = (&part;E/&part;y) &middot; (&part;y/&part;a)<br>
+      <br>
+      &part;E/&part;y = &minus;t/y + (1 &minus; t)/(1 &minus; y)<br>
+      &part;y/&part;a = y(1 &minus; y)
+    </div>
+
+    <div class="formula">
+      <div class="label">Step 3: Multiply and Simplify</div>
+      &part;E/&part;a = [ &minus;t/y + (1 &minus; t)/(1 &minus; y) ] &middot; y(1 &minus; y)<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= &minus;t(1 &minus; y) + (1 &minus; t)y<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= &minus;t + ty + y &minus; ty<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= y &minus; t &nbsp;&nbsp; &#9724;
+    </div>
+
+    <div class="takeaway">
+      <p><strong>This is a classic exam derivation.</strong> The cross-entropy loss was <em>designed</em> to cancel out the sigmoid derivative, giving the clean y &minus; t result. Without cross-entropy (e.g., using MSE with sigmoid), the gradient has a y(1&minus;y) factor that causes <strong>vanishing gradients</strong> when y is near 0 or 1.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 15: HIDDEN LAYER BACKPROP ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--red-bg);color:var(--red);">15</div>
+    <h2>Hidden Layer Backpropagation</h2>
+  </div>
+
+  <div class="card">
+    <h3>Propagating Deltas Backward</h3>
+    <p>Once we have the output deltas &delta;<sub>k</sub>, we propagate them backwards to compute the hidden deltas:</p>
+
+    <div class="formula">
+      <div class="label">Hidden Layer Delta (Backprop Equation)</div>
+      &delta;<sub>j</sub> = h'(a<sub>j</sub>) &middot; &sum;<sub>k</sub> w<sub>kj</sub> &middot; &delta;<sub>k</sub>
+    </div>
+
+    <div class="compare-grid mt">
+      <div class="compare-card orange-card">
+        <h4>Interpreting the Sum</h4>
+        <p>The term <span class="hl">&sum;<sub>k</sub> w<sub>kj</sub> &delta;<sub>k</sub></span> is the <strong>weighted sum of errors from the next layer</strong>. Each output unit k "sends back" its error &delta;<sub>k</sub> weighted by the connection strength w<sub>kj</sub>. This is why it's called <em>backpropagation</em> &mdash; errors propagate backwards through the network.</p>
+      </div>
+      <div class="compare-card blue-card">
+        <h4>The h'(a<sub>j</sub>) Factor</h4>
+        <p>This is the <strong>derivative of the hidden activation function</strong>. It modulates how much error passes through unit j. For <strong>tanh</strong>: h'(a) = 1 &minus; tanh&sup2;(a) = 1 &minus; z<sub>j</sub>&sup2;. For <strong>sigmoid</strong>: h'(a) = z<sub>j</sub>(1 &minus; z<sub>j</sub>).</p>
+      </div>
+    </div>
+
+    <div class="takeaway">
+      <p><strong>Key formulas to memorize for hidden activation derivatives:</strong></p>
+      <ul style="margin-top:0.5rem;padding-left:1.2rem;">
+        <li style="color:var(--text-muted);font-size:0.9rem;"><strong>Sigmoid:</strong> h'(a<sub>j</sub>) = z<sub>j</sub>(1 &minus; z<sub>j</sub>)</li>
+        <li style="color:var(--text-muted);font-size:0.9rem;"><strong>Tanh:</strong> h'(a<sub>j</sub>) = 1 &minus; z<sub>j</sub>&sup2;</li>
+        <li style="color:var(--text-muted);font-size:0.9rem;"><strong>ReLU:</strong> h'(a<sub>j</sub>) = 1 if a<sub>j</sub> &gt; 0, else 0</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 16: COMPLETE ALGORITHM ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--green-bg);color:var(--green);">16</div>
+    <h2>The Complete Backpropagation Algorithm</h2>
+  </div>
+
+  <div class="card">
+    <h3>4 Steps for One Training Example</h3>
+
+    <div class="pipeline mt">
+      <div class="pipe-step" style="border-color:var(--blue);color:var(--blue);">Step 1<br>Forward Pass</div>
+      <span class="pipe-arrow">&rarr;</span>
+      <div class="pipe-step" style="border-color:var(--pink);color:var(--pink);">Step 2<br>Output &delta;<sub>k</sub></div>
+      <span class="pipe-arrow">&rarr;</span>
+      <div class="pipe-step" style="border-color:var(--orange);color:var(--orange);">Step 3<br>Backprop &delta;<sub>j</sub></div>
+      <span class="pipe-arrow">&rarr;</span>
+      <div class="pipe-step" style="border-color:var(--green);color:var(--green);">Step 4<br>Weight Gradients</div>
+    </div>
+
+    <div style="margin-top:1.5rem;">
+      <div class="formula">
+        <div class="label">Step 1 &mdash; Forward Pass</div>
+        Compute all a<sub>j</sub>, z<sub>j</sub>, a<sub>k</sub>, y<sub>k</sub> by propagating inputs through the network
+      </div>
+      <div class="formula">
+        <div class="label">Step 2 &mdash; Output Deltas</div>
+        &delta;<sub>k</sub> = y<sub>k</sub> &minus; t<sub>k</sub> &nbsp;&nbsp; (for canonical link pairings)
+      </div>
+      <div class="formula">
+        <div class="label">Step 3 &mdash; Hidden Deltas (Backpropagation)</div>
+        &delta;<sub>j</sub> = h'(a<sub>j</sub>) &sum;<sub>k</sub> w<sub>kj</sub> &delta;<sub>k</sub>
+      </div>
+      <div class="formula">
+        <div class="label">Step 4 &mdash; Weight Gradients</div>
+        &part;E/&part;w<sub>ji</sub> = &delta;<sub>j</sub> &middot; z<sub>i</sub> &nbsp;&nbsp; (for all weights in the network)
+      </div>
+    </div>
+
+    <div class="takeaway">
+      <p><strong>Then what?</strong> Hand these gradients to an <strong>optimizer</strong> (e.g., SGD, Adam) which updates: w &larr; w &minus; &eta; &nabla;E. Backprop only computes &nabla;E; the optimizer decides how to use it.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 17: WORKED EXAMPLE ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:rgba(108,99,255,0.12);color:var(--accent);">17</div>
+    <h2>Worked Backprop Example</h2>
+  </div>
+
+  <div class="card" style="border-color:var(--accent);border-width:2px;">
+    <h3 style="color:var(--accent-light);">Full Gradient Computation (tanh hidden, linear output)</h3>
+    <p>Network: 1 input (x), 2 tanh hidden units, 1 linear output. Sum-of-squares loss. Target: t = 1.</p>
+
+    <table>
+      <thead><tr><th>Parameter</th><th>Value</th></tr></thead>
+      <tbody>
+        <tr><td>Input</td><td>x = 1</td></tr>
+        <tr><td>w<sub>11</sub><sup>(1)</sup>, w<sub>10</sub><sup>(1)</sup></td><td>0.5, 0.2 (hidden unit 1: weight, bias)</td></tr>
+        <tr><td>w<sub>21</sub><sup>(1)</sup>, w<sub>20</sub><sup>(1)</sup></td><td>&minus;0.3, 0.1 (hidden unit 2: weight, bias)</td></tr>
+        <tr><td>w<sub>11</sub><sup>(2)</sup>, w<sub>12</sub><sup>(2)</sup>, w<sub>10</sub><sup>(2)</sup></td><td>0.6, &minus;0.4, 0.1 (output weights + bias)</td></tr>
+      </tbody>
+    </table>
+
+    <div class="formula">
+      <div class="label">Step 1: Forward Pass</div>
+      a<sub>1</sub> = 0.5(1) + 0.2 = 0.7 &nbsp;&nbsp;&rarr;&nbsp;&nbsp; z<sub>1</sub> = tanh(0.7) &asymp; 0.6044<br>
+      a<sub>2</sub> = &minus;0.3(1) + 0.1 = &minus;0.2 &nbsp;&nbsp;&rarr;&nbsp;&nbsp; z<sub>2</sub> = tanh(&minus;0.2) &asymp; &minus;0.1974<br><br>
+      a<sub>out</sub> = 0.6(0.6044) + (&minus;0.4)(&minus;0.1974) + 0.1 = 0.3626 + 0.0790 + 0.1 = 0.5416<br>
+      y = a<sub>out</sub> = 0.5416 &nbsp;&nbsp; (linear output)
+    </div>
+
+    <div class="formula">
+      <div class="label">Step 2: Output Delta</div>
+      &delta;<sub>out</sub> = y &minus; t = 0.5416 &minus; 1 = &minus;0.4584
+    </div>
+
+    <div class="formula">
+      <div class="label">Step 3: Hidden Deltas</div>
+      h'(a<sub>j</sub>) = 1 &minus; z<sub>j</sub>&sup2; &nbsp;&nbsp; (tanh derivative)<br><br>
+      &delta;<sub>1</sub> = (1 &minus; 0.6044&sup2;) &middot; (0.6) &middot; (&minus;0.4584)<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= (1 &minus; 0.3653) &middot; (&minus;0.2750) = 0.6347 &middot; (&minus;0.2750) &asymp; &minus;0.1745<br><br>
+      &delta;<sub>2</sub> = (1 &minus; (&minus;0.1974)&sup2;) &middot; (&minus;0.4) &middot; (&minus;0.4584)<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= (1 &minus; 0.0390) &middot; (0.1834) = 0.9610 &middot; 0.1834 &asymp; 0.1762
+    </div>
+
+    <div class="formula">
+      <div class="label">Step 4: Weight Gradients (using &part;E/&part;w<sub>ji</sub> = &delta;<sub>j</sub> &middot; z<sub>i</sub>)</div>
+      <strong>Output layer:</strong><br>
+      &part;E/&part;w<sub>11</sub><sup>(2)</sup> = &delta;<sub>out</sub> &middot; z<sub>1</sub> = (&minus;0.4584)(0.6044) &asymp; &minus;0.2772<br>
+      &part;E/&part;w<sub>12</sub><sup>(2)</sup> = &delta;<sub>out</sub> &middot; z<sub>2</sub> = (&minus;0.4584)(&minus;0.1974) &asymp; 0.0905<br>
+      &part;E/&part;w<sub>10</sub><sup>(2)</sup> = &delta;<sub>out</sub> &middot; 1 = &minus;0.4584 &nbsp;&nbsp; (bias)<br><br>
+      <strong>Hidden layer:</strong><br>
+      &part;E/&part;w<sub>11</sub><sup>(1)</sup> = &delta;<sub>1</sub> &middot; x = (&minus;0.1745)(1) = &minus;0.1745<br>
+      &part;E/&part;w<sub>10</sub><sup>(1)</sup> = &delta;<sub>1</sub> &middot; 1 = &minus;0.1745 &nbsp;&nbsp; (bias)<br>
+      &part;E/&part;w<sub>21</sub><sup>(1)</sup> = &delta;<sub>2</sub> &middot; x = (0.1762)(1) = 0.1762<br>
+      &part;E/&part;w<sub>20</sub><sup>(1)</sup> = &delta;<sub>2</sub> &middot; 1 = 0.1762 &nbsp;&nbsp; (bias)
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 18: MANUAL PERCEPTRON EXERCISE ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--pink-bg);color:var(--pink);">18</div>
+    <h2>Manual Perceptron Exercise</h2>
+  </div>
+
+  <div class="card" style="border-color:var(--pink);border-width:2px;">
+    <h3 style="color:var(--pink);">Step-by-Step with w<sup>(0)</sup> = [0, 0, 0]</h3>
+    <p>Training data with bias feature &phi;<sub>0</sub> = 1 (so &phi; = [1, x<sub>1</sub>, x<sub>2</sub>]). Learning rate &eta; = 1.</p>
+
+    <table>
+      <thead><tr><th>n</th><th>&phi;(x<sub>n</sub>)</th><th>t<sub>n</sub></th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>(1, 0, 2)</td><td>+1</td></tr>
+        <tr><td>2</td><td>(1, 1, 1)</td><td>+1</td></tr>
+        <tr><td>3</td><td>(1, 2, 0)</td><td>&minus;1</td></tr>
+      </tbody>
+    </table>
+
+    <div class="formula">
+      <div class="label">Iteration 1: Check all points with w = [0, 0, 0]</div>
+      n=1: w<sup>T</sup>&phi;<sub>1</sub> &middot; t<sub>1</sub> = 0 &middot; 1 &gt; 0? &nbsp; [0,0,0]&middot;[1,0,2] = 0. &nbsp; 0 &middot; (+1) = 0 &not;&gt; 0 &rarr; MISCLASSIFIED<br><br>
+      Update: w<sup>(1)</sup> = [0,0,0] + 1 &middot; [1,0,2] &middot; (+1) = <strong>[1, 0, 2]</strong>
+    </div>
+
+    <div class="formula">
+      <div class="label">Iteration 2: Check with w = [1, 0, 2]</div>
+      n=1: [1,0,2]&middot;[1,0,2] = 1+0+4 = 5. &nbsp; 5 &middot; (+1) = 5 &gt; 0 &#10003;<br>
+      n=2: [1,0,2]&middot;[1,1,1] = 1+0+2 = 3. &nbsp; 3 &middot; (+1) = 3 &gt; 0 &#10003;<br>
+      n=3: [1,0,2]&middot;[1,2,0] = 1+0+0 = 1. &nbsp; 1 &middot; (&minus;1) = &minus;1 &not;&gt; 0 &rarr; MISCLASSIFIED<br><br>
+      Update: w<sup>(2)</sup> = [1,0,2] + 1 &middot; [1,2,0] &middot; (&minus;1) = [1,0,2] + [&minus;1,&minus;2,0] = <strong>[0, &minus;2, 2]</strong>
+    </div>
+
+    <div class="formula">
+      <div class="label">Iteration 3: Check with w = [0, &minus;2, 2]</div>
+      n=1: [0,&minus;2,2]&middot;[1,0,2] = 0+0+4 = 4. &nbsp; 4 &middot; (+1) = 4 &gt; 0 &#10003;<br>
+      n=2: [0,&minus;2,2]&middot;[1,1,1] = 0&minus;2+2 = 0. &nbsp; 0 &middot; (+1) = 0 &not;&gt; 0 &rarr; MISCLASSIFIED<br><br>
+      Update: w<sup>(3)</sup> = [0,&minus;2,2] + 1 &middot; [1,1,1] &middot; (+1) = <strong>[1, &minus;1, 3]</strong>
+    </div>
+
+    <div class="formula">
+      <div class="label">Iteration 4: Check with w = [1, &minus;1, 3]</div>
+      n=1: [1,&minus;1,3]&middot;[1,0,2] = 1+0+6 = 7. &nbsp; 7 &middot; (+1) = 7 &gt; 0 &#10003;<br>
+      n=2: [1,&minus;1,3]&middot;[1,1,1] = 1&minus;1+3 = 3. &nbsp; 3 &middot; (+1) = 3 &gt; 0 &#10003;<br>
+      n=3: [1,&minus;1,3]&middot;[1,2,0] = 1&minus;2+0 = &minus;1. &nbsp; (&minus;1)(&minus;1) = 1 &gt; 0 &#10003;<br><br>
+      <strong style="color:var(--green);font-size:1rem;">All correct! Converged at w = [1, &minus;1, 3]</strong>
+    </div>
+
+    <div class="takeaway">
+      <p><strong>Exam pattern:</strong> This exact type of exercise appears frequently. Always (1) check w<sup>T</sup>&phi;&middot;t &gt; 0 for each point, (2) update on the first misclassified one, (3) repeat. Track the weight vector at each step.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 19: EXAM CHEAT SHEET ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--orange-bg);color:var(--orange);">&#9733;</div>
+    <h2>Lectures 10 &amp; 11 &mdash; Exam Cheat Sheet</h2>
+  </div>
+
+  <div class="card" style="border-color:var(--accent);border-width:2px;">
+    <h3 style="color:var(--accent-light);">All 21 Key Formulas</h3>
+
+    <table>
+      <thead><tr><th>#</th><th>Formula</th><th>Name / Context</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>y(x) = f(w<sup>T</sup>&phi;(x))</td><td>Perceptron discriminant</td></tr>
+        <tr><td>2</td><td>f(a) = +1 if a &ge; 0, &minus;1 otherwise</td><td>Step activation</td></tr>
+        <tr><td>3</td><td>w<sup>T</sup>&phi;<sub>n</sub> &middot; t<sub>n</sub> &gt; 0</td><td>Correct classification condition</td></tr>
+        <tr><td>4</td><td>E<sub>P</sub>(w) = &minus;&sum;<sub>n&isin;M</sub> w<sup>T</sup>&phi;<sub>n</sub>t<sub>n</sub></td><td>Perceptron criterion</td></tr>
+        <tr><td>5</td><td>w<sup>(&tau;+1)</sup> = w<sup>(&tau;)</sup> + &eta;&phi;<sub>n</sub>t<sub>n</sub></td><td>Perceptron update rule</td></tr>
+        <tr><td>6</td><td>Total params = M(D+1) + K(M+1)</td><td>Parameter counting</td></tr>
+        <tr><td>7</td><td>a<sub>j</sub> = &sum;<sub>i</sub> w<sub>ji</sub>x<sub>i</sub> + w<sub>j0</sub></td><td>Hidden pre-activation</td></tr>
+        <tr><td>8</td><td>z<sub>j</sub> = h(a<sub>j</sub>)</td><td>Hidden activation</td></tr>
+        <tr><td>9</td><td>y<sub>k</sub> = &sigma;(&sum;<sub>j</sub> w<sub>kj</sub>z<sub>j</sub> + w<sub>k0</sub>)</td><td>Output activation</td></tr>
+        <tr><td>10</td><td>Symmetries: M! &times; 2<sup>M</sup></td><td>Weight-space equivalences</td></tr>
+        <tr><td>11</td><td>E = &frac12;&sum;(y<sub>k</sub> &minus; t<sub>k</sub>)&sup2;</td><td>Sum-of-squares loss</td></tr>
+        <tr><td>12</td><td>E = &minus;[t ln y + (1&minus;t) ln(1&minus;y)]</td><td>Binary cross-entropy</td></tr>
+        <tr><td>13</td><td>E = &minus;&sum;<sub>k</sub> t<sub>k</sub> ln y<sub>k</sub></td><td>Multiclass cross-entropy</td></tr>
+        <tr><td>14</td><td>softmax: y<sub>k</sub> = e<sup>a<sub>k</sub></sup>/&sum;<sub>j</sub>e<sup>a<sub>j</sub></sup></td><td>Softmax activation</td></tr>
+        <tr><td>15</td><td>&delta;<sub>j</sub> &equiv; &part;E/&part;a<sub>j</sub></td><td>Delta definition</td></tr>
+        <tr><td>16</td><td>&part;E/&part;w<sub>ji</sub> = &delta;<sub>j</sub> &middot; z<sub>i</sub></td><td>Core backprop formula</td></tr>
+        <tr><td>17</td><td>&delta;<sub>k</sub> = y<sub>k</sub> &minus; t<sub>k</sub></td><td>Output delta (canonical link)</td></tr>
+        <tr><td>18</td><td>&delta;<sub>j</sub> = h'(a<sub>j</sub>)&sum;<sub>k</sub>w<sub>kj</sub>&delta;<sub>k</sub></td><td>Hidden delta (backprop)</td></tr>
+        <tr><td>19</td><td>&sigma;'(a) = &sigma;(a)(1 &minus; &sigma;(a))</td><td>Sigmoid derivative</td></tr>
+        <tr><td>20</td><td>tanh'(a) = 1 &minus; tanh&sup2;(a)</td><td>Tanh derivative</td></tr>
+        <tr><td>21</td><td>w &larr; w &minus; &eta; &nabla;E</td><td>Gradient descent update</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card" style="border-color:var(--orange);">
+    <h3 style="color:var(--orange);">30 Key Terms</h3>
+
+    <div class="three-grid mt">
+      <div class="compare-card blue-card">
+        <h4>Perceptron &amp; Basics</h4>
+        <ul>
+          <li>Perceptron</li>
+          <li>Step activation</li>
+          <li>Linear separability</li>
+          <li>Discriminant function</li>
+          <li>Basis function &phi;(x)</li>
+          <li>Convergence theorem</li>
+          <li>Target coding {&minus;1,+1}</li>
+          <li>XOR problem</li>
+          <li>Decision boundary</li>
+          <li>Hyperplane</li>
+        </ul>
+      </div>
+      <div class="compare-card green-card">
+        <h4>Neural Networks</h4>
+        <ul>
+          <li>Feed-forward network</li>
+          <li>Hidden layer</li>
+          <li>Activation function</li>
+          <li>Sigmoid / Tanh / ReLU</li>
+          <li>Softmax</li>
+          <li>Pre-activation a<sub>j</sub></li>
+          <li>Adaptive basis functions</li>
+          <li>Universal approximation</li>
+          <li>Weight-space symmetry</li>
+          <li>Sign-flip / interchange</li>
+        </ul>
+      </div>
+      <div class="compare-card pink-card">
+        <h4>Backpropagation</h4>
+        <ul>
+          <li>Backpropagation</li>
+          <li>Chain rule</li>
+          <li>Delta &delta;<sub>j</sub></li>
+          <li>Forward pass</li>
+          <li>Backward pass</li>
+          <li>Cross-entropy loss</li>
+          <li>Sum-of-squares loss</li>
+          <li>Canonical link</li>
+          <li>Gradient descent</li>
+          <li>Vanishing gradient</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Practice Problems -->
+  <div class="card" style="border-color:var(--green);">
+    <h3 style="color:var(--green);">Practice Problems</h3>
+
+    <div style="margin-top:1rem;">
+      <p><strong>Q1 (Perceptron):</strong> Data points: &phi;<sub>1</sub>=(1,1,0), t<sub>1</sub>=+1; &phi;<sub>2</sub>=(1,0,1), t<sub>2</sub>=&minus;1. Starting from w=[0,0,0] with &eta;=1, perform perceptron updates until convergence or 3 iterations.</p>
+      <details style="margin:0.5rem 0 1rem 0;">
+        <summary style="cursor:pointer;color:var(--accent-light);font-weight:600;font-size:0.9rem;">Show Answer</summary>
+        <div class="formula" style="margin-top:0.5rem;">
+          <div class="label">Iteration 1</div>
+          n=1: [0,0,0]&middot;[1,1,0] = 0. 0&middot;(+1) = 0, not &gt; 0. Misclassified.<br>
+          w = [0,0,0] + [1,1,0]&middot;(+1) = [1,1,0]
+        </div>
+        <div class="formula">
+          <div class="label">Iteration 2</div>
+          n=1: [1,1,0]&middot;[1,1,0] = 2. 2&middot;(+1) = 2 &gt; 0 &#10003;<br>
+          n=2: [1,1,0]&middot;[1,0,1] = 1. 1&middot;(&minus;1) = &minus;1, not &gt; 0. Misclassified.<br>
+          w = [1,1,0] + [1,0,1]&middot;(&minus;1) = [0,1,&minus;1]
+        </div>
+        <div class="formula">
+          <div class="label">Iteration 3</div>
+          n=1: [0,1,&minus;1]&middot;[1,1,0] = 1. 1&middot;(+1) = 1 &gt; 0 &#10003;<br>
+          n=2: [0,1,&minus;1]&middot;[1,0,1] = &minus;1. (&minus;1)(&minus;1) = 1 &gt; 0 &#10003;<br>
+          All correct! w = [0, 1, &minus;1]
+        </div>
+      </details>
+
+      <p><strong>Q2 (Parameter Counting):</strong> A network has 10 inputs, two hidden layers with 8 and 4 units respectively, and 3 outputs. How many total parameters?</p>
+      <details style="margin:0.5rem 0 1rem 0;">
+        <summary style="cursor:pointer;color:var(--accent-light);font-weight:600;font-size:0.9rem;">Show Answer</summary>
+        <div class="formula" style="margin-top:0.5rem;">
+          Layer 1: 8 &times; (10 + 1) = 88<br>
+          Layer 2: 4 &times; (8 + 1) = 36<br>
+          Layer 3: 3 &times; (4 + 1) = 15<br>
+          Total = 88 + 36 + 15 = <strong>139 parameters</strong>
+        </div>
+      </details>
+
+      <p><strong>Q3 (Backprop):</strong> A network has 1 sigmoid hidden unit and 1 linear output. Given z<sub>1</sub> = 0.8 and &delta;<sub>out</sub> = &minus;0.3, with w<sub>11</sub><sup>(2)</sup> = 0.5. Compute the hidden delta &delta;<sub>1</sub>.</p>
+      <details style="margin:0.5rem 0 1rem 0;">
+        <summary style="cursor:pointer;color:var(--accent-light);font-weight:600;font-size:0.9rem;">Show Answer</summary>
+        <div class="formula" style="margin-top:0.5rem;">
+          &delta;<sub>1</sub> = h'(a<sub>1</sub>) &middot; w<sub>11</sub><sup>(2)</sup> &middot; &delta;<sub>out</sub><br>
+          h'(a<sub>1</sub>) = z<sub>1</sub>(1 &minus; z<sub>1</sub>) = 0.8 &times; 0.2 = 0.16 &nbsp; (sigmoid derivative)<br>
+          &delta;<sub>1</sub> = 0.16 &times; 0.5 &times; (&minus;0.3) = <strong>&minus;0.024</strong>
+        </div>
+      </details>
+
+      <p><strong>Q4 (Loss Selection):</strong> You are building a model to classify images into 5 animal categories. What output activation and loss function should you use? Why?</p>
+      <details style="margin:0.5rem 0 1rem 0;">
+        <summary style="cursor:pointer;color:var(--accent-light);font-weight:600;font-size:0.9rem;">Show Answer</summary>
+        <p style="font-size:0.88rem;color:var(--text-muted);margin-top:0.5rem;"><strong>Softmax activation</strong> with <strong>multiclass cross-entropy loss</strong>. Softmax outputs K=5 probabilities that sum to 1, which is appropriate for mutually exclusive classes. Cross-entropy is the canonical link for softmax, giving the clean gradient &delta;<sub>k</sub> = y<sub>k</sub> &minus; t<sub>k</sub> and avoiding the vanishing gradient problem that MSE would cause with softmax.</p>
+      </details>
+
+      <p><strong>Q5 (XOR):</strong> Explain why a single perceptron cannot solve XOR. Describe a two-layer solution.</p>
+      <details style="margin:0.5rem 0 1rem 0;">
+        <summary style="cursor:pointer;color:var(--accent-light);font-weight:600;font-size:0.9rem;">Show Answer</summary>
+        <p style="font-size:0.88rem;color:var(--text-muted);margin-top:0.5rem;">A single perceptron draws one linear boundary (a line in 2D). In XOR, the positive examples (0,1) and (1,0) are on opposite corners of the unit square, as are the negative examples (0,0) and (1,1). No single line can separate them. A two-layer solution uses hidden units computing z<sub>1</sub> = OR(x<sub>1</sub>,x<sub>2</sub>) and z<sub>2</sub> = AND(x<sub>1</sub>,x<sub>2</sub>). In the (z<sub>1</sub>,z<sub>2</sub>) space, the four points become (0,0), (1,0), (1,0), (1,1) &mdash; and now a single line z<sub>1</sub> &minus; z<sub>2</sub> = 0.5 separates the classes. The network learns a new representation where the problem becomes linearly separable.</p>
+      </details>
+
+      <p><strong>Q6 (Symmetries):</strong> A network has M=3 hidden units. How many equivalent weight configurations exist for each minimum?</p>
+      <details style="margin:0.5rem 0 1rem 0;">
+        <summary style="cursor:pointer;color:var(--accent-light);font-weight:600;font-size:0.9rem;">Show Answer</summary>
+        <div class="formula" style="margin-top:0.5rem;">
+          M! &times; 2<sup>M</sup> = 3! &times; 2<sup>3</sup> = 6 &times; 8 = <strong>48 equivalent configurations</strong>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <!-- Common Exam Traps -->
+  <div class="card" style="border-color:var(--red);">
+    <h3 style="color:var(--red);">Common Exam Traps</h3>
+    <div class="three-grid mt">
+      <div class="compare-card red-card">
+        <h4>Trap 1</h4>
+        <p>"Is backprop an optimizer?" &mdash; <strong>No!</strong> Backprop computes gradients. The optimizer (SGD, Adam, etc.) uses those gradients to update weights.</p>
+      </div>
+      <div class="compare-card red-card">
+        <h4>Trap 2</h4>
+        <p>"Perceptron target coding?" &mdash; It uses <strong>{&minus;1, +1}</strong>, not {0, 1}. This is different from sigmoid/logistic regression outputs.</p>
+      </div>
+      <div class="compare-card red-card">
+        <h4>Trap 3</h4>
+        <p>"Forgetting biases in parameter count" &mdash; Always include the +1 terms: M(D<strong>+1</strong>) + K(M<strong>+1</strong>). Biases are parameters too!</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  EBA3530 Machine Learning &middot; Lectures 10 &amp; 11 Summary &middot; BI Norwegian Business School &middot; Spring 2026<br>
+  Generated for exam preparation &mdash; covers Perceptron, Neural Networks, and Backpropagation
+</footer>
+
+</body>
+</html>

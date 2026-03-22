@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EBA3530 Lectures 4 &amp; 5 — Visual Summary</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  :root {
+    --bg: #0f0f13;
+    --surface: #1a1a24;
+    --surface2: #22223a;
+    --border: #2d2d4a;
+    --text: #e4e4ef;
+    --text-muted: #8888a8;
+    --accent: #6c63ff;
+    --accent-light: #8b83ff;
+    --green: #22c55e;
+    --green-bg: rgba(34,197,94,0.1);
+    --red: #ef4444;
+    --red-bg: rgba(239,68,68,0.1);
+    --orange: #f59e0b;
+    --orange-bg: rgba(245,158,11,0.1);
+    --blue: #3b82f6;
+    --blue-bg: rgba(59,130,246,0.1);
+    --pink: #ec4899;
+    --pink-bg: rgba(236,72,153,0.1);
+    --cyan: #06b6d4;
+    --cyan-bg: rgba(6,182,212,0.1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    text-align: center;
+    padding: 4rem 2rem;
+    margin-bottom: 3rem;
+    background: linear-gradient(135deg, #1e1b4b, #312e81, #1e1b4b);
+    border-radius: 24px;
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 40%, rgba(108,99,255,0.15), transparent 60%),
+                radial-gradient(circle at 70% 60%, rgba(236,72,153,0.1), transparent 60%);
+  }
+  .hero * { position: relative; }
+  .hero h1 {
+    font-size: 2.8rem;
+    font-weight: 900;
+    letter-spacing: -1px;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(135deg, #fff, #c7d2fe);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero .subtitle {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+  }
+  .hero .tag {
+    display: inline-block;
+    background: rgba(108,99,255,0.2);
+    border: 1px solid rgba(108,99,255,0.3);
+    padding: 0.35rem 1rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    color: var(--accent-light);
+    font-weight: 600;
+  }
+
+  /* ── Exam Alert ── */
+  .exam-alert {
+    background: linear-gradient(135deg, rgba(245,158,11,0.08), rgba(239,68,68,0.06));
+    border: 1px solid rgba(245,158,11,0.25);
+    border-radius: 16px;
+    padding: 1.5rem 2rem;
+    margin-bottom: 3rem;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+  .exam-alert .icon { font-size: 1.6rem; flex-shrink: 0; margin-top: 2px; }
+  .exam-alert h3 { color: var(--orange); font-size: 1rem; margin-bottom: 0.3rem; }
+  .exam-alert p { font-size: 0.9rem; color: var(--text-muted); }
+  .exam-alert ul { font-size: 0.88rem; color: var(--text-muted); margin-top: 0.4rem; padding-left: 1.2rem; }
+  .exam-alert li { margin-bottom: 0.2rem; }
+
+  /* ── Section ── */
+  .section {
+    margin-bottom: 3rem;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+  .section-num {
+    width: 40px; height: 40px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .section-header h2 {
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+
+  /* ── Cards ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.8rem;
+    margin-bottom: 1.25rem;
+  }
+  .card h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+  }
+  .card p, .card li {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+  }
+  .card ul { padding-left: 1.2rem; }
+  .card li { margin-bottom: 0.3rem; }
+
+  /* ── Visual Diagrams ── */
+  .diagram {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin: 1rem 0;
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    overflow-x: auto;
+  }
+
+  /* ── Compare Grid ── */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+  @media (max-width: 700px) {
+    .compare-grid { grid-template-columns: 1fr; }
+  }
+  .compare-card {
+    border-radius: 16px;
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+  }
+  .compare-card h4 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .compare-card p, .compare-card li {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.75;
+  }
+  .compare-card ul { padding-left: 1.1rem; }
+
+  /* Color Variants */
+  .green-card { background: var(--green-bg); border-color: rgba(34,197,94,0.2); }
+  .green-card h4 { color: var(--green); }
+  .red-card { background: var(--red-bg); border-color: rgba(239,68,68,0.2); }
+  .red-card h4 { color: var(--red); }
+  .blue-card { background: var(--blue-bg); border-color: rgba(59,130,246,0.2); }
+  .blue-card h4 { color: var(--blue); }
+  .pink-card { background: var(--pink-bg); border-color: rgba(236,72,153,0.2); }
+  .pink-card h4 { color: var(--pink); }
+  .orange-card { background: var(--orange-bg); border-color: rgba(245,158,11,0.2); }
+  .orange-card h4 { color: var(--orange); }
+  .cyan-card { background: var(--cyan-bg); border-color: rgba(6,182,212,0.2); }
+  .cyan-card h4 { color: var(--cyan); }
+
+  /* ── Formula Box ── */
+  .formula {
+    background: var(--surface2);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 10px 10px 0;
+    padding: 1.2rem 1.5rem;
+    margin: 1rem 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.92rem;
+    color: var(--accent-light);
+    overflow-x: auto;
+  }
+  .formula .label {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+  }
+
+  /* ── Pipeline ── */
+  .pipeline {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 1rem 0;
+  }
+  .pipe-step {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 0.7rem 1.1rem;
+    border-radius: 10px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .pipe-arrow {
+    color: var(--accent);
+    font-size: 1.2rem;
+    padding: 0 0.3rem;
+    font-weight: 700;
+  }
+
+  /* ── Table ── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.88rem;
+  }
+  th {
+    background: var(--surface2);
+    color: var(--accent-light);
+    padding: 0.75rem 1rem;
+    text-align: left;
+    font-weight: 600;
+    border-bottom: 2px solid var(--border);
+  }
+  td {
+    padding: 0.65rem 1rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+  tr:hover td { background: rgba(108,99,255,0.04); }
+
+  /* ── SVG Diagrams ── */
+  svg text { font-family: 'Inter', sans-serif; }
+
+  /* ── Key Takeaway ── */
+  .takeaway {
+    background: linear-gradient(135deg, rgba(108,99,255,0.08), rgba(59,130,246,0.06));
+    border: 1px solid rgba(108,99,255,0.2);
+    border-radius: 14px;
+    padding: 1.3rem 1.6rem;
+    margin: 1rem 0;
+  }
+  .takeaway strong { color: var(--accent-light); }
+  .takeaway p { font-size: 0.9rem; color: var(--text-muted); }
+
+  /* ── Spacing helpers ── */
+  .mt { margin-top: 1rem; }
+  .mb { margin-bottom: 1rem; }
+
+  /* ── Three-col grid ── */
+  .three-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+  @media (max-width: 800px) {
+    .three-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ── Inline highlight ── */
+  .hl {
+    background: rgba(108,99,255,0.15);
+    padding: 0.15rem 0.5rem;
+    border-radius: 5px;
+    font-weight: 600;
+    color: var(--accent-light);
+    font-size: 0.88rem;
+  }
+
+  /* ── Footer ── */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    border-top: 1px solid var(--border);
+    margin-top: 2rem;
+  }
+</style>
+</head>
+<body>
+
+<!-- ════════════════ HERO ════════════════ -->
+<div class="hero">
+  <h1>Machine Learning &mdash; Lectures 4 &amp; 5</h1>
+  <p class="subtitle">EBA3530 &middot; BI Norwegian Business School &middot; Spring 2026</p>
+  <span class="tag">Bayesian Statistics &amp; OOP in Python</span>
+</div>
+
+<!-- ════════════════ EXAM ALERT ════════════════ -->
+<div class="exam-alert">
+  <span class="icon">&#9888;&#65039;</span>
+  <div>
+    <h3>What the Exam Tests from Lectures 4 &amp; 5</h3>
+    <p>Based on past exams (2023-2025), Lectures 4 &amp; 5 concepts appear in these question types:</p>
+    <ul>
+      <li><strong>Bayes' Theorem calculations</strong> &mdash; compute posterior from given prior and likelihood</li>
+      <li><strong>Frequentist vs Bayesian</strong> &mdash; explain philosophical differences, when each is appropriate</li>
+      <li><strong>Conjugate models</strong> &mdash; derive posterior for Beta-Binomial, Gamma-Exponential by hand</li>
+      <li><strong>MLE vs MAP</strong> &mdash; explain the difference, write down the optimization objective</li>
+      <li><strong>OOP concepts</strong> &mdash; define class, object, encapsulation; implement simple ML algorithms as classes</li>
+      <li><strong>K-Means OOP</strong> &mdash; read/write Python code implementing K-Means with classes</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════════ -->
+<!-- ═══════════════ LECTURE 4: BAYESIAN STATISTICS ═════════════════ -->
+<!-- ════════════════════════════════════════════════════════════════════ -->
+
+<div style="text-align:center;margin-bottom:2rem;">
+  <span style="display:inline-block;background:rgba(108,99,255,0.15);border:1px solid rgba(108,99,255,0.3);padding:0.5rem 2rem;border-radius:999px;font-size:1.1rem;color:var(--accent-light);font-weight:700;letter-spacing:1px;">LECTURE 4 &mdash; BAYESIAN STATISTICS</span>
+</div>
+
+<!-- ════════════════ SECTION 1: FREQUENTIST VS BAYESIAN ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--blue-bg);color:var(--blue);">1</div>
+    <h2>Frequentist vs Bayesian</h2>
+  </div>
+
+  <div class="card">
+    <h3>Two Philosophies of Probability</h3>
+    <p>These are fundamentally different worldviews about what "probability" means and how to do inference. Understanding this distinction is critical for the entire Bayesian ML portion of the course.</p>
+
+    <div class="compare-grid mt">
+      <div class="compare-card blue-card">
+        <h4>Frequentist Approach</h4>
+        <ul>
+          <li><strong>Probability =</strong> long-run frequency of events</li>
+          <li><strong>Parameters:</strong> fixed but unknown constants</li>
+          <li><strong>Data:</strong> random (repeatable experiments)</li>
+          <li><strong>Inference:</strong> point estimates + confidence intervals</li>
+          <li><strong>Method:</strong> Maximum Likelihood Estimation (MLE)</li>
+          <li><strong>Example:</strong> "The coin has some true P(heads) = 0.5; we estimate it from data."</li>
+        </ul>
+      </div>
+      <div class="compare-card pink-card">
+        <h4>Bayesian Approach</h4>
+        <ul>
+          <li><strong>Probability =</strong> degree of belief / uncertainty</li>
+          <li><strong>Parameters:</strong> random variables with distributions</li>
+          <li><strong>Data:</strong> fixed (once observed)</li>
+          <li><strong>Inference:</strong> full posterior distribution over parameters</li>
+          <li><strong>Method:</strong> Bayes' theorem (prior &times; likelihood)</li>
+          <li><strong>Example:</strong> "Before seeing data, I believe P(heads) is around 0.5; data updates my belief."</li>
+        </ul>
+      </div>
+    </div>
+
+    <table>
+      <thead><tr><th>Aspect</th><th>Frequentist</th><th>Bayesian</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Probability</strong></td><td>Objective: long-run frequency</td><td>Subjective: degree of belief</td></tr>
+        <tr><td><strong>Parameters</strong></td><td>Fixed (unknown constants)</td><td>Random variables with distributions</td></tr>
+        <tr><td><strong>Data</strong></td><td>Random (repeatable)</td><td>Fixed (once observed)</td></tr>
+        <tr><td><strong>Prior knowledge</strong></td><td>Not used formally</td><td>Encoded as prior distribution</td></tr>
+        <tr><td><strong>Result</strong></td><td>Point estimate + CI</td><td>Full posterior distribution</td></tr>
+        <tr><td><strong>Small data</strong></td><td>Can overfit / unreliable</td><td>Prior regularizes; more stable</td></tr>
+        <tr><td><strong>Large data</strong></td><td>Works very well</td><td>Prior washes out; converges to MLE</td></tr>
+      </tbody>
+    </table>
+
+    <div class="takeaway">
+      <p><strong>Key insight:</strong> With enough data, Bayesian and Frequentist methods converge to the same answer. The Bayesian advantage is most dramatic with <strong>small datasets</strong>, where the prior provides crucial regularization.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 2: COX'S THEOREM ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--cyan-bg);color:var(--cyan);">2</div>
+    <h2>Cox's Theorem</h2>
+  </div>
+
+  <div class="card">
+    <h3>From Common Sense to Probability Rules</h3>
+    <p>Cox's Theorem (1946) shows that if you want a system of reasoning about uncertainty that satisfies basic <strong>common sense axioms</strong>, you are forced to use the rules of probability theory.</p>
+
+    <div class="three-grid mt">
+      <div class="compare-card cyan-card">
+        <h4>Axiom 1</h4>
+        <p>Degrees of belief can be <strong>ordered</strong> (you can say "A is more plausible than B").</p>
+      </div>
+      <div class="compare-card blue-card">
+        <h4>Axiom 2</h4>
+        <p>Degrees of belief must be <strong>consistent</strong> (no contradictions in your reasoning).</p>
+      </div>
+      <div class="compare-card green-card">
+        <h4>Axiom 3</h4>
+        <p>Beliefs should relate to the <strong>real world</strong> quantitatively (representable as real numbers).</p>
+      </div>
+    </div>
+
+    <div class="diagram">
+      <svg width="700" height="120" viewBox="0 0 700 120">
+        <text x="20" y="35" fill="#06b6d4" font-size="14" font-weight="700">Common Sense Axioms</text>
+        <text x="20" y="60" fill="#888" font-size="12">Ordering + Consistency</text>
+        <text x="20" y="80" fill="#888" font-size="12">+ Quantitative beliefs</text>
+
+        <text x="260" y="55" fill="#6c63ff" font-size="28" font-weight="700">&rArr;</text>
+
+        <text x="330" y="35" fill="#8b83ff" font-size="14" font-weight="700">Sum Rule:</text>
+        <text x="330" y="60" fill="#8b83ff" font-size="13" font-weight="500">p(A) + p(not A) = 1</text>
+
+        <text x="530" y="35" fill="#ec4899" font-size="14" font-weight="700">Product Rule:</text>
+        <text x="530" y="60" fill="#ec4899" font-size="13" font-weight="500">p(A,B) = p(A|B) &middot; p(B)</text>
+
+        <text x="330" y="100" fill="#22c55e" font-size="12" font-weight="600">These two rules give us ALL of probability theory, including Bayes' theorem!</text>
+      </svg>
+    </div>
+
+    <div class="takeaway">
+      <p><strong>Why this matters:</strong> Cox's theorem provides a <strong>philosophical justification</strong> for using probability to reason about uncertainty. Bayesian inference isn't just one option &mdash; it's the <strong>only</strong> logically consistent way to update beliefs with data.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 3: BAYES' THEOREM ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--green-bg);color:var(--green);">3</div>
+    <h2>Bayes' Theorem</h2>
+  </div>
+
+  <div class="card">
+    <h3>The Core Formula</h3>
+    <p>Bayes' theorem tells us how to <strong>update our beliefs</strong> about parameters <strong>w</strong> after observing data <strong>D</strong>.</p>
+
+    <div class="formula" style="text-align:center;font-size:1.1rem;">
+      <div class="label">Bayes' Theorem</div>
+      p(w | D) = p(D | w) &middot; p(w) / p(D)
+    </div>
+
+    <div class="formula" style="text-align:center;font-size:1rem;">
+      <div class="label">Proportional Form (often more practical)</div>
+      p(w | D) &prop; p(D | w) &middot; p(w)
+      <div style="font-family:'Inter',sans-serif;font-size:0.82rem;color:var(--text-muted);margin-top:0.5rem;">
+        We can drop p(D) because it's a constant with respect to w (just a normalizer).
+      </div>
+    </div>
+
+    <!-- Visual flow diagram -->
+    <div class="diagram">
+      <svg width="750" height="280" viewBox="0 0 750 280">
+        <!-- Prior box -->
+        <rect x="20" y="20" width="160" height="90" rx="14" fill="rgba(59,130,246,0.12)" stroke="#3b82f6" stroke-width="2"/>
+        <text x="100" y="50" fill="#3b82f6" font-size="14" font-weight="700" text-anchor="middle">PRIOR p(w)</text>
+        <text x="100" y="72" fill="#888" font-size="11" text-anchor="middle">What you believe</text>
+        <text x="100" y="88" fill="#888" font-size="11" text-anchor="middle">BEFORE seeing data</text>
+
+        <!-- Multiplication sign -->
+        <text x="210" y="70" fill="#8b83ff" font-size="28" font-weight="700">&times;</text>
+
+        <!-- Likelihood box -->
+        <rect x="240" y="20" width="180" height="90" rx="14" fill="rgba(236,72,153,0.12)" stroke="#ec4899" stroke-width="2"/>
+        <text x="330" y="50" fill="#ec4899" font-size="14" font-weight="700" text-anchor="middle">LIKELIHOOD p(D|w)</text>
+        <text x="330" y="72" fill="#888" font-size="11" text-anchor="middle">How probable is the data</text>
+        <text x="330" y="88" fill="#888" font-size="11" text-anchor="middle">given these parameters?</text>
+
+        <!-- Division sign -->
+        <text x="450" y="70" fill="#8b83ff" font-size="28" font-weight="700">&divide;</text>
+
+        <!-- Evidence box -->
+        <rect x="480" y="20" width="160" height="90" rx="14" fill="rgba(245,158,11,0.12)" stroke="#f59e0b" stroke-width="2"/>
+        <text x="560" y="50" fill="#f59e0b" font-size="14" font-weight="700" text-anchor="middle">EVIDENCE p(D)</text>
+        <text x="560" y="72" fill="#888" font-size="11" text-anchor="middle">Normalizing constant</text>
+        <text x="560" y="88" fill="#888" font-size="11" text-anchor="middle">(often intractable)</text>
+
+        <!-- Arrow down -->
+        <text x="330" y="145" fill="#6c63ff" font-size="28" font-weight="700">&darr;</text>
+
+        <!-- Posterior box -->
+        <rect x="200" y="160" width="260" height="100" rx="14" fill="rgba(34,197,94,0.12)" stroke="#22c55e" stroke-width="2"/>
+        <text x="330" y="195" fill="#22c55e" font-size="16" font-weight="800" text-anchor="middle">POSTERIOR p(w|D)</text>
+        <text x="330" y="218" fill="#888" font-size="12" text-anchor="middle">Updated belief about parameters</text>
+        <text x="330" y="238" fill="#888" font-size="12" text-anchor="middle">AFTER seeing data</text>
+
+        <!-- Labels on side -->
+        <text x="670" y="65" fill="#555" font-size="11" text-anchor="middle">Input</text>
+        <text x="670" y="210" fill="#22c55e" font-size="11" font-weight="600" text-anchor="middle">Output</text>
+      </svg>
+    </div>
+
+    <table>
+      <thead><tr><th>Component</th><th>Symbol</th><th>What It Represents</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Posterior</strong></td><td style="color:var(--green);">p(w | D)</td><td>Our updated belief about w after seeing data D</td></tr>
+        <tr><td><strong>Likelihood</strong></td><td style="color:var(--pink);">p(D | w)</td><td>How likely is the observed data under parameter values w</td></tr>
+        <tr><td><strong>Prior</strong></td><td style="color:var(--blue);">p(w)</td><td>Our initial belief about w before seeing data</td></tr>
+        <tr><td><strong>Evidence</strong></td><td style="color:var(--orange);">p(D)</td><td>The total probability of the data across all possible w (normalizer)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Prior to Posterior visualization -->
+  <div class="card">
+    <h3>Prior &rarr; Likelihood &rarr; Posterior (Visual)</h3>
+    <p>This diagram shows how a prior distribution is updated by the likelihood to produce the posterior. As you get more data, the posterior becomes sharper (more certain).</p>
+
+    <div class="diagram">
+      <svg width="750" height="260" viewBox="0 0 750 260">
+        <!-- Prior curve (wide/flat) -->
+        <text x="120" y="25" fill="#3b82f6" font-size="13" font-weight="700" text-anchor="middle">Prior p(w)</text>
+        <text x="120" y="42" fill="#888" font-size="10" text-anchor="middle">Wide = uncertain</text>
+        <!-- Bell curve (wide) -->
+        <path d="M 20,200 Q 40,195 55,180 Q 70,155 85,120 Q 100,85 120,70 Q 140,85 155,120 Q 170,155 185,180 Q 200,195 220,200" fill="none" stroke="#3b82f6" stroke-width="2.5"/>
+        <line x1="20" y1="200" x2="220" y2="200" stroke="#444" stroke-width="1"/>
+
+        <!-- Times sign -->
+        <text x="255" y="140" fill="#8b83ff" font-size="24" font-weight="700">&times;</text>
+
+        <!-- Likelihood curve (medium) -->
+        <text x="380" y="25" fill="#ec4899" font-size="13" font-weight="700" text-anchor="middle">Likelihood p(D|w)</text>
+        <text x="380" y="42" fill="#888" font-size="10" text-anchor="middle">Data says w is here</text>
+        <!-- Bell curve (shifted right, medium width) -->
+        <path d="M 290,200 Q 310,198 330,190 Q 350,170 365,130 Q 380,80 395,65 Q 410,80 425,130 Q 440,170 455,190 Q 475,198 490,200" fill="none" stroke="#ec4899" stroke-width="2.5"/>
+        <line x1="290" y1="200" x2="490" y2="200" stroke="#444" stroke-width="1"/>
+
+        <!-- Equals sign -->
+        <text x="520" y="140" fill="#8b83ff" font-size="24" font-weight="700">=</text>
+
+        <!-- Posterior curve (narrow/peaked) -->
+        <text x="635" y="25" fill="#22c55e" font-size="13" font-weight="700" text-anchor="middle">Posterior p(w|D)</text>
+        <text x="635" y="42" fill="#888" font-size="10" text-anchor="middle">Narrow = more certain</text>
+        <!-- Bell curve (narrow, between prior and likelihood) -->
+        <path d="M 555,200 Q 575,199 590,195 Q 605,180 618,140 Q 630,80 635,55 Q 640,80 652,140 Q 665,180 678,195 Q 693,199 715,200" fill="none" stroke="#22c55e" stroke-width="2.5"/>
+        <line x1="555" y1="200" x2="715" y2="200" stroke="#444" stroke-width="1"/>
+
+        <!-- w axis labels -->
+        <text x="120" y="220" fill="#555" font-size="10" text-anchor="middle">w</text>
+        <text x="380" y="220" fill="#555" font-size="10" text-anchor="middle">w</text>
+        <text x="635" y="220" fill="#555" font-size="10" text-anchor="middle">w</text>
+
+        <!-- Annotation -->
+        <text x="375" y="250" fill="#8b83ff" font-size="11" font-weight="600" text-anchor="middle">Posterior is a COMPROMISE between prior and likelihood, weighted by certainty</text>
+      </svg>
+    </div>
+
+    <div class="takeaway">
+      <p><strong>Intuition:</strong> The posterior sits <strong>between</strong> the prior and the likelihood. With more data (stronger likelihood), the posterior shifts toward the data. With a strong prior and little data, the posterior stays close to the prior.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 4: EVIDENCE / MARGINAL LIKELIHOOD ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--orange-bg);color:var(--orange);">4</div>
+    <h2>Evidence / Marginal Likelihood</h2>
+  </div>
+
+  <div class="card">
+    <h3>The Denominator in Bayes' Theorem</h3>
+    <p>The evidence (also called <strong>marginal likelihood</strong>) is the probability of the data averaged over all possible parameter values. It ensures the posterior integrates to 1.</p>
+
+    <div class="formula" style="text-align:center;font-size:1.05rem;">
+      <div class="label">Evidence / Marginal Likelihood</div>
+      p(D) = &int; p(D | w) &middot; p(w) dw
+    </div>
+
+    <div class="compare-grid mt">
+      <div class="compare-card orange-card">
+        <h4>Why It's Hard</h4>
+        <ul>
+          <li>Requires integrating over <strong>all possible</strong> parameter values</li>
+          <li>In high dimensions, this integral is <strong>intractable</strong> (cannot be computed analytically)</li>
+          <li>This is why we often use the <strong>proportional form</strong> and avoid computing p(D) directly</li>
+        </ul>
+      </div>
+      <div class="compare-card green-card">
+        <h4>Why It Matters</h4>
+        <ul>
+          <li>Used for <strong>model comparison</strong> (Bayesian model selection)</li>
+          <li>Higher p(D) = model explains data better</li>
+          <li>Automatically penalizes overly complex models (<strong>Occam's razor</strong>)</li>
+          <li>In conjugate models, it can be computed in closed form</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="takeaway">
+      <p><strong>Exam tip:</strong> When asked to compute the posterior, you can often use the proportional form <span class="hl">p(w|D) &prop; p(D|w) &middot; p(w)</span> and then recognize the resulting distribution by its functional form, avoiding the need to compute p(D) at all.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 5: MAXIMUM LIKELIHOOD ESTIMATION ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--pink-bg);color:var(--pink);">5</div>
+    <h2>Maximum Likelihood Estimation (MLE)</h2>
+  </div>
+
+  <div class="card">
+    <h3>The Frequentist Optimization</h3>
+    <p>MLE finds the parameter values that <strong>maximize the probability of the observed data</strong>. No prior is used &mdash; only the likelihood.</p>
+
+    <div class="formula" style="text-align:center;font-size:1.05rem;">
+      <div class="label">MLE Objective</div>
+      w<sub>ML</sub> = argmax<sub>w</sub> p(D | w)
+    </div>
+
+    <div class="formula" style="text-align:center;font-size:1.05rem;">
+      <div class="label">Negative Log-Likelihood (what we minimize in practice)</div>
+      w<sub>ML</sub> = argmin<sub>w</sub> [ &minus;log p(D | w) ]
+      <div style="font-family:'Inter',sans-serif;font-size:0.82rem;color:var(--text-muted);margin-top:0.5rem;">
+        Taking log turns products into sums (easier math). Negating turns max into min (convention in optimization).
+      </div>
+    </div>
+
+    <div class="pipeline mt">
+      <div class="pipe-step" style="border-color:var(--pink);color:var(--pink);">Write<br>likelihood</div>
+      <span class="pipe-arrow">&rarr;</span>
+      <div class="pipe-step" style="border-color:var(--accent);color:var(--accent);">Take<br>log</div>
+      <span class="pipe-arrow">&rarr;</span>
+      <div class="pipe-step" style="border-color:var(--cyan);color:var(--cyan);">Take<br>derivative</div>
+      <span class="pipe-arrow">&rarr;</span>
+      <div class="pipe-step" style="border-color:var(--green);color:var(--green);">Set = 0<br>&amp; solve</div>
+      <span class="pipe-arrow">&rarr;</span>
+      <div class="pipe-step" style="border-color:var(--orange);color:var(--orange);">w<sub>ML</sub></div>
+    </div>
+
+    <div class="compare-grid mt">
+      <div class="compare-card pink-card">
+        <h4>Advantage</h4>
+        <ul>
+          <li>Simple and well-understood</li>
+          <li>No need to choose a prior</li>
+          <li>Consistent: converges to true value with enough data</li>
+        </ul>
+      </div>
+      <div class="compare-card red-card">
+        <h4>Disadvantage</h4>
+        <ul>
+          <li>Can <strong>overfit</strong> with small data</li>
+          <li>Gives a single point estimate (no uncertainty)</li>
+          <li>Can give <strong>absurd results</strong> with little data (see Section 6)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 6: ROLE OF PRIORS ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--red-bg);color:var(--red);">6</div>
+    <h2>Role of Priors</h2>
+  </div>
+
+  <div class="card">
+    <h3>Coin Toss Example: Why Priors Matter</h3>
+    <p>You toss a coin 3 times and get 3 heads. What is P(heads)?</p>
+
+    <div class="compare-grid mt">
+      <div class="compare-card red-card">
+        <h4>MLE (Frequentist)</h4>
+        <p>P(heads) = 3/3 = <strong style="font-size:1.2rem;">1.0</strong></p>
+        <p style="margin-top:0.5rem;">MLE says the coin <strong>always</strong> lands heads. This is clearly absurd for a real coin &mdash; you'd never bet your life on the next toss being heads!</p>
+      </div>
+      <div class="compare-card green-card">
+        <h4>Bayesian (with prior)</h4>
+        <p>Using a Beta(2,2) prior (belief that fair coins are common):</p>
+        <p>P(heads) = (3+2)/(3+0+2+2) = <strong style="font-size:1.2rem;">5/7 &asymp; 0.71</strong></p>
+        <p style="margin-top:0.5rem;">The prior <strong>pulls back</strong> from the extreme MLE estimate toward something more reasonable.</p>
+      </div>
+    </div>
+
+    <div class="diagram">
+      <svg width="700" height="180" viewBox="0 0 700 180">
+        <!-- Number line -->
+        <line x1="50" y1="100" x2="650" y2="100" stroke="#444" stroke-width="2"/>
+        <!-- Ticks -->
+        <line x1="50" y1="95" x2="50" y2="105" stroke="#666" stroke-width="2"/>
+        <text x="50" y="125" fill="#888" font-size="12" text-anchor="middle">0.0</text>
+        <line x1="350" y1="95" x2="350" y2="105" stroke="#666" stroke-width="2"/>
+        <text x="350" y="125" fill="#888" font-size="12" text-anchor="middle">0.5</text>
+        <line x1="650" y1="95" x2="650" y2="105" stroke="#666" stroke-width="2"/>
+        <text x="650" y="125" fill="#888" font-size="12" text-anchor="middle">1.0</text>
+
+        <!-- Prior marker -->
+        <circle cx="350" cy="100" r="8" fill="none" stroke="#3b82f6" stroke-width="2.5"/>
+        <text x="350" y="80" fill="#3b82f6" font-size="11" font-weight="600" text-anchor="middle">Prior mean (0.5)</text>
+
+        <!-- MLE marker -->
+        <circle cx="650" cy="100" r="8" fill="#ef4444"/>
+        <text x="650" y="80" fill="#ef4444" font-size="11" font-weight="600" text-anchor="middle">MLE = 1.0</text>
+        <text x="650" y="155" fill="#ef4444" font-size="10" text-anchor="middle">Extreme!</text>
+
+        <!-- Bayesian marker -->
+        <circle cx="528" cy="100" r="8" fill="#22c55e"/>
+        <text x="528" y="80" fill="#22c55e" font-size="11" font-weight="600" text-anchor="middle">Bayesian &asymp; 0.71</text>
+        <text x="528" y="155" fill="#22c55e" font-size="10" text-anchor="middle">Sensible</text>
+
+        <!-- Arrow showing pull -->
+        <path d="M 640,65 Q 580,40 535,65" fill="none" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrowYellow)"/>
+        <defs><marker id="arrowYellow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#f59e0b"/></marker></defs>
+        <text x="585" y="45" fill="#f59e0b" font-size="10" font-weight="600" text-anchor="middle">Prior pulls back</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Die Rolling Example: Context as Prior Knowledge</h3>
+    <p>You roll a die 3 times and get: 6, 6, 6. What do you believe?</p>
+
+    <div class="compare-grid mt">
+      <div class="compare-card blue-card">
+        <h4>Frequentist (no context)</h4>
+        <p>MLE: P(6) = 3/3 = 1. The die always shows 6.</p>
+        <p style="margin-top:0.5rem;">This is the pure data-driven answer. No external information used.</p>
+      </div>
+      <div class="compare-card cyan-card">
+        <h4>Bayesian (with context)</h4>
+        <p><strong>Context 1:</strong> Regular die from a board game &rarr; Strong prior toward P(6)=1/6. Three 6s? Just luck. Your posterior barely moves.</p>
+        <p style="margin-top:0.5rem;"><strong>Context 2:</strong> Die from a known cheater &rarr; Weak prior. You update heavily toward the data: P(6) is high.</p>
+      </div>
+    </div>
+
+    <div class="takeaway">
+      <p><strong>The Bayesian encodes context.</strong> The same data can lead to very different conclusions depending on prior knowledge. This is a <strong>feature</strong>, not a bug &mdash; it captures the reality that background knowledge matters.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 7: CONJUGATE MODELS ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:rgba(108,99,255,0.12);color:var(--accent);">7</div>
+    <h2>Conjugate Models</h2>
+  </div>
+
+  <div class="card">
+    <h3>What is Conjugacy?</h3>
+    <p>A prior is <strong>conjugate</strong> to a likelihood if the posterior has the <strong>same distributional family</strong> as the prior. This is the key trick that makes Bayesian calculations tractable by hand.</p>
+
+    <div class="pipeline mt">
+      <div class="pipe-step" style="border-color:var(--blue);color:var(--blue);">Prior<br>(family F)</div>
+      <span class="pipe-arrow">&times;</span>
+      <div class="pipe-step" style="border-color:var(--pink);color:var(--pink);">Likelihood</div>
+      <span class="pipe-arrow">=</span>
+      <div class="pipe-step" style="border-color:var(--green);color:var(--green);">Posterior<br>(family F!)</div>
+    </div>
+
+    <table class="mt">
+      <thead><tr><th>Likelihood</th><th>Conjugate Prior</th><th>Posterior</th></tr></thead>
+      <tbody>
+        <tr><td>Binomial</td><td style="color:var(--accent-light);">Beta</td><td style="color:var(--green);">Beta</td></tr>
+        <tr><td>Exponential</td><td style="color:var(--accent-light);">Gamma</td><td style="color:var(--green);">Gamma</td></tr>
+        <tr><td>Gamma</td><td style="color:var(--accent-light);">Gamma</td><td style="color:var(--green);">Gamma</td></tr>
+        <tr><td>Gaussian (known variance)</td><td style="color:var(--accent-light);">Gaussian</td><td style="color:var(--green);">Gaussian</td></tr>
+        <tr><td>Poisson</td><td style="color:var(--accent-light);">Gamma</td><td style="color:var(--green);">Gamma</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Gamma-Gamma Model -->
+  <div class="card" style="border-color:var(--cyan);">
+    <h3 style="color:var(--cyan);">Conjugate Model 1: Gamma-Gamma</h3>
+    <p>When both the likelihood and prior are Gamma distributions.</p>
+
+    <div class="formula">
+      <div class="label">Gamma Distribution</div>
+      Gamma(x | &alpha;, &beta;) = [&beta;<sup>&alpha;</sup> / &Gamma;(&alpha;)] &middot; x<sup>&alpha;&minus;1</sup> &middot; exp(&minus;&beta;x)
+      <div style="font-family:'Inter',sans-serif;font-size:0.82rem;color:var(--text-muted);margin-top:0.3rem;">
+        &alpha; = shape parameter, &beta; = rate parameter, &Gamma;(&alpha;) = gamma function
+      </div>
+    </div>
+
+    <div class="formula">
+      <div class="label">Setup</div>
+      Likelihood: p(D|&lambda;) = &prod; Gamma(x<sub>i</sub> | &alpha;<sub>known</sub>, &lambda;)<br>
+      Prior: p(&lambda;) = Gamma(&lambda; | a<sub>0</sub>, b<sub>0</sub>)
+    </div>
+
+    <div class="formula">
+      <div class="label">Posterior (Gamma-Gamma result)</div>
+      p(&lambda;|D) = Gamma(&lambda; | a<sub>0</sub> + n&middot;&alpha;<sub>known</sub>, b<sub>0</sub> + &sum;x<sub>i</sub>)
+    </div>
+
+    <div class="takeaway">
+      <p><strong>Pattern:</strong> Shape gets <strong>n&middot;&alpha;</strong> pseudo-observations added. Rate gets the <strong>sum of observations</strong> added.</p>
+    </div>
+  </div>
+
+  <!-- Binomial-Beta Model -->
+  <div class="card" style="border-color:var(--green);border-width:2px;">
+    <h3 style="color:var(--green);">Conjugate Model 2: Binomial-Beta (Most Important!)</h3>
+    <p>This is the most common conjugate model on exams. It models coin flips, success/failure, yes/no data.</p>
+
+    <div class="formula">
+      <div class="label">Beta Distribution (Prior)</div>
+      Beta(&theta; | &alpha;<sub>0</sub>, &beta;<sub>0</sub>) &prop; &theta;<sup>&alpha;<sub>0</sub>&minus;1</sup> &middot; (1&minus;&theta;)<sup>&beta;<sub>0</sub>&minus;1</sup>
+      <div style="font-family:'Inter',sans-serif;font-size:0.82rem;color:var(--text-muted);margin-top:0.3rem;">
+        &alpha;<sub>0</sub> = "pseudo-successes", &beta;<sub>0</sub> = "pseudo-failures" (prior counts)
+      </div>
+    </div>
+
+    <div class="formula">
+      <div class="label">Binomial Likelihood</div>
+      p(k<sub>1</sub>,...,k<sub>N</sub> | &theta;) &prop; &theta;<sup>&sum;k<sub>i</sub></sup> &middot; (1&minus;&theta;)<sup>&sum;(n<sub>i</sub>&minus;k<sub>i</sub>)</sup>
+      <div style="font-family:'Inter',sans-serif;font-size:0.82rem;color:var(--text-muted);margin-top:0.3rem;">
+        k<sub>i</sub> = number of successes in trial i, n<sub>i</sub> = number of attempts in trial i
+      </div>
+    </div>
+
+    <div class="formula" style="border-left-color:var(--green);">
+      <div class="label">Posterior (the key result)</div>
+      p(&theta; | D) = Beta(&theta; | &alpha;<sub>0</sub> + &sum;k<sub>i</sub>, &beta;<sub>0</sub> + &sum;(n<sub>i</sub> &minus; k<sub>i</sub>))
+    </div>
+
+    <div class="diagram">
+      <svg width="700" height="120" viewBox="0 0 700 120">
+        <text x="20" y="30" fill="#3b82f6" font-size="13" font-weight="700">Prior:</text>
+        <text x="90" y="30" fill="#888" font-size="12">Beta(&alpha;<tspan baseline-shift="sub" font-size="10">0</tspan>, &beta;<tspan baseline-shift="sub" font-size="10">0</tspan>)</text>
+
+        <text x="260" y="30" fill="#8b83ff" font-size="18" font-weight="700">+</text>
+
+        <text x="300" y="30" fill="#ec4899" font-size="13" font-weight="700">Data:</text>
+        <text x="360" y="30" fill="#888" font-size="12">&sum;k<tspan baseline-shift="sub" font-size="10">i</tspan> successes, &sum;(n<tspan baseline-shift="sub" font-size="10">i</tspan>&minus;k<tspan baseline-shift="sub" font-size="10">i</tspan>) failures</text>
+
+        <text x="20" y="70" fill="#22c55e" font-size="13" font-weight="700">Posterior:</text>
+        <text x="110" y="70" fill="#22c55e" font-size="13" font-weight="600">Beta(&alpha;<tspan baseline-shift="sub" font-size="10">0</tspan> + total successes, &beta;<tspan baseline-shift="sub" font-size="10">0</tspan> + total failures)</text>
+
+        <text x="20" y="105" fill="#f59e0b" font-size="12" font-weight="600">Posterior mean:</text>
+        <text x="160" y="105" fill="#f59e0b" font-size="12">&theta;<tspan baseline-shift="sub" font-size="10">post</tspan> = (&alpha;<tspan baseline-shift="sub" font-size="10">0</tspan> + &sum;k<tspan baseline-shift="sub" font-size="10">i</tspan>) / (&alpha;<tspan baseline-shift="sub" font-size="10">0</tspan> + &beta;<tspan baseline-shift="sub" font-size="10">0</tspan> + &sum;n<tspan baseline-shift="sub" font-size="10">i</tspan>)</text>
+      </svg>
+    </div>
+
+    <div class="takeaway">
+      <p><strong>Easy rule:</strong> Just <strong>add your data counts to the prior counts</strong>. Successes add to &alpha;. Failures add to &beta;. That's it!</p>
+    </div>
+  </div>
+
+  <!-- Exponential-Gamma Model -->
+  <div class="card" style="border-color:var(--pink);">
+    <h3 style="color:var(--pink);">Conjugate Model 3: Exponential-Gamma</h3>
+    <p>Used for modeling waiting times, lifetimes, and other positive continuous data.</p>
+
+    <div class="formula">
+      <div class="label">Exponential Likelihood</div>
+      p(x<sub>1</sub>,...,x<sub>n</sub> | &lambda;) = &lambda;<sup>n</sup> &middot; exp(&minus;&lambda; &sum;x<sub>i</sub>)
+      <div style="font-family:'Inter',sans-serif;font-size:0.82rem;color:var(--text-muted);margin-top:0.3rem;">
+        x<sub>i</sub> &gt; 0 are the observed values, &lambda; is the rate parameter
+      </div>
+    </div>
+
+    <div class="formula">
+      <div class="label">Gamma Prior</div>
+      p(&lambda;) = Gamma(&lambda; | &alpha;<sub>0</sub>, &beta;<sub>0</sub>) &prop; &lambda;<sup>&alpha;<sub>0</sub>&minus;1</sup> &middot; exp(&minus;&beta;<sub>0</sub>&lambda;)
+    </div>
+
+    <div class="formula" style="border-left-color:var(--pink);">
+      <div class="label">Posterior</div>
+      p(&lambda; | D) = Gamma(&lambda; | &alpha;<sub>0</sub> + n, &beta;<sub>0</sub> + &sum;x<sub>i</sub>)
+    </div>
+
+    <div class="formula">
+      <div class="label">Derivation sketch</div>
+      p(&lambda;|D) &prop; p(D|&lambda;) &middot; p(&lambda;)<br>
+      &emsp;&emsp;&emsp; &prop; &lambda;<sup>n</sup> &middot; exp(&minus;&lambda;&sum;x<sub>i</sub>) &middot; &lambda;<sup>&alpha;<sub>0</sub>&minus;1</sup> &middot; exp(&minus;&beta;<sub>0</sub>&lambda;)<br>
+      &emsp;&emsp;&emsp; = &lambda;<sup>(&alpha;<sub>0</sub>+n)&minus;1</sup> &middot; exp(&minus;(&beta;<sub>0</sub>+&sum;x<sub>i</sub>)&lambda;)<br>
+      &emsp;&emsp;&emsp; &prop; Gamma(&alpha;<sub>0</sub> + n, &beta;<sub>0</sub> + &sum;x<sub>i</sub>)
+    </div>
+
+    <div class="takeaway">
+      <p><strong>Pattern:</strong> Shape gets <strong>+n</strong> (number of observations). Rate gets <strong>+&sum;x<sub>i</sub></strong> (sum of observations). Same additive logic as Beta-Binomial.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 8: CRITIQUES OF BAYESIAN ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--red-bg);color:var(--red);">8</div>
+    <h2>Critiques of the Bayesian Approach</h2>
+  </div>
+
+  <div class="card">
+    <h3>Common Objections</h3>
+    <div class="three-grid mt">
+      <div class="compare-card red-card">
+        <h4>Prior Choice</h4>
+        <p>Where does the prior come from? Different priors lead to different posteriors. Critics say this makes results arbitrary. <strong>Response:</strong> Sensitivity analysis shows how robust results are to prior choice.</p>
+      </div>
+      <div class="compare-card orange-card">
+        <h4>Subjectivity</h4>
+        <p>Priors encode personal beliefs, which feels "unscientific." <strong>Response:</strong> All modeling involves subjective choices (model selection, features, etc.). Bayesian makes these explicit.</p>
+      </div>
+      <div class="compare-card pink-card">
+        <h4>Overconfidence</h4>
+        <p>A wrong prior can make the posterior overconfident in the wrong direction. <strong>Response:</strong> Use weakly informative priors. With enough data, the likelihood dominates the prior anyway.</p>
+      </div>
+    </div>
+
+    <div class="takeaway">
+      <p><strong>Bottom line:</strong> Every approach has assumptions. The Bayesian approach is <strong>honest about them</strong> by making priors explicit. As data grows large, the choice of prior becomes irrelevant.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════════ -->
+<!-- ═══════════════════ LECTURE 5: OOP IN PYTHON ═══════════════════ -->
+<!-- ════════════════════════════════════════════════════════════════════ -->
+
+<div style="text-align:center;margin:3rem 0 2rem 0;">
+  <span style="display:inline-block;background:rgba(236,72,153,0.15);border:1px solid rgba(236,72,153,0.3);padding:0.5rem 2rem;border-radius:999px;font-size:1.1rem;color:var(--pink);font-weight:700;letter-spacing:1px;">LECTURE 5 &mdash; OOP IN PYTHON</span>
+</div>
+
+<!-- ════════════════ SECTION 9: CLASSES AND OBJECTS ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--blue-bg);color:var(--blue);">9</div>
+    <h2>Classes and Objects</h2>
+  </div>
+
+  <div class="card">
+    <h3>Core Definitions</h3>
+
+    <div class="three-grid mt">
+      <div class="compare-card blue-card">
+        <h4>Class</h4>
+        <p>A <strong>blueprint/template</strong> for creating objects. Defines what data (attributes) and behavior (methods) an object will have.</p>
+        <p style="margin-top:0.5rem;">Think: <em>the architectural plan</em></p>
+      </div>
+      <div class="compare-card green-card">
+        <h4>Object / Instance</h4>
+        <p>A <strong>specific realization</strong> of a class. Created from the blueprint with actual data values filled in.</p>
+        <p style="margin-top:0.5rem;">Think: <em>the actual house built from the plan</em></p>
+      </div>
+      <div class="compare-card pink-card">
+        <h4>Method</h4>
+        <p>A <strong>function defined inside a class</strong> that operates on the object's data. First parameter is always <code style="color:var(--pink);">self</code>.</p>
+        <p style="margin-top:0.5rem;">Think: <em>what the house can do</em></p>
+      </div>
+    </div>
+
+    <div class="diagram">
+      <svg width="700" height="300" viewBox="0 0 700 300">
+        <!-- Class blueprint box -->
+        <rect x="30" y="20" width="250" height="260" rx="14" fill="rgba(59,130,246,0.08)" stroke="#3b82f6" stroke-width="2"/>
+        <text x="155" y="50" fill="#3b82f6" font-size="15" font-weight="800" text-anchor="middle">CLASS: Dog</text>
+        <line x1="50" y1="62" x2="260" y2="62" stroke="#3b82f6" stroke-width="1" opacity="0.3"/>
+
+        <text x="55" y="85" fill="#8b83ff" font-size="11" font-weight="600">ATTRIBUTES (data):</text>
+        <text x="55" y="105" fill="#888" font-size="11">  self.name</text>
+        <text x="55" y="122" fill="#888" font-size="11">  self.breed</text>
+        <text x="55" y="139" fill="#888" font-size="11">  self.age</text>
+
+        <line x1="50" y1="152" x2="260" y2="152" stroke="#3b82f6" stroke-width="1" opacity="0.3"/>
+
+        <text x="55" y="175" fill="#8b83ff" font-size="11" font-weight="600">METHODS (behavior):</text>
+        <text x="55" y="195" fill="#888" font-size="11">  def bark(self)</text>
+        <text x="55" y="212" fill="#888" font-size="11">  def fetch(self, item)</text>
+        <text x="55" y="229" fill="#888" font-size="11">  def get_age(self)</text>
+
+        <text x="155" y="265" fill="#3b82f6" font-size="10" text-anchor="middle">BLUEPRINT (template)</text>
+
+        <!-- Arrow -->
+        <text x="320" y="100" fill="#6c63ff" font-size="24" font-weight="700">&rArr;</text>
+        <text x="320" y="200" fill="#6c63ff" font-size="24" font-weight="700">&rArr;</text>
+
+        <!-- Instance 1 -->
+        <rect x="380" y="20" width="140" height="130" rx="12" fill="rgba(34,197,94,0.08)" stroke="#22c55e" stroke-width="2"/>
+        <text x="450" y="45" fill="#22c55e" font-size="12" font-weight="700" text-anchor="middle">Object 1</text>
+        <text x="395" y="70" fill="#888" font-size="11">name = "Rex"</text>
+        <text x="395" y="87" fill="#888" font-size="11">breed = "Lab"</text>
+        <text x="395" y="104" fill="#888" font-size="11">age = 3</text>
+        <text x="450" y="135" fill="#22c55e" font-size="10" text-anchor="middle">my_dog = Dog(...)</text>
+
+        <!-- Instance 2 -->
+        <rect x="540" y="20" width="140" height="130" rx="12" fill="rgba(236,72,153,0.08)" stroke="#ec4899" stroke-width="2"/>
+        <text x="610" y="45" fill="#ec4899" font-size="12" font-weight="700" text-anchor="middle">Object 2</text>
+        <text x="555" y="70" fill="#888" font-size="11">name = "Max"</text>
+        <text x="555" y="87" fill="#888" font-size="11">breed = "Poodle"</text>
+        <text x="555" y="104" fill="#888" font-size="11">age = 5</text>
+        <text x="610" y="135" fill="#ec4899" font-size="10" text-anchor="middle">your_dog = Dog(...)</text>
+
+        <!-- Self explanation -->
+        <rect x="380" y="170" width="300" height="100" rx="12" fill="rgba(108,99,255,0.08)" stroke="#6c63ff" stroke-width="1.5"/>
+        <text x="530" y="195" fill="#8b83ff" font-size="12" font-weight="700" text-anchor="middle">The `self` Keyword</text>
+        <text x="395" y="218" fill="#888" font-size="11">self = reference to the CURRENT object</text>
+        <text x="395" y="238" fill="#888" font-size="11">my_dog.bark() &rarr; self = my_dog</text>
+        <text x="395" y="255" fill="#888" font-size="11">your_dog.bark() &rarr; self = your_dog</text>
+      </svg>
+    </div>
+
+    <div class="formula">
+      <div class="label">Instance Variables</div>
+      Instance variables are attributes unique to each object.<br>
+      They are set using self.variable_name in the constructor.<br>
+      <br>
+      my_dog.name = "Rex"  # Only this object has name "Rex"<br>
+      your_dog.name = "Max" # Different object, different value
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 10: CONSTRUCTORS ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--green-bg);color:var(--green);">10</div>
+    <h2>Constructors</h2>
+  </div>
+
+  <div class="card">
+    <h3>The __init__ Method</h3>
+    <p>The constructor is a special method called <span class="hl">__init__</span> that runs <strong>automatically</strong> when you create a new object. It initializes the object's attributes.</p>
+
+    <div class="formula">
+      <div class="label">Constructor Syntax</div>
+      class MyClass:<br>
+      &emsp;&emsp;def __init__(self, param1, param2="default"):<br>
+      &emsp;&emsp;&emsp;&emsp;self.param1 = param1&emsp;&emsp;# Required<br>
+      &emsp;&emsp;&emsp;&emsp;self.param2 = param2&emsp;&emsp;# Optional (has default)<br>
+      &emsp;&emsp;&emsp;&emsp;self.computed = param1 * 2  # Derived attribute
+    </div>
+
+    <div class="compare-grid mt">
+      <div class="compare-card green-card">
+        <h4>Default Arguments</h4>
+        <ul>
+          <li>Parameters with <code>=value</code> are <strong>optional</strong></li>
+          <li>If not provided, the default is used</li>
+          <li>Default args must come <strong>after</strong> required args</li>
+          <li>Example: <code>def __init__(self, k=3)</code> &rarr; k defaults to 3</li>
+        </ul>
+      </div>
+      <div class="compare-card cyan-card">
+        <h4>Object References</h4>
+        <ul>
+          <li><code>obj = MyClass()</code> creates object and stores a <strong>reference</strong></li>
+          <li><code>obj2 = obj</code> does <strong>NOT</strong> copy &mdash; both point to the same object</li>
+          <li>Methods are called on references: <code>obj.method()</code></li>
+          <li>Python automatically passes <code>self</code></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="formula">
+      <div class="label">Example: Creating Objects</div>
+      # Class definition<br>
+      class KMeans:<br>
+      &emsp;&emsp;def __init__(self, k=3, max_iter=100):<br>
+      &emsp;&emsp;&emsp;&emsp;self.k = k<br>
+      &emsp;&emsp;&emsp;&emsp;self.max_iter = max_iter<br>
+      &emsp;&emsp;&emsp;&emsp;self.centroids = None<br>
+      <br>
+      # Creating instances<br>
+      model1 = KMeans()&emsp;&emsp;&emsp;&emsp;&emsp;# k=3, max_iter=100<br>
+      model2 = KMeans(k=5)&emsp;&emsp;&emsp;&emsp;# k=5, max_iter=100<br>
+      model3 = KMeans(k=7, max_iter=50)  # k=7, max_iter=50
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 11: ENCAPSULATION ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--pink-bg);color:var(--pink);">11</div>
+    <h2>Encapsulation</h2>
+  </div>
+
+  <div class="card">
+    <h3>Public vs Private</h3>
+    <p><strong>Encapsulation</strong> = bundling data and methods together AND controlling access to the internal state. In Python, this is done by <strong>naming convention</strong> (not enforced like Java/C++).</p>
+
+    <div class="compare-grid mt">
+      <div class="compare-card green-card">
+        <h4>Public (no underscore)</h4>
+        <ul>
+          <li>Accessible from <strong>anywhere</strong></li>
+          <li><code>self.name = "Rex"</code></li>
+          <li><code>obj.name</code> &rarr; works fine</li>
+          <li>Convention: part of the public API</li>
+        </ul>
+      </div>
+      <div class="compare-card red-card">
+        <h4>Private (single underscore _)</h4>
+        <ul>
+          <li>"Please don't touch this" &mdash; convention only</li>
+          <li><code>self._internal_data = []</code></li>
+          <li><code>obj._internal_data</code> &rarr; works but <strong>shouldn't be used</strong></li>
+          <li>Convention: internal implementation detail</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="formula">
+      <div class="label">Encapsulation Example</div>
+      class BankAccount:<br>
+      &emsp;&emsp;def __init__(self, owner, balance=0):<br>
+      &emsp;&emsp;&emsp;&emsp;self.owner = owner&emsp;&emsp;&emsp;# Public<br>
+      &emsp;&emsp;&emsp;&emsp;self._balance = balance&emsp;&emsp;# Private (convention)<br>
+      <br>
+      &emsp;&emsp;def deposit(self, amount):&emsp;&emsp;# Public method<br>
+      &emsp;&emsp;&emsp;&emsp;if amount > 0:<br>
+      &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;self._balance += amount<br>
+      <br>
+      &emsp;&emsp;def get_balance(self):&emsp;&emsp;&emsp;# Public getter<br>
+      &emsp;&emsp;&emsp;&emsp;return self._balance
+    </div>
+
+    <div class="takeaway">
+      <p><strong>Why encapsulate?</strong> It prevents external code from putting the object in an invalid state. Users interact through methods (the interface), not by directly modifying internal data.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 12: K-MEANS OOP ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--orange-bg);color:var(--orange);">12</div>
+    <h2>K-Means OOP Implementation</h2>
+  </div>
+
+  <div class="card">
+    <h3>Full K-Means Class Structure</h3>
+    <p>This is the OOP implementation of K-Means covered in lecture. Each method handles one step of the algorithm.</p>
+
+    <div class="pipeline mt">
+      <div class="pipe-step" style="border-color:var(--blue);color:var(--blue);">__init__<br>(setup)</div>
+      <span class="pipe-arrow">&rarr;</span>
+      <div class="pipe-step" style="border-color:var(--cyan);color:var(--cyan);">get_distance<br>(cdist)</div>
+      <span class="pipe-arrow">&rarr;</span>
+      <div class="pipe-step" style="border-color:var(--green);color:var(--green);">cluster_<br>assignment</div>
+      <span class="pipe-arrow">&rarr;</span>
+      <div class="pipe-step" style="border-color:var(--orange);color:var(--orange);">updating_<br>centroids</div>
+      <span class="pipe-arrow">&rarr;</span>
+      <div class="pipe-step" style="border-color:var(--pink);color:var(--pink);">fit<br>(main loop)</div>
+      <span class="pipe-arrow">&rarr;</span>
+      <div class="pipe-step" style="border-color:var(--accent);color:var(--accent);">plot<br>(visualize)</div>
+    </div>
+  </div>
+
+  <!-- Constructor -->
+  <div class="card" style="border-color:var(--blue);">
+    <h3 style="color:var(--blue);">1. Constructor: __init__</h3>
+    <div class="formula">
+      <div class="label">Code</div>
+      class KMeans:<br>
+      &emsp;&emsp;def __init__(self, k=3, max_iter=100):<br>
+      &emsp;&emsp;&emsp;&emsp;self.k = k&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;# Number of clusters<br>
+      &emsp;&emsp;&emsp;&emsp;self.max_iter = max_iter&emsp;# Max iterations<br>
+      &emsp;&emsp;&emsp;&emsp;self.centroids = None&emsp;&emsp;# Will store centroid positions<br>
+      &emsp;&emsp;&emsp;&emsp;self.labels = None&emsp;&emsp;&emsp;# Will store cluster assignments
+    </div>
+  </div>
+
+  <!-- get_distance -->
+  <div class="card" style="border-color:var(--cyan);">
+    <h3 style="color:var(--cyan);">2. get_distance (using scipy.spatial.distance.cdist)</h3>
+    <div class="formula">
+      <div class="label">Code</div>
+      from scipy.spatial.distance import cdist<br>
+      <br>
+      def get_distance(self, X):<br>
+      &emsp;&emsp;"""Compute distance from each point to each centroid."""<br>
+      &emsp;&emsp;# X shape: (n_samples, n_features)<br>
+      &emsp;&emsp;# self.centroids shape: (k, n_features)<br>
+      &emsp;&emsp;# Returns: (n_samples, k) distance matrix<br>
+      &emsp;&emsp;return cdist(X, self.centroids, metric='euclidean')
+    </div>
+    <div class="takeaway">
+      <p><strong>cdist(A, B)</strong> computes the pairwise distance between every row of A and every row of B. Result is an (n &times; k) matrix where entry [i,j] is the distance from data point i to centroid j.</p>
+    </div>
+  </div>
+
+  <!-- cluster_assignment -->
+  <div class="card" style="border-color:var(--green);">
+    <h3 style="color:var(--green);">3. cluster_assignment</h3>
+    <div class="formula">
+      <div class="label">Code</div>
+      def cluster_assignment(self, X):<br>
+      &emsp;&emsp;"""Assign each point to the nearest centroid."""<br>
+      &emsp;&emsp;distances = self.get_distance(X)<br>
+      &emsp;&emsp;self.labels = np.argmin(distances, axis=1)<br>
+      &emsp;&emsp;# argmin along axis=1 gives the index of the<br>
+      &emsp;&emsp;# closest centroid for each data point
+    </div>
+  </div>
+
+  <!-- updating_centroids -->
+  <div class="card" style="border-color:var(--orange);">
+    <h3 style="color:var(--orange);">4. updating_centroids</h3>
+    <div class="formula">
+      <div class="label">Code</div>
+      def updating_centroids(self, X):<br>
+      &emsp;&emsp;"""Recompute centroids as mean of assigned points."""<br>
+      &emsp;&emsp;for i in range(self.k):<br>
+      &emsp;&emsp;&emsp;&emsp;cluster_points = X[self.labels == i]<br>
+      &emsp;&emsp;&emsp;&emsp;if len(cluster_points) > 0:<br>
+      &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;self.centroids[i] = cluster_points.mean(axis=0)
+    </div>
+  </div>
+
+  <!-- fit -->
+  <div class="card" style="border-color:var(--pink);border-width:2px;">
+    <h3 style="color:var(--pink);">5. fit (Main Loop)</h3>
+    <div class="formula">
+      <div class="label">Code</div>
+      def fit(self, X):<br>
+      &emsp;&emsp;"""Run K-Means: initialize, then iterate."""<br>
+      &emsp;&emsp;# Random initialization: pick k random data points<br>
+      &emsp;&emsp;idx = np.random.choice(len(X), self.k, replace=False)<br>
+      &emsp;&emsp;self.centroids = X[idx].copy()<br>
+      <br>
+      &emsp;&emsp;for _ in range(self.max_iter):<br>
+      &emsp;&emsp;&emsp;&emsp;old_centroids = self.centroids.copy()<br>
+      &emsp;&emsp;&emsp;&emsp;self.cluster_assignment(X)<br>
+      &emsp;&emsp;&emsp;&emsp;self.updating_centroids(X)<br>
+      <br>
+      &emsp;&emsp;&emsp;&emsp;# Convergence check<br>
+      &emsp;&emsp;&emsp;&emsp;if np.allclose(old_centroids, self.centroids):<br>
+      &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;break<br>
+      &emsp;&emsp;return self
+    </div>
+
+    <div class="diagram">
+      <svg width="650" height="100" viewBox="0 0 650 100">
+        <text x="10" y="20" fill="#ec4899" font-size="13" font-weight="700">K-Means Loop:</text>
+
+        <rect x="10" y="35" width="130" height="45" rx="8" fill="rgba(59,130,246,0.1)" stroke="#3b82f6" stroke-width="1.5"/>
+        <text x="75" y="62" fill="#3b82f6" font-size="11" font-weight="600" text-anchor="middle">Init Centroids</text>
+
+        <text x="155" y="62" fill="#6c63ff" font-size="18">&rarr;</text>
+
+        <rect x="175" y="35" width="130" height="45" rx="8" fill="rgba(34,197,94,0.1)" stroke="#22c55e" stroke-width="1.5"/>
+        <text x="240" y="62" fill="#22c55e" font-size="11" font-weight="600" text-anchor="middle">Assign Clusters</text>
+
+        <text x="320" y="62" fill="#6c63ff" font-size="18">&rarr;</text>
+
+        <rect x="340" y="35" width="140" height="45" rx="8" fill="rgba(245,158,11,0.1)" stroke="#f59e0b" stroke-width="1.5"/>
+        <text x="410" y="62" fill="#f59e0b" font-size="11" font-weight="600" text-anchor="middle">Update Centroids</text>
+
+        <text x="495" y="62" fill="#6c63ff" font-size="18">&rarr;</text>
+
+        <rect x="515" y="35" width="120" height="45" rx="8" fill="rgba(236,72,153,0.1)" stroke="#ec4899" stroke-width="1.5"/>
+        <text x="575" y="55" fill="#ec4899" font-size="11" font-weight="600" text-anchor="middle">Converged?</text>
+        <text x="575" y="70" fill="#888" font-size="10" text-anchor="middle">If no, repeat</text>
+
+        <!-- Loop arrow back -->
+        <path d="M 515,85 Q 350,100 175,85" fill="none" stroke="#8b83ff" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrowLoop)"/>
+        <defs><marker id="arrowLoop" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#8b83ff"/></marker></defs>
+      </svg>
+    </div>
+  </div>
+
+  <!-- plot -->
+  <div class="card" style="border-color:var(--accent);">
+    <h3 style="color:var(--accent-light);">6. plot</h3>
+    <div class="formula">
+      <div class="label">Code</div>
+      def plot(self, X):<br>
+      &emsp;&emsp;"""Visualize clusters and centroids."""<br>
+      &emsp;&emsp;plt.scatter(X[:, 0], X[:, 1],<br>
+      &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;c=self.labels, cmap='viridis', alpha=0.6)<br>
+      &emsp;&emsp;plt.scatter(self.centroids[:, 0], self.centroids[:, 1],<br>
+      &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;c='red', marker='X', s=200, edgecolors='black')<br>
+      &emsp;&emsp;plt.title(f'K-Means (k={self.k})')<br>
+      &emsp;&emsp;plt.show()
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Putting It All Together</h3>
+    <div class="formula">
+      <div class="label">Usage</div>
+      # Create and fit the model<br>
+      model = KMeans(k=3, max_iter=100)<br>
+      model.fit(X_data)<br>
+      model.plot(X_data)<br>
+      <br>
+      # Access results<br>
+      print(model.labels)&emsp;&emsp;&emsp;# Cluster assignments<br>
+      print(model.centroids)&emsp;&emsp;# Final centroid positions
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 13: EXAM CHEAT SHEET ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--orange-bg);color:var(--orange);">&#9733;</div>
+    <h2>Lectures 4 &amp; 5 &mdash; Exam Cheat Sheet</h2>
+  </div>
+
+  <div class="card" style="border-color:var(--orange);">
+    <h3 style="color:var(--orange);">Must-Know Definitions</h3>
+    <table>
+      <thead><tr><th>Term</th><th>Definition (keep it short on exams)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Prior p(w)</strong></td><td>Belief about parameters BEFORE seeing data. A probability distribution.</td></tr>
+        <tr><td><strong>Likelihood p(D|w)</strong></td><td>Probability of observing the data given specific parameter values.</td></tr>
+        <tr><td><strong>Posterior p(w|D)</strong></td><td>Updated belief about parameters AFTER seeing data. Proportional to prior &times; likelihood.</td></tr>
+        <tr><td><strong>Evidence p(D)</strong></td><td>Marginal likelihood. Normalizing constant that makes posterior integrate to 1.</td></tr>
+        <tr><td><strong>MLE</strong></td><td>Maximum Likelihood Estimation: find w that maximizes p(D|w). No prior used.</td></tr>
+        <tr><td><strong>Conjugate prior</strong></td><td>A prior that, when combined with a specific likelihood, gives a posterior of the same family.</td></tr>
+        <tr><td><strong>Class</strong></td><td>A blueprint for creating objects, defining attributes and methods.</td></tr>
+        <tr><td><strong>Object</strong></td><td>A specific instance of a class with its own data values.</td></tr>
+        <tr><td><strong>self</strong></td><td>Reference to the current object instance inside a class method.</td></tr>
+        <tr><td><strong>__init__</strong></td><td>Constructor method; called automatically when creating a new object.</td></tr>
+        <tr><td><strong>Encapsulation</strong></td><td>Bundling data + methods, controlling access. Python uses _ prefix for private.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card" style="border-color:var(--accent);">
+    <h3 style="color:var(--accent-light);">Must-Know Formulas</h3>
+    <table>
+      <thead><tr><th>Formula</th><th>When to Use</th></tr></thead>
+      <tbody>
+        <tr><td style="color:var(--accent-light);font-family:'JetBrains Mono',monospace;">p(w|D) = p(D|w) &middot; p(w) / p(D)</td><td>Bayes' theorem (full form)</td></tr>
+        <tr><td style="color:var(--accent-light);font-family:'JetBrains Mono',monospace;">p(w|D) &prop; p(D|w) &middot; p(w)</td><td>Bayes' theorem (proportional; usually sufficient)</td></tr>
+        <tr><td style="color:var(--accent-light);font-family:'JetBrains Mono',monospace;">w<sub>ML</sub> = argmax p(D|w)</td><td>Maximum Likelihood Estimation</td></tr>
+        <tr><td style="color:var(--accent-light);font-family:'JetBrains Mono',monospace;">Beta(&alpha;<sub>0</sub>+&sum;k, &beta;<sub>0</sub>+&sum;(n-k))</td><td>Posterior for Binomial-Beta model</td></tr>
+        <tr><td style="color:var(--accent-light);font-family:'JetBrains Mono',monospace;">Gamma(&alpha;<sub>0</sub>+n, &beta;<sub>0</sub>+&sum;x<sub>i</sub>)</td><td>Posterior for Exponential-Gamma model</td></tr>
+        <tr><td style="color:var(--accent-light);font-family:'JetBrains Mono',monospace;">p(D) = &int; p(D|w)p(w) dw</td><td>Evidence / marginal likelihood</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card" style="border-color:var(--red);">
+    <h3 style="color:var(--red);">Common Exam Traps</h3>
+    <div class="three-grid mt">
+      <div class="compare-card red-card">
+        <h4>Trap 1</h4>
+        <p>"Is the posterior always between the prior and likelihood?" &mdash; <strong>Yes</strong> (for the mean). The posterior mean is always a weighted average of the prior mean and the MLE.</p>
+      </div>
+      <div class="compare-card red-card">
+        <h4>Trap 2</h4>
+        <p>"What happens with infinite data?" &mdash; The posterior <strong>converges to the MLE</strong>. The prior becomes irrelevant as n &rarr; &infin;.</p>
+      </div>
+      <div class="compare-card red-card">
+        <h4>Trap 3</h4>
+        <p>"Does Python enforce private variables?" &mdash; <strong>No!</strong> The underscore is only a convention. Python does not actually prevent access to _variables.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="border-color:var(--green);">
+    <h3 style="color:var(--green);">Practice Problems</h3>
+
+    <div style="margin-top:1rem;">
+      <p><strong>Q1 (Bayesian):</strong> You flip a coin 10 times, getting 7 heads. Your prior is Beta(2, 2). What is the posterior distribution? What is the posterior mean? What would MLE give?</p>
+      <details style="margin:0.5rem 0 1rem 0;">
+        <summary style="cursor:pointer;color:var(--accent-light);font-weight:600;font-size:0.9rem;">Show Answer</summary>
+        <div class="formula" style="margin-top:0.5rem;">
+          <div class="label">Solution</div>
+          Prior: Beta(2, 2)<br>
+          Data: k = 7 heads, n - k = 3 tails<br>
+          Posterior: Beta(2 + 7, 2 + 3) = Beta(9, 5)<br>
+          Posterior mean: 9 / (9 + 5) = 9/14 &asymp; 0.643<br>
+          MLE: 7/10 = 0.70<br>
+          <br>
+          The Bayesian estimate (0.643) is pulled toward 0.5 by the prior.
+        </div>
+      </details>
+
+      <p><strong>Q2 (Exponential-Gamma):</strong> You observe waiting times x = {2, 5, 3, 4, 1} (n=5, &sum;x<sub>i</sub>=15). Your prior on &lambda; is Gamma(3, 2). What is the posterior?</p>
+      <details style="margin:0.5rem 0 1rem 0;">
+        <summary style="cursor:pointer;color:var(--accent-light);font-weight:600;font-size:0.9rem;">Show Answer</summary>
+        <div class="formula" style="margin-top:0.5rem;">
+          <div class="label">Solution</div>
+          Prior: Gamma(&alpha;<sub>0</sub>=3, &beta;<sub>0</sub>=2)<br>
+          Data: n=5, &sum;x<sub>i</sub>=15<br>
+          Posterior: Gamma(3 + 5, 2 + 15) = Gamma(8, 17)<br>
+          Posterior mean: &alpha;/&beta; = 8/17 &asymp; 0.47<br>
+          MLE: n/&sum;x<sub>i</sub> = 5/15 &asymp; 0.33
+        </div>
+      </details>
+
+      <p><strong>Q3 (OOP):</strong> Given the KMeans class above, what does <code>model = KMeans(k=4)</code> create? What is <code>model.centroids</code> before calling <code>fit()</code>?</p>
+      <details style="margin:0.5rem 0 1rem 0;">
+        <summary style="cursor:pointer;color:var(--accent-light);font-weight:600;font-size:0.9rem;">Show Answer</summary>
+        <p style="font-size:0.88rem;color:var(--text-muted);margin-top:0.5rem;">It creates a KMeans object with k=4, max_iter=100 (default), centroids=None, and labels=None. Before calling fit(), model.centroids is <strong>None</strong> because centroids are only initialized during the fit method when random data points are selected.</p>
+      </details>
+
+      <p><strong>Q4 (Conceptual):</strong> Explain in 2 sentences why MLE can be problematic with small datasets. How does the Bayesian approach address this?</p>
+      <details style="margin:0.5rem 0 1rem 0;">
+        <summary style="cursor:pointer;color:var(--accent-light);font-weight:600;font-size:0.9rem;">Show Answer</summary>
+        <p style="font-size:0.88rem;color:var(--text-muted);margin-top:0.5rem;">MLE relies only on the observed data, so with small samples it can produce extreme or overfitted estimates (e.g., P(heads)=1 after 3 heads). The Bayesian approach incorporates prior knowledge as a regularizer, pulling the estimate away from extreme values and producing more reasonable estimates even with limited data.</p>
+      </details>
+
+      <p><strong>Q5 (Code Reading):</strong> In the K-Means class, what does <code>np.argmin(distances, axis=1)</code> return, and what does each value represent?</p>
+      <details style="margin:0.5rem 0 1rem 0;">
+        <summary style="cursor:pointer;color:var(--accent-light);font-weight:600;font-size:0.9rem;">Show Answer</summary>
+        <p style="font-size:0.88rem;color:var(--text-muted);margin-top:0.5rem;">It returns a 1D array of length n_samples. Each value is the <strong>index</strong> (0 to k-1) of the nearest centroid for that data point. axis=1 means "find the minimum along each row" of the distance matrix, where each row corresponds to one data point and each column to one centroid.</p>
+      </details>
+    </div>
+  </div>
+</div>
+
+<footer>
+  EBA3530 Machine Learning &middot; Lectures 4 &amp; 5 Summary &middot; BI Norwegian Business School &middot; Spring 2026<br>
+  Generated for exam preparation &mdash; covers Bayesian Statistics &amp; OOP in Python + exam patterns from 2023-2025
+</footer>
+
+</body>
+</html>

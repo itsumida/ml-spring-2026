@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EBA3530 Lectures 8 &amp; 9 — Visual Summary</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  :root {
+    --bg: #0f0f13;
+    --surface: #1a1a24;
+    --surface2: #22223a;
+    --border: #2d2d4a;
+    --text: #e4e4ef;
+    --text-muted: #8888a8;
+    --accent: #6c63ff;
+    --accent-light: #8b83ff;
+    --green: #22c55e;
+    --green-bg: rgba(34,197,94,0.1);
+    --red: #ef4444;
+    --red-bg: rgba(239,68,68,0.1);
+    --orange: #f59e0b;
+    --orange-bg: rgba(245,158,11,0.1);
+    --blue: #3b82f6;
+    --blue-bg: rgba(59,130,246,0.1);
+    --pink: #ec4899;
+    --pink-bg: rgba(236,72,153,0.1);
+    --cyan: #06b6d4;
+    --cyan-bg: rgba(6,182,212,0.1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    text-align: center;
+    padding: 4rem 2rem;
+    margin-bottom: 3rem;
+    background: linear-gradient(135deg, #1e1b4b, #312e81, #1e1b4b);
+    border-radius: 24px;
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 40%, rgba(108,99,255,0.15), transparent 60%),
+                radial-gradient(circle at 70% 60%, rgba(236,72,153,0.1), transparent 60%);
+  }
+  .hero * { position: relative; }
+  .hero h1 {
+    font-size: 2.8rem;
+    font-weight: 900;
+    letter-spacing: -1px;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(135deg, #fff, #c7d2fe);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero .subtitle {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+  }
+  .hero .tag {
+    display: inline-block;
+    background: rgba(108,99,255,0.2);
+    border: 1px solid rgba(108,99,255,0.3);
+    padding: 0.35rem 1rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    color: var(--accent-light);
+    font-weight: 600;
+  }
+
+  /* ── Exam Alert ── */
+  .exam-alert {
+    background: linear-gradient(135deg, rgba(245,158,11,0.08), rgba(239,68,68,0.06));
+    border: 1px solid rgba(245,158,11,0.25);
+    border-radius: 16px;
+    padding: 1.5rem 2rem;
+    margin-bottom: 3rem;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+  .exam-alert .icon { font-size: 1.6rem; flex-shrink: 0; margin-top: 2px; }
+  .exam-alert h3 { color: var(--orange); font-size: 1rem; margin-bottom: 0.3rem; }
+  .exam-alert p { font-size: 0.9rem; color: var(--text-muted); }
+  .exam-alert ul { font-size: 0.88rem; color: var(--text-muted); margin-top: 0.4rem; padding-left: 1.2rem; }
+  .exam-alert li { margin-bottom: 0.2rem; }
+
+  /* ── Section ── */
+  .section {
+    margin-bottom: 3rem;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+  .section-num {
+    width: 40px; height: 40px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .section-header h2 {
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+
+  /* ── Cards ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.8rem;
+    margin-bottom: 1.25rem;
+  }
+  .card h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+  }
+  .card p, .card li {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+  }
+  .card ul { padding-left: 1.2rem; }
+  .card li { margin-bottom: 0.3rem; }
+
+  /* ── Visual Diagrams ── */
+  .diagram {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin: 1rem 0;
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    overflow-x: auto;
+  }
+
+  /* ── Compare Grid ── */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+  @media (max-width: 700px) {
+    .compare-grid { grid-template-columns: 1fr; }
+  }
+  .compare-card {
+    border-radius: 16px;
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+  }
+  .compare-card h4 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .compare-card p, .compare-card li {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.75;
+  }
+  .compare-card ul { padding-left: 1.1rem; }
+
+  /* Color Variants */
+  .green-card { background: var(--green-bg); border-color: rgba(34,197,94,0.2); }
+  .green-card h4 { color: var(--green); }
+  .red-card { background: var(--red-bg); border-color: rgba(239,68,68,0.2); }
+  .red-card h4 { color: var(--red); }
+  .blue-card { background: var(--blue-bg); border-color: rgba(59,130,246,0.2); }
+  .blue-card h4 { color: var(--blue); }
+  .pink-card { background: var(--pink-bg); border-color: rgba(236,72,153,0.2); }
+  .pink-card h4 { color: var(--pink); }
+  .orange-card { background: var(--orange-bg); border-color: rgba(245,158,11,0.2); }
+  .orange-card h4 { color: var(--orange); }
+  .cyan-card { background: var(--cyan-bg); border-color: rgba(6,182,212,0.2); }
+  .cyan-card h4 { color: var(--cyan); }
+
+  /* ── Formula Box ── */
+  .formula {
+    background: var(--surface2);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 10px 10px 0;
+    padding: 1.2rem 1.5rem;
+    margin: 1rem 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.92rem;
+    color: var(--accent-light);
+    overflow-x: auto;
+  }
+  .formula .label {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+  }
+
+  /* ── Pipeline ── */
+  .pipeline {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 1rem 0;
+  }
+  .pipe-step {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 0.7rem 1.1rem;
+    border-radius: 10px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .pipe-arrow {
+    color: var(--accent);
+    font-size: 1.2rem;
+    padding: 0 0.3rem;
+    font-weight: 700;
+  }
+
+  /* ── Table ── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.88rem;
+  }
+  th {
+    background: var(--surface2);
+    color: var(--accent-light);
+    padding: 0.75rem 1rem;
+    text-align: left;
+    font-weight: 600;
+    border-bottom: 2px solid var(--border);
+  }
+  td {
+    padding: 0.65rem 1rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+  tr:hover td { background: rgba(108,99,255,0.04); }
+
+  /* ── SVG Diagrams ── */
+  svg text { font-family: 'Inter', sans-serif; }
+
+  /* ── Key Takeaway ── */
+  .takeaway {
+    background: linear-gradient(135deg, rgba(108,99,255,0.08), rgba(59,130,246,0.06));
+    border: 1px solid rgba(108,99,255,0.2);
+    border-radius: 14px;
+    padding: 1.3rem 1.6rem;
+    margin: 1rem 0;
+  }
+  .takeaway strong { color: var(--accent-light); }
+  .takeaway p { font-size: 0.9rem; color: var(--text-muted); }
+
+  /* ── Spacing helpers ── */
+  .mt { margin-top: 1rem; }
+  .mb { margin-bottom: 1rem; }
+
+  /* ── Three-col grid ── */
+  .three-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+  @media (max-width: 800px) {
+    .three-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ── Inline highlight ── */
+  .hl {
+    background: rgba(108,99,255,0.15);
+    padding: 0.15rem 0.5rem;
+    border-radius: 5px;
+    font-weight: 600;
+    color: var(--accent-light);
+    font-size: 0.88rem;
+  }
+
+  /* ── Footer ── */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    border-top: 1px solid var(--border);
+    margin-top: 2rem;
+  }
+</style>
+</head>
+<body>
+
+<!-- ════════════════ HERO ════════════════ -->
+<div class="hero">
+  <h1>Machine Learning &mdash; Lectures 8 &amp; 9</h1>
+  <p class="subtitle">EBA3530 &middot; BI Norwegian Business School &middot; Spring 2026</p>
+  <span class="tag">Bayesian LR Implementation &amp; Linear Classification</span>
+</div>
+
+<!-- ════════════════ EXAM ALERT ════════════════ -->
+<div class="exam-alert">
+  <span class="icon">&#9888;&#65039;</span>
+  <div>
+    <h3>What the Exam Tests from Lectures 8 &amp; 9</h3>
+    <p>Based on past exams, these lectures appear in the following question types:</p>
+    <ul>
+      <li><strong>Posterior computation</strong> &mdash; write out S<sub>N</sub>, m<sub>N</sub> formulas, explain each term</li>
+      <li><strong>Predictive variance decomposition</strong> &mdash; identify noise vs. parameter uncertainty components</li>
+      <li><strong>Decision boundary geometry</strong> &mdash; prove w is orthogonal to surface, compute distances</li>
+      <li><strong>Fisher&rsquo;s LDA by hand</strong> &mdash; compute S<sub>B</sub>, S<sub>W</sub>, optimal w for 2D data</li>
+      <li><strong>Least squares classification flaws</strong> &mdash; explain outlier sensitivity and class masking</li>
+      <li><strong>Augmented notation</strong> &mdash; rewrite decision functions in tilde form</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  LECTURE 8: BAYESIAN LINEAR REGRESSION OOP IMPLEMENTATION  -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+
+<div style="text-align:center;margin-bottom:2rem;">
+  <span style="display:inline-block;background:rgba(59,130,246,0.15);border:1px solid rgba(59,130,246,0.3);padding:0.5rem 1.5rem;border-radius:999px;font-size:1rem;color:var(--blue);font-weight:700;letter-spacing:0.5px;">LECTURE 8 &mdash; Bayesian LR: OOP Implementation</span>
+</div>
+
+<!-- ════════════════ SECTION 1: POSTERIOR DISTRIBUTION ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--blue-bg);color:var(--blue);">1</div>
+    <h2>Posterior Distribution</h2>
+  </div>
+
+  <div class="card">
+    <h3>Computing the Posterior over Weights</h3>
+    <p>In Bayesian linear regression, instead of finding a single best <strong>w</strong>, we compute the full <strong>posterior distribution</strong> p(w | t, &alpha;, &beta;) which is Gaussian. This tells us both the most likely weights AND our uncertainty about them.</p>
+
+    <div class="formula">
+      <div class="label">Posterior Precision (Inverse Covariance)</div>
+      S<sub>N</sub><sup>-1</sup> = &alpha; I + &beta; &Phi;<sup>T</sup> &Phi;
+    </div>
+    <div class="formula">
+      <div class="label">Posterior Covariance</div>
+      S<sub>N</sub> = ( S<sub>N</sub><sup>-1</sup> )<sup>-1</sup> = ( &alpha; I + &beta; &Phi;<sup>T</sup> &Phi; )<sup>-1</sup>
+    </div>
+    <div class="formula">
+      <div class="label">Posterior Mean</div>
+      m<sub>N</sub> = &beta; S<sub>N</sub> &Phi;<sup>T</sup> t
+    </div>
+
+    <div class="takeaway">
+      <p><strong>Interpretation:</strong> &alpha; is the prior precision (how strongly we believe w is near zero). &beta; is the noise precision (1/&sigma;<sup>2</sup>). &Phi; is the design matrix. t is the target vector. More data &rarr; S<sub>N</sub> shrinks &rarr; more certain about w.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Term-by-Term Breakdown</h3>
+    <div class="compare-grid">
+      <div class="compare-card blue-card">
+        <h4>&alpha; I (Prior Term)</h4>
+        <ul>
+          <li>&alpha; = prior precision = 1/&sigma;<sub>prior</sub><sup>2</sup></li>
+          <li>I = identity matrix (M &times; M)</li>
+          <li>Regularization: pulls w toward zero</li>
+          <li>Large &alpha; &rarr; strong prior &rarr; simpler model</li>
+        </ul>
+      </div>
+      <div class="compare-card cyan-card">
+        <h4>&beta; &Phi;<sup>T</sup>&Phi; (Data Term)</h4>
+        <ul>
+          <li>&beta; = noise precision = 1/&sigma;<sub>noise</sub><sup>2</sup></li>
+          <li>&Phi;<sup>T</sup>&Phi; captures data information</li>
+          <li>More data &rarr; this term dominates</li>
+          <li>Large &beta; &rarr; trust data more</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Numerical Stability: Cholesky Decomposition</h3>
+    <p>Never compute S<sub>N</sub> by directly inverting S<sub>N</sub><sup>-1</sup>. Use <strong>Cholesky decomposition</strong> instead:</p>
+
+    <div class="pipeline mt">
+      <div class="pipe-step" style="border-color:var(--blue);color:var(--blue);">S<sub>N</sub><sup>-1</sup> = LL<sup>T</sup></div>
+      <span class="pipe-arrow">&rarr;</span>
+      <div class="pipe-step" style="border-color:var(--cyan);color:var(--cyan);">Solve via<br>triangular systems</div>
+      <span class="pipe-arrow">&rarr;</span>
+      <div class="pipe-step" style="border-color:var(--green);color:var(--green);">MultivariateNormalTriL<br>(TensorFlow)</div>
+    </div>
+
+    <div class="formula">
+      <div class="label">Why Cholesky?</div>
+      S<sub>N</sub><sup>-1</sup> is symmetric positive definite &rarr; L = cholesky(S<sub>N</sub><sup>-1</sup>)<br>
+      Use L to parameterize MultivariateNormalTriL(loc=m<sub>N</sub>, scale_tril=L<sup>-1</sup>)<br>
+      Avoids full matrix inversion &mdash; O(M<sup>3</sup>/3) vs O(M<sup>3</sup>)
+    </div>
+
+    <div class="takeaway">
+      <p><strong>Exam tip:</strong> If asked "why use Cholesky instead of direct inversion?", answer: (1) numerically stable, (2) faster (factor of ~3), (3) guarantees positive definiteness is preserved, (4) needed for sampling from the posterior.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 2: POSTERIOR PREDICTIVE ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--green-bg);color:var(--green);">2</div>
+    <h2>Posterior Predictive Distribution</h2>
+  </div>
+
+  <div class="card">
+    <h3>Making Predictions with Uncertainty</h3>
+    <p>The posterior predictive integrates over ALL possible weights, weighted by their posterior probability. The result is a Gaussian at each test point:</p>
+
+    <div class="formula">
+      <div class="label">Predictive Mean</div>
+      &mu;<sub>pred</sub> = &Phi;<sub>test</sub> m<sub>N</sub>
+    </div>
+    <div class="formula">
+      <div class="label">Predictive Variance</div>
+      &sigma;<sub>pred</sub><sup>2</sup>(x) = 1/&beta; + &phi;(x)<sup>T</sup> S<sub>N</sub> &phi;(x)
+    </div>
+
+    <div class="diagram">
+      <svg width="700" height="220" viewBox="0 0 700 220">
+        <!-- Title -->
+        <text x="350" y="22" fill="#e4e4ef" font-size="14" font-weight="700" text-anchor="middle">Two Components of Predictive Variance</text>
+
+        <!-- Component 1 box -->
+        <rect x="40" y="45" width="270" height="140" rx="14" fill="rgba(59,130,246,0.08)" stroke="rgba(59,130,246,0.3)" stroke-width="1.5"/>
+        <text x="175" y="75" fill="#3b82f6" font-size="14" font-weight="700" text-anchor="middle">1/&beta; (Noise Variance)</text>
+        <text x="175" y="100" fill="#888" font-size="12" text-anchor="middle">Irreducible data noise</text>
+        <text x="175" y="122" fill="#888" font-size="12" text-anchor="middle">Same everywhere</text>
+        <text x="175" y="144" fill="#888" font-size="12" text-anchor="middle">Cannot be reduced by more data</text>
+        <text x="175" y="170" fill="#3b82f6" font-size="13" font-weight="600" text-anchor="middle">= aleatoric uncertainty</text>
+
+        <!-- Plus sign -->
+        <text x="345" y="125" fill="#8b83ff" font-size="32" font-weight="900" text-anchor="middle">+</text>
+
+        <!-- Component 2 box -->
+        <rect x="390" y="45" width="270" height="140" rx="14" fill="rgba(236,72,153,0.08)" stroke="rgba(236,72,153,0.3)" stroke-width="1.5"/>
+        <text x="525" y="75" fill="#ec4899" font-size="13" font-weight="700" text-anchor="middle">&phi;(x)<tspan baseline-shift="super" font-size="10">T</tspan> S<tspan baseline-shift="sub" font-size="10">N</tspan> &phi;(x)</text>
+        <text x="525" y="100" fill="#888" font-size="12" text-anchor="middle">Parameter uncertainty</text>
+        <text x="525" y="122" fill="#888" font-size="12" text-anchor="middle">Varies with input location</text>
+        <text x="525" y="144" fill="#888" font-size="12" text-anchor="middle">Shrinks as N grows (more data)</text>
+        <text x="525" y="170" fill="#ec4899" font-size="13" font-weight="600" text-anchor="middle">= epistemic uncertainty</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Efficient Matrix Computation</h3>
+    <p>For multiple test points, compute the full predictive covariance efficiently:</p>
+
+    <div class="formula">
+      <div class="label">Batch Predictive Variance (Diagonal)</div>
+      &sigma;<sup>2</sup> = 1/&beta; + diag( &Phi;<sub>test</sub> S<sub>N</sub> &Phi;<sub>test</sub><sup>T</sup> )
+    </div>
+
+    <div class="formula">
+      <div class="label">Efficient Computation Trick</div>
+      Instead of forming the full N<sub>test</sub> &times; N<sub>test</sub> matrix, compute:<br>
+      A = &Phi;<sub>test</sub> S<sub>N</sub> &nbsp;&nbsp;&nbsp;(N<sub>test</sub> &times; M matrix)<br>
+      &sigma;<sup>2</sup><sub>i</sub> = 1/&beta; + &sum;<sub>j</sub> A<sub>ij</sub> &middot; &Phi;<sub>test,ij</sub> &nbsp;&nbsp;(element-wise multiply, sum rows)
+    </div>
+
+    <div class="takeaway">
+      <p><strong>Key insight:</strong> We only need the <strong>diagonal</strong> of &Phi;<sub>test</sub> S<sub>N</sub> &Phi;<sub>test</sub><sup>T</sup>, not the full matrix. This reduces memory from O(N<sub>test</sub><sup>2</sup>) to O(N<sub>test</sub> &times; M) and avoids forming a huge matrix.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 3: DESIGN MATRIX ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--pink-bg);color:var(--pink);">3</div>
+    <h2>Design Matrix Construction</h2>
+  </div>
+
+  <div class="card">
+    <h3>Building &Phi; from Basis Functions</h3>
+    <p>The design matrix &Phi; transforms raw inputs into feature space using <strong>basis functions</strong>. Each row is one data point, each column is one basis function evaluated at that point.</p>
+
+    <div class="formula">
+      <div class="label">Design Matrix Structure</div>
+      &Phi; = [ &phi;<sub>0</sub>(x<sub>1</sub>)  &phi;<sub>1</sub>(x<sub>1</sub>)  ...  &phi;<sub>M-1</sub>(x<sub>1</sub>) ]<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;[ &phi;<sub>0</sub>(x<sub>2</sub>)  &phi;<sub>1</sub>(x<sub>2</sub>)  ...  &phi;<sub>M-1</sub>(x<sub>2</sub>) ]<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;[ ...&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ...&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;]<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;[ &phi;<sub>0</sub>(x<sub>N</sub>)  &phi;<sub>1</sub>(x<sub>N</sub>)  ...  &phi;<sub>M-1</sub>(x<sub>N</sub>) ]
+    </div>
+
+    <div class="pipeline mt">
+      <div class="pipe-step" style="border-color:var(--pink);color:var(--pink);">Raw x<br>(N &times; 1)</div>
+      <span class="pipe-arrow">&rarr;</span>
+      <div class="pipe-step" style="border-color:var(--accent);color:var(--accent);">Apply basis<br>&phi;(x)</div>
+      <span class="pipe-arrow">&rarr;</span>
+      <div class="pipe-step" style="border-color:var(--cyan);color:var(--cyan);">Prepend<br>bias column</div>
+      <span class="pipe-arrow">&rarr;</span>
+      <div class="pipe-step" style="border-color:var(--green);color:var(--green);">&Phi;<br>(N &times; M)</div>
+    </div>
+
+    <div class="compare-grid mt">
+      <div class="compare-card pink-card">
+        <h4>Basis Functions</h4>
+        <ul>
+          <li><strong>Polynomial:</strong> &phi;<sub>j</sub>(x) = x<sup>j</sup></li>
+          <li><strong>Gaussian RBF:</strong> &phi;<sub>j</sub>(x) = exp(-||x - &mu;<sub>j</sub>||<sup>2</sup> / 2s<sup>2</sup>)</li>
+          <li><strong>Sigmoidal:</strong> &phi;<sub>j</sub>(x) = &sigma;((x - &mu;<sub>j</sub>) / s)</li>
+          <li>Can take <strong>optional arguments</strong> (centers &mu;<sub>j</sub>, scale s)</li>
+        </ul>
+      </div>
+      <div class="compare-card cyan-card">
+        <h4>Bias Column</h4>
+        <ul>
+          <li>&phi;<sub>0</sub>(x) = 1 for all x</li>
+          <li>Prepended as the first column</li>
+          <li>Allows the model to learn an intercept</li>
+          <li>&Phi; has shape N &times; M (M = #basis + 1)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  LECTURE 9: LINEAR MODELS FOR CLASSIFICATION               -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+
+<div style="text-align:center;margin:3rem 0 2rem 0;">
+  <span style="display:inline-block;background:rgba(236,72,153,0.15);border:1px solid rgba(236,72,153,0.3);padding:0.5rem 1.5rem;border-radius:999px;font-size:1rem;color:var(--pink);font-weight:700;letter-spacing:0.5px;">LECTURE 9 &mdash; Linear Models for Classification</span>
+</div>
+
+<!-- ════════════════ SECTION 4: LINEAR DISCRIMINANT FUNCTIONS ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--cyan-bg);color:var(--cyan);">4</div>
+    <h2>Linear Discriminant Functions</h2>
+  </div>
+
+  <div class="card">
+    <h3>The Core Linear Model for Classification</h3>
+    <p>A <strong>linear discriminant function</strong> takes an input vector x and produces a scalar output used to assign a class label:</p>
+
+    <div class="formula">
+      <div class="label">Discriminant Function</div>
+      y(x) = w<sup>T</sup>x + w<sub>0</sub>
+    </div>
+    <div class="formula">
+      <div class="label">Decision Rule (Two Classes)</div>
+      Assign x to C<sub>1</sub> if y(x) &ge; 0, otherwise assign to C<sub>2</sub>
+    </div>
+
+    <p class="mt">The <strong>decision boundary</strong> is the set of all points where y(x) = 0. For inputs in D dimensions, this boundary is a <strong>(D-1)-dimensional hyperplane</strong>.</p>
+
+    <div class="diagram">
+      <svg width="500" height="280" viewBox="0 0 500 280">
+        <!-- Decision boundary -->
+        <line x1="100" y1="250" x2="400" y2="30" stroke="#8b83ff" stroke-width="2.5"/>
+        <text x="405" y="35" fill="#8b83ff" font-size="12" font-weight="700">y(x) = 0</text>
+        <text x="405" y="52" fill="#888" font-size="10">(decision boundary)</text>
+
+        <!-- Region labels -->
+        <text x="170" y="60" fill="#22c55e" font-size="16" font-weight="800">C&#8321;</text>
+        <text x="160" y="80" fill="#888" font-size="11">y(x) &gt; 0</text>
+
+        <text x="300" y="230" fill="#ef4444" font-size="16" font-weight="800">C&#8322;</text>
+        <text x="290" y="250" fill="#888" font-size="11">y(x) &lt; 0</text>
+
+        <!-- w vector (perpendicular to boundary) -->
+        <defs>
+          <marker id="arrowW" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" fill="#f59e0b"/>
+          </marker>
+        </defs>
+        <line x1="250" y1="140" x2="195" y2="95" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#arrowW)"/>
+        <text x="195" y="92" fill="#f59e0b" font-size="13" font-weight="700">w</text>
+
+        <!-- Points C1 -->
+        <circle cx="130" cy="100" r="5" fill="#22c55e"/>
+        <circle cx="155" cy="130" r="5" fill="#22c55e"/>
+        <circle cx="110" cy="140" r="5" fill="#22c55e"/>
+        <circle cx="140" cy="85" r="5" fill="#22c55e"/>
+        <circle cx="175" cy="110" r="5" fill="#22c55e"/>
+        <circle cx="120" cy="165" r="5" fill="#22c55e"/>
+        <circle cx="195" cy="150" r="5" fill="#22c55e"/>
+
+        <!-- Points C2 -->
+        <circle cx="310" cy="180" r="5" fill="#ef4444"/>
+        <circle cx="330" cy="200" r="5" fill="#ef4444"/>
+        <circle cx="280" cy="210" r="5" fill="#ef4444"/>
+        <circle cx="350" cy="170" r="5" fill="#ef4444"/>
+        <circle cx="300" cy="230" r="5" fill="#ef4444" opacity="0"/>
+        <circle cx="340" cy="220" r="5" fill="#ef4444"/>
+        <circle cx="370" cy="190" r="5" fill="#ef4444"/>
+
+        <!-- Right angle marker -->
+        <rect x="247" y="132" width="8" height="8" fill="none" stroke="#f59e0b" stroke-width="1" transform="rotate(-35,251,136)"/>
+
+        <!-- Annotation -->
+        <text x="50" y="270" fill="#888" font-size="11">w is perpendicular to the boundary (proven in Section 5)</text>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 5: GEOMETRY ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--orange-bg);color:var(--orange);">5</div>
+    <h2>Geometry of the Decision Boundary</h2>
+  </div>
+
+  <div class="card">
+    <h3>Why w is Orthogonal to the Decision Surface</h3>
+    <p><strong>Proof:</strong> Take any two points x<sub>A</sub> and x<sub>B</sub> that lie on the decision surface (so y(x<sub>A</sub>) = 0 and y(x<sub>B</sub>) = 0).</p>
+
+    <div class="formula">
+      <div class="label">Proof</div>
+      y(x<sub>A</sub>) = w<sup>T</sup>x<sub>A</sub> + w<sub>0</sub> = 0<br>
+      y(x<sub>B</sub>) = w<sup>T</sup>x<sub>B</sub> + w<sub>0</sub> = 0<br>
+      <br>
+      Subtract: w<sup>T</sup>(x<sub>A</sub> - x<sub>B</sub>) = 0<br>
+      <br>
+      Since (x<sub>A</sub> - x<sub>B</sub>) is ANY vector lying in the surface,<br>
+      w is orthogonal to every direction in the surface. &marker;
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Key Distance Formulas</h3>
+
+    <div class="formula">
+      <div class="label">Signed Distance of Any Point x from Decision Boundary</div>
+      r = y(x) / ||w||
+    </div>
+    <div class="formula">
+      <div class="label">Distance of Origin from Decision Boundary</div>
+      distance = -w<sub>0</sub> / ||w||
+    </div>
+    <div class="formula">
+      <div class="label">Decomposition of Any Point</div>
+      x = x<sub>&perp;</sub> + r &middot; (w / ||w||)<br>
+      <br>
+      where x<sub>&perp;</sub> is the orthogonal projection of x onto the surface,<br>
+      r = y(x)/||w|| is the signed distance, and w/||w|| is the unit normal.
+    </div>
+
+    <div class="diagram">
+      <svg width="600" height="300" viewBox="0 0 600 300">
+        <!-- Decision surface -->
+        <line x1="150" y1="280" x2="450" y2="30" stroke="#8b83ff" stroke-width="2" stroke-dasharray="6,4"/>
+        <text x="455" y="28" fill="#8b83ff" font-size="11" font-weight="600">y(x) = 0</text>
+
+        <!-- Origin -->
+        <circle cx="350" cy="230" r="5" fill="#e4e4ef"/>
+        <text x="358" y="234" fill="#e4e4ef" font-size="12" font-weight="600">origin</text>
+
+        <!-- Projection from origin to surface -->
+        <line x1="350" y1="230" x2="310" y2="175" stroke="#06b6d4" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <circle cx="310" cy="175" r="3" fill="#06b6d4"/>
+
+        <!-- Distance label from origin -->
+        <text x="340" y="195" fill="#06b6d4" font-size="11" font-weight="600">-w&#8320;/||w||</text>
+
+        <!-- Point x -->
+        <circle cx="200" cy="120" r="6" fill="#22c55e"/>
+        <text x="175" y="112" fill="#22c55e" font-size="13" font-weight="700">x</text>
+
+        <!-- x_perp on surface -->
+        <circle cx="265" cy="135" r="4" fill="#f59e0b"/>
+        <text x="270" y="130" fill="#f59e0b" font-size="11" font-weight="600">x&#8869;</text>
+
+        <!-- r vector from x_perp to x -->
+        <defs>
+          <marker id="arrowR" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#22c55e"/>
+          </marker>
+        </defs>
+        <line x1="265" y1="135" x2="205" y2="122" stroke="#22c55e" stroke-width="1.5" marker-end="url(#arrowR)"/>
+        <text x="220" y="148" fill="#22c55e" font-size="11" font-weight="600">r = y(x)/||w||</text>
+
+        <!-- w vector -->
+        <defs>
+          <marker id="arrowW2" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" fill="#ec4899"/>
+          </marker>
+        </defs>
+        <line x1="300" y1="155" x2="250" y2="110" stroke="#ec4899" stroke-width="2" marker-end="url(#arrowW2)"/>
+        <text x="250" y="105" fill="#ec4899" font-size="12" font-weight="700">w/||w||</text>
+
+        <!-- Right angle at x_perp -->
+        <rect x="258" y="130" width="7" height="7" fill="none" stroke="#f59e0b" stroke-width="1" transform="rotate(-25,261,133)"/>
+
+        <!-- Legend -->
+        <rect x="30" y="250" width="200" height="40" rx="8" fill="var(--surface2)" stroke="var(--border)" stroke-width="1"/>
+        <text x="40" y="272" fill="#888" font-size="11">x = x&#8869; + r &middot; (w/||w||)</text>
+      </svg>
+    </div>
+
+    <div class="takeaway">
+      <p><strong>Exam tip:</strong> The signed distance r is positive for points on the C<sub>1</sub> side (where y(x) &gt; 0) and negative for points on the C<sub>2</sub> side. The absolute distance is |r| = |y(x)| / ||w||.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 6: AUGMENTED NOTATION ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:rgba(108,99,255,0.12);color:var(--accent);">6</div>
+    <h2>Augmented Notation</h2>
+  </div>
+
+  <div class="card">
+    <h3>Absorbing the Bias into the Weight Vector</h3>
+    <p>To simplify notation and computation, we absorb w<sub>0</sub> into w by extending both vectors:</p>
+
+    <div class="compare-grid">
+      <div class="compare-card orange-card">
+        <h4>Standard Form</h4>
+        <ul>
+          <li>x = (x<sub>1</sub>, x<sub>2</sub>, ..., x<sub>D</sub>)</li>
+          <li>w = (w<sub>1</sub>, w<sub>2</sub>, ..., w<sub>D</sub>)</li>
+          <li>y(x) = w<sup>T</sup>x + w<sub>0</sub></li>
+          <li>Separate bias term w<sub>0</sub></li>
+        </ul>
+      </div>
+      <div class="compare-card green-card">
+        <h4>Augmented (Tilde) Form</h4>
+        <ul>
+          <li>x&#771; = (<strong>1</strong>, x<sub>1</sub>, x<sub>2</sub>, ..., x<sub>D</sub>)</li>
+          <li>w&#771; = (<strong>w<sub>0</sub></strong>, w<sub>1</sub>, w<sub>2</sub>, ..., w<sub>D</sub>)</li>
+          <li>y(x) = w&#771;<sup>T</sup> x&#771;</li>
+          <li>No separate bias &mdash; it is in w&#771;!</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="formula">
+      <div class="label">Augmented Form</div>
+      x&#771; = (1, x<sub>1</sub>, ..., x<sub>D</sub>) &isin; R<sup>D+1</sup><br>
+      w&#771; = (w<sub>0</sub>, w<sub>1</sub>, ..., w<sub>D</sub>) &isin; R<sup>D+1</sup><br>
+      y(x) = w&#771;<sup>T</sup> x&#771;
+    </div>
+
+    <div class="takeaway">
+      <p><strong>Why bother?</strong> This lets us write everything as a single dot product &mdash; cleaner math, simpler code, easier matrix operations. The decision boundary y(x) = 0 becomes a hyperplane through the origin in the augmented (D+1)-dimensional space.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 7: LEAST SQUARES CLASSIFICATION ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--green-bg);color:var(--green);">7</div>
+    <h2>Least Squares for Classification</h2>
+  </div>
+
+  <div class="card">
+    <h3>Applying Regression to Classification</h3>
+    <p>We can use least squares to fit a linear classifier by treating the class labels as continuous targets. For K classes, we use <strong>1-of-K coding</strong>.</p>
+
+    <div class="formula">
+      <div class="label">1-of-K Target Coding</div>
+      Class 1: t = (1, 0, 0, ..., 0)<br>
+      Class 2: t = (0, 1, 0, ..., 0)<br>
+      Class k: t = (0, ..., 1, ..., 0) &larr; 1 in position k
+    </div>
+
+    <div class="formula">
+      <div class="label">Error Function (Matrix Form)</div>
+      E(W) = (1/2) Tr{ (X&#771;W - T)<sup>T</sup>(X&#771;W - T) }
+    </div>
+
+    <div class="formula">
+      <div class="label">Closed-Form Solution</div>
+      W = (X&#771;<sup>T</sup> X&#771;)<sup>-1</sup> X&#771;<sup>T</sup> T = X&#771;<sup>&dagger;</sup> T
+    </div>
+
+    <p class="mt">where X&#771; is the augmented data matrix (with 1s column), T is the N &times; K target matrix, and X&#771;<sup>&dagger;</sup> is the pseudo-inverse.</p>
+  </div>
+
+  <div class="card" style="border-color:var(--orange);">
+    <h3 style="color:var(--orange);">The Summation Constraint</h3>
+    <p>A remarkable property: predictions from least squares classification <strong>sum to 1</strong>:</p>
+
+    <div class="formula">
+      <div class="label">Sum-to-One Property</div>
+      &sum;<sub>k=1</sub><sup>K</sup> y<sub>k</sub>(x) = 1 for all x
+    </div>
+
+    <div class="compare-grid mt">
+      <div class="compare-card green-card">
+        <h4>What this means</h4>
+        <ul>
+          <li>Predictions always sum to exactly 1</li>
+          <li>Looks like probabilities at first glance</li>
+          <li>Gives a partition of the input space</li>
+        </ul>
+      </div>
+      <div class="compare-card red-card">
+        <h4>What this does NOT mean</h4>
+        <ul>
+          <li>Outputs are NOT proper probabilities</li>
+          <li>Individual y<sub>k</sub>(x) can be <strong>negative</strong></li>
+          <li>Individual y<sub>k</sub>(x) can be <strong>greater than 1</strong></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="takeaway">
+      <p><strong>Exam trap:</strong> "Do LS classification outputs form proper probabilities?" &mdash; NO! They sum to 1 but can be negative or &gt;1, so they are NOT valid probabilities. This is a key limitation.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 8: FLAWS OF LEAST SQUARES ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--red-bg);color:var(--red);">8</div>
+    <h2>Flaws of Least Squares Classification</h2>
+  </div>
+
+  <div class="compare-grid">
+    <div class="compare-card red-card">
+      <h4>Flaw 1: Outlier Sensitivity</h4>
+      <p>LS penalizes points that are "too correct" &mdash; if a point is far on the correct side of the boundary, the squared error (y(x) - t)<sup>2</sup> is large because y(x) is far from the target value (0 or 1).</p>
+      <ul class="mt">
+        <li>Outliers on the correct side <strong>pull the boundary toward them</strong></li>
+        <li>This can cause misclassification of points near the boundary</li>
+        <li>The more "correctly classified" an outlier is, the worse it distorts the boundary</li>
+      </ul>
+    </div>
+    <div class="compare-card red-card">
+      <h4>Flaw 2: Class Masking (K &gt; 2)</h4>
+      <p>When there are more than 2 classes, least squares can assign an entire region of space to the wrong class, "masking" one class entirely.</p>
+      <ul class="mt">
+        <li>One class gets <strong>zero predicted region</strong></li>
+        <li>Points from the masked class are <strong>always misclassified</strong></li>
+        <li>Happens when class distributions overlap in a particular geometric arrangement</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Visual: Outlier Sensitivity</h3>
+    <div class="diagram">
+      <svg width="600" height="220" viewBox="0 0 600 220">
+        <!-- Left: Good boundary -->
+        <text x="130" y="20" fill="#22c55e" font-size="13" font-weight="700" text-anchor="middle">Without Outliers</text>
+        <rect x="20" y="30" width="220" height="170" rx="10" fill="none" stroke="#333" stroke-width="1"/>
+
+        <!-- Good boundary line -->
+        <line x1="130" y1="35" x2="130" y2="195" stroke="#8b83ff" stroke-width="2"/>
+
+        <!-- C1 points (left) -->
+        <circle cx="60" cy="80" r="5" fill="#22c55e"/>
+        <circle cx="80" cy="120" r="5" fill="#22c55e"/>
+        <circle cx="70" cy="150" r="5" fill="#22c55e"/>
+        <circle cx="90" cy="90" r="5" fill="#22c55e"/>
+        <circle cx="100" cy="160" r="5" fill="#22c55e"/>
+
+        <!-- C2 points (right) -->
+        <circle cx="170" cy="80" r="5" fill="#ef4444"/>
+        <circle cx="190" cy="120" r="5" fill="#ef4444"/>
+        <circle cx="160" cy="150" r="5" fill="#ef4444"/>
+        <circle cx="180" cy="170" r="5" fill="#ef4444"/>
+        <circle cx="200" cy="90" r="5" fill="#ef4444"/>
+
+        <!-- Arrow -->
+        <text x="285" y="115" fill="#555" font-size="28">&#10230;</text>
+
+        <!-- Right: Bad boundary with outlier -->
+        <text x="460" y="20" fill="#ef4444" font-size="13" font-weight="700" text-anchor="middle">With Outlier</text>
+        <rect x="350" y="30" width="220" height="170" rx="10" fill="none" stroke="#333" stroke-width="1"/>
+
+        <!-- Shifted boundary line (tilted toward outlier) -->
+        <line x1="420" y1="35" x2="420" y2="195" stroke="#8b83ff" stroke-width="2"/>
+        <line x1="460" y1="35" x2="460" y2="195" stroke="#ef4444" stroke-width="2" stroke-dasharray="5,4" opacity="0.5"/>
+
+        <!-- C1 points -->
+        <circle cx="380" cy="80" r="5" fill="#22c55e"/>
+        <circle cx="400" cy="120" r="5" fill="#22c55e"/>
+        <circle cx="390" cy="150" r="5" fill="#22c55e"/>
+        <circle cx="410" cy="90" r="5" fill="#22c55e"/>
+
+        <!-- C2 points -->
+        <circle cx="480" cy="80" r="5" fill="#ef4444"/>
+        <circle cx="490" cy="120" r="5" fill="#ef4444"/>
+        <circle cx="475" cy="150" r="5" fill="#ef4444"/>
+        <circle cx="500" cy="170" r="5" fill="#ef4444"/>
+
+        <!-- Outlier far to the right -->
+        <circle cx="555" cy="100" r="7" fill="#ef4444" stroke="#f59e0b" stroke-width="2"/>
+        <text x="540" y="85" fill="#f59e0b" font-size="10" font-weight="700">outlier</text>
+
+        <!-- Misclassified points -->
+        <circle cx="440" cy="130" r="5" fill="#22c55e"/>
+        <text x="445" y="145" fill="#f59e0b" font-size="9" font-weight="600">wrong!</text>
+
+        <text x="460" y="210" fill="#888" font-size="10">Boundary shifted &rarr; misclassifications</text>
+      </svg>
+    </div>
+
+    <div class="takeaway">
+      <p><strong>Bottom line:</strong> Least squares is a <strong>poor</strong> method for classification. It was designed for regression (continuous targets), not discrete class labels. Use Fisher&rsquo;s LDA or logistic regression instead.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 9: FISHER'S LDA ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--blue-bg);color:var(--blue);">9</div>
+    <h2>Fisher&rsquo;s Linear Discriminant (LDA)</h2>
+  </div>
+
+  <div class="card">
+    <h3>The Big Idea</h3>
+    <p>Project D-dimensional data down to <strong>1 dimension</strong> by choosing the projection direction w that <strong>maximizes class separation</strong>. Then classify in 1D.</p>
+
+    <div class="pipeline mt">
+      <div class="pipe-step" style="border-color:var(--blue);color:var(--blue);">D-dim data<br>(x &isin; R<sup>D</sup>)</div>
+      <span class="pipe-arrow">&rarr;</span>
+      <div class="pipe-step" style="border-color:var(--accent);color:var(--accent);">Project<br>y = w<sup>T</sup>x</div>
+      <span class="pipe-arrow">&rarr;</span>
+      <div class="pipe-step" style="border-color:var(--green);color:var(--green);">1D scalar y<br>(easy to classify)</div>
+      <span class="pipe-arrow">&rarr;</span>
+      <div class="pipe-step" style="border-color:var(--orange);color:var(--orange);">Threshold<br>y &ge; y<sub>0</sub>?</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>The Naive Approach &mdash; and Why It Fails</h3>
+    <p>A first attempt: choose w to <strong>maximize the distance between projected class means</strong>.</p>
+
+    <div class="formula">
+      <div class="label">Projected Means</div>
+      m<sub>1</sub> = w<sup>T</sup> m&#8321; &nbsp;&nbsp;&nbsp;&nbsp; m<sub>2</sub> = w<sup>T</sup> m&#8322;<br>
+      where m&#8321;, m&#8322; are the class means in original space.
+    </div>
+
+    <div class="formula">
+      <div class="label">Naive Criterion: Maximize</div>
+      |m<sub>2</sub> - m<sub>1</sub>| = |w<sup>T</sup>(m&#8322; - m&#8321;)|
+    </div>
+
+    <div class="compare-grid mt">
+      <div class="compare-card red-card">
+        <h4>Problem</h4>
+        <p>This ignores the <strong>spread (variance)</strong> of each class! Two classes can have well-separated means but huge overlap when projected, because their variances are large along the chosen direction.</p>
+      </div>
+      <div class="compare-card green-card">
+        <h4>Fisher&rsquo;s Fix</h4>
+        <p>Maximize mean separation <strong>relative to within-class variance</strong>. Large gap between means + small spread within each class = good separation.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Fisher&rsquo;s Criterion</h3>
+    <p>Define the within-class variance of the projected data:</p>
+
+    <div class="formula">
+      <div class="label">Within-Class Variances (1D, after projection)</div>
+      s<sub>k</sub><sup>2</sup> = &sum;<sub>n &isin; C<sub>k</sub></sub> (y<sub>n</sub> - m<sub>k</sub>)<sup>2</sup> &nbsp;&nbsp;&nbsp; where y<sub>n</sub> = w<sup>T</sup>x<sub>n</sub>
+    </div>
+
+    <div class="formula">
+      <div class="label">Fisher&rsquo;s Criterion</div>
+      J(w) = (m<sub>2</sub> - m<sub>1</sub>)<sup>2</sup> / (s<sub>1</sub><sup>2</sup> + s<sub>2</sub><sup>2</sup>)
+    </div>
+
+    <div class="takeaway">
+      <p><strong>Intuition:</strong> J(w) is a <strong>signal-to-noise ratio</strong>. The numerator is the "signal" (how far apart the class means are). The denominator is the "noise" (how spread out each class is). Maximize J(w) &rarr; best separation.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Fisher Projection &mdash; Visual</h3>
+    <div class="diagram">
+      <svg width="700" height="340" viewBox="0 0 700 340">
+        <!-- Title -->
+        <text x="350" y="22" fill="#e4e4ef" font-size="14" font-weight="700" text-anchor="middle">Choosing the Right Projection Direction</text>
+
+        <!-- Left: Bad projection -->
+        <text x="175" y="50" fill="#ef4444" font-size="12" font-weight="700" text-anchor="middle">Bad: Classes Overlap After Projection</text>
+        <rect x="30" y="60" width="290" height="260" rx="12" fill="none" stroke="#333" stroke-width="1"/>
+
+        <!-- 2D cloud C1 (top-left) -->
+        <circle cx="80" cy="120" r="4" fill="#3b82f6" opacity="0.7"/>
+        <circle cx="100" cy="100" r="4" fill="#3b82f6" opacity="0.7"/>
+        <circle cx="90" cy="140" r="4" fill="#3b82f6" opacity="0.7"/>
+        <circle cx="110" cy="110" r="4" fill="#3b82f6" opacity="0.7"/>
+        <circle cx="70" cy="130" r="4" fill="#3b82f6" opacity="0.7"/>
+        <circle cx="120" cy="95" r="4" fill="#3b82f6" opacity="0.7"/>
+        <circle cx="95" cy="125" r="4" fill="#3b82f6" opacity="0.7"/>
+
+        <!-- 2D cloud C2 (bottom-right) -->
+        <circle cx="200" cy="200" r="4" fill="#ef4444" opacity="0.7"/>
+        <circle cx="220" cy="180" r="4" fill="#ef4444" opacity="0.7"/>
+        <circle cx="180" cy="220" r="4" fill="#ef4444" opacity="0.7"/>
+        <circle cx="210" cy="210" r="4" fill="#ef4444" opacity="0.7"/>
+        <circle cx="230" cy="190" r="4" fill="#ef4444" opacity="0.7"/>
+        <circle cx="190" cy="195" r="4" fill="#ef4444" opacity="0.7"/>
+        <circle cx="240" cy="175" r="4" fill="#ef4444" opacity="0.7"/>
+
+        <!-- Bad projection axis (horizontal) -->
+        <line x1="40" y1="280" x2="310" y2="280" stroke="#ef4444" stroke-width="2"/>
+        <text x="315" y="284" fill="#ef4444" font-size="10">w (bad)</text>
+
+        <!-- Projected points on axis (overlapping) -->
+        <line x1="80" y1="120" x2="80" y2="280" stroke="#3b82f6" stroke-width="0.5" stroke-dasharray="2,3" opacity="0.3"/>
+        <line x1="100" y1="100" x2="100" y2="280" stroke="#3b82f6" stroke-width="0.5" stroke-dasharray="2,3" opacity="0.3"/>
+        <line x1="200" y1="200" x2="200" y2="280" stroke="#ef4444" stroke-width="0.5" stroke-dasharray="2,3" opacity="0.3"/>
+        <line x1="180" y1="220" x2="180" y2="280" stroke="#ef4444" stroke-width="0.5" stroke-dasharray="2,3" opacity="0.3"/>
+
+        <!-- Projected blobs (overlapping) -->
+        <rect x="65" y="275" width="70" height="10" rx="5" fill="rgba(59,130,246,0.4)"/>
+        <rect x="170" y="275" width="75" height="10" rx="5" fill="rgba(239,68,68,0.4)"/>
+        <text x="175" y="305" fill="#f59e0b" font-size="11" font-weight="600" text-anchor="middle">Overlap zone</text>
+
+        <!-- Right: Good projection (Fisher) -->
+        <text x="525" y="50" fill="#22c55e" font-size="12" font-weight="700" text-anchor="middle">Good: Fisher Separates Classes</text>
+        <rect x="380" y="60" width="290" height="260" rx="12" fill="none" stroke="#333" stroke-width="1"/>
+
+        <!-- 2D cloud C1 -->
+        <circle cx="430" cy="120" r="4" fill="#3b82f6" opacity="0.7"/>
+        <circle cx="450" cy="100" r="4" fill="#3b82f6" opacity="0.7"/>
+        <circle cx="440" cy="140" r="4" fill="#3b82f6" opacity="0.7"/>
+        <circle cx="460" cy="110" r="4" fill="#3b82f6" opacity="0.7"/>
+        <circle cx="420" cy="130" r="4" fill="#3b82f6" opacity="0.7"/>
+        <circle cx="470" cy="95" r="4" fill="#3b82f6" opacity="0.7"/>
+        <circle cx="445" cy="125" r="4" fill="#3b82f6" opacity="0.7"/>
+
+        <!-- 2D cloud C2 -->
+        <circle cx="550" cy="200" r="4" fill="#ef4444" opacity="0.7"/>
+        <circle cx="570" cy="180" r="4" fill="#ef4444" opacity="0.7"/>
+        <circle cx="530" cy="220" r="4" fill="#ef4444" opacity="0.7"/>
+        <circle cx="560" cy="210" r="4" fill="#ef4444" opacity="0.7"/>
+        <circle cx="580" cy="190" r="4" fill="#ef4444" opacity="0.7"/>
+        <circle cx="540" cy="195" r="4" fill="#ef4444" opacity="0.7"/>
+        <circle cx="590" cy="175" r="4" fill="#ef4444" opacity="0.7"/>
+
+        <!-- Good projection axis (diagonal) -->
+        <line x1="390" y1="280" x2="660" y2="80" stroke="#22c55e" stroke-width="2"/>
+        <text x="648" y="74" fill="#22c55e" font-size="10">w (Fisher)</text>
+
+        <!-- Projected blobs (well separated) -->
+        <rect x="405" y="248" width="55" height="10" rx="5" fill="rgba(59,130,246,0.5)" transform="rotate(-33,432,253)"/>
+        <rect x="555" y="138" width="55" height="10" rx="5" fill="rgba(239,68,68,0.5)" transform="rotate(-33,582,143)"/>
+
+        <!-- Gap indicator -->
+        <text x="525" y="210" fill="#22c55e" font-size="11" font-weight="600" text-anchor="middle">Clear gap!</text>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 10: S_B AND S_W ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--pink-bg);color:var(--pink);">10</div>
+    <h2>S<sub>B</sub> and S<sub>W</sub> &mdash; The Scatter Matrices</h2>
+  </div>
+
+  <div class="card">
+    <h3>Matrix Form of Fisher&rsquo;s Criterion (Rayleigh Quotient)</h3>
+    <p>Fisher&rsquo;s criterion can be rewritten in elegant matrix form:</p>
+
+    <div class="formula">
+      <div class="label">Fisher&rsquo;s Criterion (Matrix Form)</div>
+      J(w) = (w<sup>T</sup> S<sub>B</sub> w) / (w<sup>T</sup> S<sub>W</sub> w)
+    </div>
+
+    <p class="mt">This is a <strong>Rayleigh quotient</strong> &mdash; its maximum is found by solving a generalized eigenvalue problem.</p>
+  </div>
+
+  <div class="compare-grid">
+    <div class="compare-card blue-card">
+      <h4>S<sub>B</sub> : Between-Class Scatter</h4>
+      <div class="formula" style="background:transparent;border-color:rgba(59,130,246,0.3);margin:0.5rem 0;">
+        S<sub>B</sub> = (m&#8322; - m&#8321;)(m&#8322; - m&#8321;)<sup>T</sup>
+      </div>
+      <ul>
+        <li><strong>Rank 1</strong> matrix (outer product of a single vector)</li>
+        <li>Measures how far apart the class means are</li>
+        <li>D &times; D matrix, but only 1 non-zero eigenvalue</li>
+        <li>Direction: along the line connecting the two means</li>
+      </ul>
+    </div>
+    <div class="compare-card pink-card">
+      <h4>S<sub>W</sub> : Within-Class Scatter</h4>
+      <div class="formula" style="background:transparent;border-color:rgba(236,72,153,0.3);margin:0.5rem 0;">
+        S<sub>W</sub> = S<sub>1</sub> + S<sub>2</sub><br>
+        S<sub>k</sub> = &sum;<sub>n &isin; C<sub>k</sub></sub> (x<sub>n</sub> - m<sub>k</sub>)(x<sub>n</sub> - m<sub>k</sub>)<sup>T</sup>
+      </div>
+      <ul>
+        <li>Sum of covariance matrices of each class</li>
+        <li>Measures total <strong>spread within</strong> each class</li>
+        <li>D &times; D matrix, generally full rank</li>
+        <li>Large S<sub>W</sub> means classes are spread out (bad for separation)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="takeaway">
+    <p><strong>Key relationship:</strong> Total scatter S<sub>T</sub> = S<sub>B</sub> + S<sub>W</sub>. Maximizing J(w) means making between-class scatter large relative to within-class scatter. Think of it as maximizing the "signal-to-noise ratio" in projection space.</p>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 11: FISHER SOLUTION ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--green-bg);color:var(--green);">11</div>
+    <h2>Fisher&rsquo;s Solution</h2>
+  </div>
+
+  <div class="card">
+    <h3>The Optimal Projection Direction</h3>
+    <p>Taking the derivative of J(w) and setting it to zero yields:</p>
+
+    <div class="formula">
+      <div class="label">Fisher&rsquo;s Optimal Direction</div>
+      w &prop; S<sub>W</sub><sup>-1</sup> (m&#8322; - m&#8321;)
+    </div>
+
+    <p class="mt">We only care about the <strong>direction</strong> of w, not its magnitude (since scaling w doesn't change the classification). So &prop; (proportional to) is sufficient.</p>
+
+    <div class="three-grid mt">
+      <div class="compare-card green-card">
+        <h4>Step 1</h4>
+        <p>Compute class means m&#8321; and m&#8322; from the data.</p>
+      </div>
+      <div class="compare-card blue-card">
+        <h4>Step 2</h4>
+        <p>Compute S<sub>W</sub> = S<sub>1</sub> + S<sub>2</sub> (within-class scatter).</p>
+      </div>
+      <div class="compare-card pink-card">
+        <h4>Step 3</h4>
+        <p>w = S<sub>W</sub><sup>-1</sup>(m&#8322; - m&#8321;). Done!</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:1rem;border-color:var(--cyan);">
+      <h3 style="color:var(--cyan);">Geometric Interpretation</h3>
+      <p>If S<sub>W</sub> = I (identity), then w = m&#8322; - m&#8321;, meaning project along the line connecting the means. But when classes have different covariance structures, S<sub>W</sub><sup>-1</sup> <strong>rotates and scales</strong> this direction to account for class shapes.</p>
+
+      <div class="diagram">
+        <svg width="500" height="180" viewBox="0 0 500 180">
+          <!-- S_W = I case -->
+          <text x="125" y="25" fill="#06b6d4" font-size="12" font-weight="700" text-anchor="middle">S<tspan baseline-shift="sub" font-size="9">W</tspan> = I (spherical classes)</text>
+          <ellipse cx="75" cy="100" rx="30" ry="30" fill="none" stroke="#3b82f6" stroke-width="1.5"/>
+          <ellipse cx="175" cy="100" rx="30" ry="30" fill="none" stroke="#ef4444" stroke-width="1.5"/>
+          <circle cx="75" cy="100" r="3" fill="#3b82f6"/>
+          <circle cx="175" cy="100" r="3" fill="#ef4444"/>
+          <defs><marker id="arrowFish1" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#22c55e"/></marker></defs>
+          <line x1="75" y1="100" x2="170" y2="100" stroke="#22c55e" stroke-width="2" marker-end="url(#arrowFish1)"/>
+          <text x="125" y="145" fill="#22c55e" font-size="11" font-weight="600" text-anchor="middle">w = m&#8322; - m&#8321;</text>
+          <text x="125" y="165" fill="#888" font-size="10" text-anchor="middle">(just connect means)</text>
+
+          <!-- S_W ≠ I case -->
+          <text x="375" y="25" fill="#06b6d4" font-size="12" font-weight="700" text-anchor="middle">S<tspan baseline-shift="sub" font-size="9">W</tspan> &ne; I (elliptical classes)</text>
+          <ellipse cx="310" cy="100" rx="45" ry="20" fill="none" stroke="#3b82f6" stroke-width="1.5" transform="rotate(-30,310,100)"/>
+          <ellipse cx="430" cy="100" rx="45" ry="20" fill="none" stroke="#ef4444" stroke-width="1.5" transform="rotate(-30,430,100)"/>
+          <circle cx="310" cy="100" r="3" fill="#3b82f6"/>
+          <circle cx="430" cy="100" r="3" fill="#ef4444"/>
+          <defs><marker id="arrowFish2" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#22c55e"/></marker></defs>
+          <line x1="310" y1="100" x2="425" y2="80" stroke="#22c55e" stroke-width="2" marker-end="url(#arrowFish2)"/>
+          <text x="375" y="145" fill="#22c55e" font-size="11" font-weight="600" text-anchor="middle">w = S<tspan baseline-shift="sub" font-size="9">W</tspan><tspan baseline-shift="super" font-size="9">-1</tspan>(m&#8322;-m&#8321;)</text>
+          <text x="375" y="165" fill="#888" font-size="10" text-anchor="middle">(adjusted for class shape)</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 12: LS-FISHER EQUIVALENCE ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--orange-bg);color:var(--orange);">12</div>
+    <h2>Least Squares &ndash; Fisher Equivalence</h2>
+  </div>
+
+  <div class="card">
+    <h3>Connecting Two Methods</h3>
+    <p>Remarkably, least squares classification and Fisher&rsquo;s LDA give the <strong>same direction w</strong> if you use a special target coding:</p>
+
+    <div class="formula">
+      <div class="label">Special Target Coding for Equivalence</div>
+      For class C<sub>1</sub>: &nbsp; t = N / N<sub>1</sub><br>
+      For class C<sub>2</sub>: &nbsp; t = -N / N<sub>2</sub><br>
+      <br>
+      where N = total samples, N<sub>1</sub> = samples in C<sub>1</sub>, N<sub>2</sub> = samples in C<sub>2</sub>
+    </div>
+
+    <p class="mt">With these targets, the least squares solution w<sub>LS</sub> is proportional to the Fisher solution w<sub>Fisher</sub> = S<sub>W</sub><sup>-1</sup>(m&#8322; - m&#8321;).</p>
+
+    <div class="compare-grid mt">
+      <div class="compare-card orange-card">
+        <h4>Why This Matters</h4>
+        <ul>
+          <li>Shows LS and Fisher are <strong>deeply connected</strong></li>
+          <li>Both minimize within-class scatter relative to between-class scatter</li>
+          <li>The target coding scales by class proportions to correct for class imbalance</li>
+        </ul>
+      </div>
+      <div class="compare-card cyan-card">
+        <h4>Practical Implication</h4>
+        <ul>
+          <li>Use Fisher if you want the <strong>optimal projection direction</strong></li>
+          <li>Use LS with special targets to get the same result via <strong>regression machinery</strong></li>
+          <li>For K &gt; 2 classes, the equivalence is more nuanced</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="takeaway">
+      <p><strong>Exam tip:</strong> If asked "show the connection between LS and Fisher", state the special target values, then note that under this coding the LS solution satisfies the same generalized eigenvalue problem as Fisher.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 13: WORKED EXERCISES ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--cyan-bg);color:var(--cyan);">13</div>
+    <h2>Worked Exercises</h2>
+  </div>
+
+  <!-- Exercise 1: Geometry Proof -->
+  <div class="card" style="border-color:var(--accent);border-width:2px;">
+    <h3 style="color:var(--accent-light);">Exercise 1: Geometry Proof</h3>
+    <p><strong>Q:</strong> Given decision boundary y(x) = w<sup>T</sup>x + w<sub>0</sub> = 0, show that the distance from point x<sub>0</sub> to the boundary is |y(x<sub>0</sub>)| / ||w||.</p>
+
+    <details style="margin:0.5rem 0 1rem 0;">
+      <summary style="cursor:pointer;color:var(--accent-light);font-weight:600;font-size:0.9rem;">Show Solution</summary>
+      <div class="formula" style="margin-top:0.5rem;">
+        <div class="label">Step-by-Step Proof</div>
+        1. Let x<sub>&perp;</sub> be the projection of x<sub>0</sub> onto the boundary.<br>
+        2. Then x<sub>0</sub> = x<sub>&perp;</sub> + r &middot; (w/||w||) for some scalar r.<br>
+        3. Since x<sub>&perp;</sub> is on the boundary: w<sup>T</sup>x<sub>&perp;</sub> + w<sub>0</sub> = 0.<br>
+        4. Compute y(x<sub>0</sub>):<br>
+        &nbsp;&nbsp; y(x<sub>0</sub>) = w<sup>T</sup>(x<sub>&perp;</sub> + r w/||w||) + w<sub>0</sub><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; = (w<sup>T</sup>x<sub>&perp;</sub> + w<sub>0</sub>) + r &middot; w<sup>T</sup>w/||w||<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; = 0 + r &middot; ||w||<sup>2</sup>/||w||<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; = r &middot; ||w||<br>
+        5. Therefore r = y(x<sub>0</sub>)/||w||, and distance = |r| = |y(x<sub>0</sub>)|/||w||. &marker;
+      </div>
+    </details>
+  </div>
+
+  <!-- Exercise 2: Numerical Fisher's LDA -->
+  <div class="card" style="border-color:var(--accent);border-width:2px;">
+    <h3 style="color:var(--accent-light);">Exercise 2: Numerical Fisher&rsquo;s LDA (Exam-Style)</h3>
+    <p><strong>Q:</strong> Given the following 2D data, compute the Fisher&rsquo;s LDA projection direction w.</p>
+    <table>
+      <thead><tr><th>Class</th><th>x<sub>1</sub></th><th>x<sub>2</sub></th></tr></thead>
+      <tbody>
+        <tr><td style="color:var(--blue);">C<sub>1</sub></td><td>1</td><td>2</td></tr>
+        <tr><td style="color:var(--blue);">C<sub>1</sub></td><td>2</td><td>3</td></tr>
+        <tr><td style="color:var(--blue);">C<sub>1</sub></td><td>3</td><td>3</td></tr>
+        <tr><td style="color:var(--red);">C<sub>2</sub></td><td>5</td><td>5</td></tr>
+        <tr><td style="color:var(--red);">C<sub>2</sub></td><td>6</td><td>5</td></tr>
+        <tr><td style="color:var(--red);">C<sub>2</sub></td><td>7</td><td>6</td></tr>
+      </tbody>
+    </table>
+
+    <details style="margin:0.5rem 0 1rem 0;">
+      <summary style="cursor:pointer;color:var(--accent-light);font-weight:600;font-size:0.9rem;">Show Full Solution</summary>
+
+      <div class="formula" style="margin-top:0.5rem;">
+        <div class="label">Step 1: Class Means</div>
+        m&#8321; = (1+2+3, 2+3+3)/3 = (2, 8/3) = (2, 2.667)<br>
+        m&#8322; = (5+6+7, 5+5+6)/3 = (6, 16/3) = (6, 5.333)
+      </div>
+
+      <div class="formula">
+        <div class="label">Step 2: Within-Class Scatter S<sub>1</sub></div>
+        S<sub>1</sub> = &sum; (x<sub>n</sub> - m&#8321;)(x<sub>n</sub> - m&#8321;)<sup>T</sup><br><br>
+        (1,2)-(2,2.667) = (-1, -0.667):<br>
+        &nbsp;&nbsp; [-1][-1, -0.667] = [1, 0.667; 0.667, 0.444]<br>
+        (2,3)-(2,2.667) = (0, 0.333):<br>
+        &nbsp;&nbsp; [0][0, 0.333] = [0, 0; 0, 0.111]<br>
+        (3,3)-(2,2.667) = (1, 0.333):<br>
+        &nbsp;&nbsp; [1][1, 0.333] = [1, 0.333; 0.333, 0.111]<br><br>
+        S<sub>1</sub> = [2, 1; 1, 0.667]
+      </div>
+
+      <div class="formula">
+        <div class="label">Step 3: Within-Class Scatter S<sub>2</sub></div>
+        (5,5)-(6,5.333) = (-1, -0.333):<br>
+        &nbsp;&nbsp; [1, 0.333; 0.333, 0.111]<br>
+        (6,5)-(6,5.333) = (0, -0.333):<br>
+        &nbsp;&nbsp; [0, 0; 0, 0.111]<br>
+        (7,6)-(6,5.333) = (1, 0.667):<br>
+        &nbsp;&nbsp; [1, 0.667; 0.667, 0.444]<br><br>
+        S<sub>2</sub> = [2, 1; 1, 0.667]
+      </div>
+
+      <div class="formula">
+        <div class="label">Step 4: Total Within-Class Scatter</div>
+        S<sub>W</sub> = S<sub>1</sub> + S<sub>2</sub> = [4, 2; 2, 1.333]
+      </div>
+
+      <div class="formula">
+        <div class="label">Step 5: Mean Difference</div>
+        m&#8322; - m&#8321; = (6-2, 5.333-2.667) = (4, 2.667)
+      </div>
+
+      <div class="formula">
+        <div class="label">Step 6: Compute w = S<sub>W</sub><sup>-1</sup>(m&#8322; - m&#8321;)</div>
+        S<sub>W</sub><sup>-1</sup> = (1/det) &middot; [1.333, -2; -2, 4]<br>
+        det(S<sub>W</sub>) = 4 &times; 1.333 - 2 &times; 2 = 5.333 - 4 = 1.333<br>
+        S<sub>W</sub><sup>-1</sup> = [1, -1.5; -1.5, 3]<br><br>
+        w = [1, -1.5; -1.5, 3] &middot; [4; 2.667]<br>
+        w = [4 - 4, -6 + 8] = [0, 2]<br><br>
+        <strong>w &prop; (0, 1)</strong> &mdash; project onto the x<sub>2</sub> axis!
+      </div>
+
+      <div style="margin-top:0.5rem;padding:0.8rem;background:var(--green-bg);border-radius:10px;border:1px solid rgba(34,197,94,0.2);">
+        <p style="font-size:0.88rem;color:var(--text-muted);"><strong style="color:var(--green);">Interpretation:</strong> The optimal Fisher direction is along x<sub>2</sub>. This makes sense because the classes overlap heavily along x<sub>1</sub> but are better separated along x<sub>2</sub>. The within-class scatter correction rotates the naive direction (which would be (4, 2.667) connecting the means) to account for the elongated class shapes.</p>
+      </div>
+    </details>
+  </div>
+
+  <!-- Exercise 3: Augmented Notation -->
+  <div class="card" style="border-color:var(--accent);border-width:2px;">
+    <h3 style="color:var(--accent-light);">Exercise 3: Practice Problem</h3>
+    <p><strong>Q:</strong> Given w = (3, -1, 2) and w<sub>0</sub> = 4, write the discriminant in augmented form and classify x = (1, 5, -2).</p>
+
+    <details style="margin:0.5rem 0 1rem 0;">
+      <summary style="cursor:pointer;color:var(--accent-light);font-weight:600;font-size:0.9rem;">Show Answer</summary>
+      <div class="formula" style="margin-top:0.5rem;">
+        <div class="label">Augmented Form</div>
+        w&#771; = (4, 3, -1, 2), &nbsp; x&#771; = (1, 1, 5, -2)<br>
+        y(x) = w&#771;<sup>T</sup>x&#771; = 4(1) + 3(1) + (-1)(5) + 2(-2)<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; = 4 + 3 - 5 - 4 = -2
+      </div>
+      <p style="font-size:0.88rem;color:var(--text-muted);margin-top:0.5rem;">Since y(x) = -2 &lt; 0, assign x to <strong>class C<sub>2</sub></strong>.</p>
+      <div class="formula">
+        <div class="label">Distance from Decision Boundary</div>
+        ||w|| = &radic;(9 + 1 + 4) = &radic;14 &asymp; 3.742<br>
+        distance = |y(x)| / ||w|| = 2 / &radic;14 &asymp; 0.535
+      </div>
+    </details>
+  </div>
+
+  <!-- Exercise 4: Predictive Variance -->
+  <div class="card" style="border-color:var(--accent);border-width:2px;">
+    <h3 style="color:var(--accent-light);">Exercise 4: Practice Problem</h3>
+    <p><strong>Q:</strong> A Bayesian linear regression model has &beta; = 4 (noise precision). At test point x<sub>*</sub>, the parameter uncertainty term &phi;(x<sub>*</sub>)<sup>T</sup> S<sub>N</sub> &phi;(x<sub>*</sub>) = 0.15. What is the total predictive variance? Which component dominates?</p>
+
+    <details style="margin:0.5rem 0 1rem 0;">
+      <summary style="cursor:pointer;color:var(--accent-light);font-weight:600;font-size:0.9rem;">Show Answer</summary>
+      <div class="formula" style="margin-top:0.5rem;">
+        <div class="label">Predictive Variance</div>
+        &sigma;<sub>pred</sub><sup>2</sup> = 1/&beta; + &phi;(x<sub>*</sub>)<sup>T</sup> S<sub>N</sub> &phi;(x<sub>*</sub>)<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; = 1/4 + 0.15<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; = 0.25 + 0.15 = <strong>0.40</strong>
+      </div>
+      <p style="font-size:0.88rem;color:var(--text-muted);margin-top:0.5rem;">Noise variance (0.25) is larger than parameter uncertainty (0.15), so <strong>aleatoric (noise) uncertainty dominates</strong>. Adding more data would reduce the 0.15 term but NOT the 0.25 term.</p>
+    </details>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 14: EXAM CHEAT SHEET ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--orange-bg);color:var(--orange);">&#9733;</div>
+    <h2>Lectures 8 &amp; 9 &mdash; Exam Cheat Sheet</h2>
+  </div>
+
+  <div class="card" style="border-color:var(--orange);">
+    <h3 style="color:var(--orange);">All Key Formulas</h3>
+    <table>
+      <thead><tr><th>Formula</th><th>Expression</th><th>When to Use</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Posterior precision</strong></td><td>S<sub>N</sub><sup>-1</sup> = &alpha;I + &beta;&Phi;<sup>T</sup>&Phi;</td><td>Computing Bayesian LR posterior</td></tr>
+        <tr><td><strong>Posterior mean</strong></td><td>m<sub>N</sub> = &beta; S<sub>N</sub> &Phi;<sup>T</sup> t</td><td>Most likely weights</td></tr>
+        <tr><td><strong>Predictive mean</strong></td><td>&mu; = &Phi;<sub>test</sub> m<sub>N</sub></td><td>Predicting new points</td></tr>
+        <tr><td><strong>Predictive variance</strong></td><td>&sigma;<sup>2</sup> = 1/&beta; + &phi;<sup>T</sup> S<sub>N</sub> &phi;</td><td>Uncertainty at test point</td></tr>
+        <tr><td><strong>Discriminant</strong></td><td>y(x) = w<sup>T</sup>x + w<sub>0</sub></td><td>Linear classification</td></tr>
+        <tr><td><strong>Signed distance</strong></td><td>r = y(x)/||w||</td><td>Distance from boundary</td></tr>
+        <tr><td><strong>Origin distance</strong></td><td>-w<sub>0</sub>/||w||</td><td>Boundary position</td></tr>
+        <tr><td><strong>LS classification</strong></td><td>W = (X&#771;<sup>T</sup>X&#771;)<sup>-1</sup> X&#771;<sup>T</sup> T</td><td>Closed-form multi-class</td></tr>
+        <tr><td><strong>Fisher criterion</strong></td><td>J(w) = w<sup>T</sup>S<sub>B</sub>w / w<sup>T</sup>S<sub>W</sub>w</td><td>Optimizing projection</td></tr>
+        <tr><td><strong>Between-class</strong></td><td>S<sub>B</sub> = (m&#8322;-m&#8321;)(m&#8322;-m&#8321;)<sup>T</sup></td><td>Mean separation</td></tr>
+        <tr><td><strong>Within-class</strong></td><td>S<sub>W</sub> = S<sub>1</sub> + S<sub>2</sub></td><td>Class spread</td></tr>
+        <tr><td><strong>Fisher solution</strong></td><td>w &prop; S<sub>W</sub><sup>-1</sup>(m&#8322;-m&#8321;)</td><td>Optimal LDA direction</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card" style="border-color:var(--orange);">
+    <h3 style="color:var(--orange);">Must-Know Definitions</h3>
+    <table>
+      <thead><tr><th>Term</th><th>Definition</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Posterior distribution</strong></td><td>p(w|data) &mdash; updated belief about weights after seeing data. Gaussian in Bayesian LR.</td></tr>
+        <tr><td><strong>Posterior predictive</strong></td><td>Prediction that integrates over all possible w, giving both mean and uncertainty.</td></tr>
+        <tr><td><strong>Aleatoric uncertainty</strong></td><td>Irreducible noise in data (1/&beta;). Cannot be reduced by more data.</td></tr>
+        <tr><td><strong>Epistemic uncertainty</strong></td><td>Parameter uncertainty (&phi;<sup>T</sup>S<sub>N</sub>&phi;). Shrinks with more data.</td></tr>
+        <tr><td><strong>Decision boundary</strong></td><td>Set of x where y(x) = 0. A (D-1)-dimensional hyperplane for linear models.</td></tr>
+        <tr><td><strong>Augmented notation</strong></td><td>Absorbing bias w<sub>0</sub> into weight vector by prepending 1 to input.</td></tr>
+        <tr><td><strong>1-of-K coding</strong></td><td>Target encoding where class k has a 1 in position k and 0s elsewhere.</td></tr>
+        <tr><td><strong>Class masking</strong></td><td>LS flaw where one class gets zero predicted region for K &gt; 2.</td></tr>
+        <tr><td><strong>Fisher&rsquo;s LDA</strong></td><td>Find projection maximizing between-class scatter relative to within-class scatter.</td></tr>
+        <tr><td><strong>Rayleigh quotient</strong></td><td>J(w) = w<sup>T</sup>Aw / w<sup>T</sup>Bw &mdash; optimized by generalized eigenvalue problem.</td></tr>
+        <tr><td><strong>Cholesky decomposition</strong></td><td>Factor symmetric PD matrix as LL<sup>T</sup> for stable, fast computation.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card" style="border-color:var(--accent);">
+    <h3 style="color:var(--accent-light);">Common Exam Traps</h3>
+    <div class="three-grid mt">
+      <div class="compare-card red-card">
+        <h4>Trap 1</h4>
+        <p>"Do LS outputs form probabilities?" &mdash; <strong>No!</strong> They sum to 1 but can be negative or &gt;1. Not proper probabilities.</p>
+      </div>
+      <div class="compare-card red-card">
+        <h4>Trap 2</h4>
+        <p>"Is S<sub>B</sub> full rank?" &mdash; <strong>No!</strong> S<sub>B</sub> is rank 1 for 2-class problems (outer product of one vector).</p>
+      </div>
+      <div class="compare-card red-card">
+        <h4>Trap 3</h4>
+        <p>"Can more data reduce 1/&beta;?" &mdash; <strong>No!</strong> 1/&beta; is irreducible noise. Only the epistemic term shrinks with more data.</p>
+      </div>
+    </div>
+    <div class="three-grid">
+      <div class="compare-card red-card">
+        <h4>Trap 4</h4>
+        <p>"Fisher direction = connecting means?" &mdash; Only if S<sub>W</sub> = I. Otherwise S<sub>W</sub><sup>-1</sup> rotates the direction.</p>
+      </div>
+      <div class="compare-card red-card">
+        <h4>Trap 5</h4>
+        <p>"Why not invert S<sub>N</sub><sup>-1</sup> directly?" &mdash; Numerically unstable. Use Cholesky decomposition instead.</p>
+      </div>
+      <div class="compare-card red-card">
+        <h4>Trap 6</h4>
+        <p>"Is ||w|| the distance?" &mdash; No! Distance = |y(x)|/||w||. Don't forget to divide by the norm.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  EBA3530 Machine Learning &middot; Lectures 8 &amp; 9 Summary &middot; BI Norwegian Business School &middot; Spring 2026<br>
+  Bayesian LR OOP Implementation &amp; Linear Models for Classification
+</footer>
+
+</body>
+</html>

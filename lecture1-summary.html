@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EBA3530 Lecture 1 — Visual Summary</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  :root {
+    --bg: #0f0f13;
+    --surface: #1a1a24;
+    --surface2: #22223a;
+    --border: #2d2d4a;
+    --text: #e4e4ef;
+    --text-muted: #8888a8;
+    --accent: #6c63ff;
+    --accent-light: #8b83ff;
+    --green: #22c55e;
+    --green-bg: rgba(34,197,94,0.1);
+    --red: #ef4444;
+    --red-bg: rgba(239,68,68,0.1);
+    --orange: #f59e0b;
+    --orange-bg: rgba(245,158,11,0.1);
+    --blue: #3b82f6;
+    --blue-bg: rgba(59,130,246,0.1);
+    --pink: #ec4899;
+    --pink-bg: rgba(236,72,153,0.1);
+    --cyan: #06b6d4;
+    --cyan-bg: rgba(6,182,212,0.1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    text-align: center;
+    padding: 4rem 2rem;
+    margin-bottom: 3rem;
+    background: linear-gradient(135deg, #1e1b4b, #312e81, #1e1b4b);
+    border-radius: 24px;
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 40%, rgba(108,99,255,0.15), transparent 60%),
+                radial-gradient(circle at 70% 60%, rgba(236,72,153,0.1), transparent 60%);
+  }
+  .hero * { position: relative; }
+  .hero h1 {
+    font-size: 2.8rem;
+    font-weight: 900;
+    letter-spacing: -1px;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(135deg, #fff, #c7d2fe);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero .subtitle {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+  }
+  .hero .tag {
+    display: inline-block;
+    background: rgba(108,99,255,0.2);
+    border: 1px solid rgba(108,99,255,0.3);
+    padding: 0.35rem 1rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    color: var(--accent-light);
+    font-weight: 600;
+  }
+
+  /* ── Exam Alert ── */
+  .exam-alert {
+    background: linear-gradient(135deg, rgba(245,158,11,0.08), rgba(239,68,68,0.06));
+    border: 1px solid rgba(245,158,11,0.25);
+    border-radius: 16px;
+    padding: 1.5rem 2rem;
+    margin-bottom: 3rem;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+  .exam-alert .icon { font-size: 1.6rem; flex-shrink: 0; margin-top: 2px; }
+  .exam-alert h3 { color: var(--orange); font-size: 1rem; margin-bottom: 0.3rem; }
+  .exam-alert p { font-size: 0.9rem; color: var(--text-muted); }
+  .exam-alert ul { font-size: 0.88rem; color: var(--text-muted); margin-top: 0.4rem; padding-left: 1.2rem; }
+  .exam-alert li { margin-bottom: 0.2rem; }
+
+  /* ── Section ── */
+  .section {
+    margin-bottom: 3rem;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+  .section-num {
+    width: 40px; height: 40px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .section-header h2 {
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+
+  /* ── Cards ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.8rem;
+    margin-bottom: 1.25rem;
+  }
+  .card h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+  }
+  .card p, .card li {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+  }
+  .card ul { padding-left: 1.2rem; }
+  .card li { margin-bottom: 0.3rem; }
+
+  /* ── Visual Diagrams ── */
+  .diagram {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin: 1rem 0;
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    overflow-x: auto;
+  }
+
+  /* ── Compare Grid ── */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+  @media (max-width: 700px) {
+    .compare-grid { grid-template-columns: 1fr; }
+  }
+  .compare-card {
+    border-radius: 16px;
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+  }
+  .compare-card h4 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .compare-card p, .compare-card li {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.75;
+  }
+  .compare-card ul { padding-left: 1.1rem; }
+
+  /* Color Variants */
+  .green-card { background: var(--green-bg); border-color: rgba(34,197,94,0.2); }
+  .green-card h4 { color: var(--green); }
+  .red-card { background: var(--red-bg); border-color: rgba(239,68,68,0.2); }
+  .red-card h4 { color: var(--red); }
+  .blue-card { background: var(--blue-bg); border-color: rgba(59,130,246,0.2); }
+  .blue-card h4 { color: var(--blue); }
+  .pink-card { background: var(--pink-bg); border-color: rgba(236,72,153,0.2); }
+  .pink-card h4 { color: var(--pink); }
+  .orange-card { background: var(--orange-bg); border-color: rgba(245,158,11,0.2); }
+  .orange-card h4 { color: var(--orange); }
+  .cyan-card { background: var(--cyan-bg); border-color: rgba(6,182,212,0.2); }
+  .cyan-card h4 { color: var(--cyan); }
+
+  /* ── Formula Box ── */
+  .formula {
+    background: var(--surface2);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 10px 10px 0;
+    padding: 1.2rem 1.5rem;
+    margin: 1rem 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.92rem;
+    color: var(--accent-light);
+    overflow-x: auto;
+  }
+  .formula .label {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+  }
+
+  /* ── Pipeline ── */
+  .pipeline {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 1rem 0;
+  }
+  .pipe-step {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 0.7rem 1.1rem;
+    border-radius: 10px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .pipe-arrow {
+    color: var(--accent);
+    font-size: 1.2rem;
+    padding: 0 0.3rem;
+    font-weight: 700;
+  }
+
+  /* ── Table ── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.88rem;
+  }
+  th {
+    background: var(--surface2);
+    color: var(--accent-light);
+    padding: 0.75rem 1rem;
+    text-align: left;
+    font-weight: 600;
+    border-bottom: 2px solid var(--border);
+  }
+  td {
+    padding: 0.65rem 1rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+  tr:hover td { background: rgba(108,99,255,0.04); }
+
+  /* ── SVG Diagrams ── */
+  svg text { font-family: 'Inter', sans-serif; }
+
+  /* ── Key Takeaway ── */
+  .takeaway {
+    background: linear-gradient(135deg, rgba(108,99,255,0.08), rgba(59,130,246,0.06));
+    border: 1px solid rgba(108,99,255,0.2);
+    border-radius: 14px;
+    padding: 1.3rem 1.6rem;
+    margin: 1rem 0;
+  }
+  .takeaway strong { color: var(--accent-light); }
+  .takeaway p { font-size: 0.9rem; color: var(--text-muted); }
+
+  /* ── Spacing helpers ── */
+  .mt { margin-top: 1rem; }
+  .mb { margin-bottom: 1rem; }
+
+  /* ── Three-col grid ── */
+  .three-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+  @media (max-width: 800px) {
+    .three-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ── Inline highlight ── */
+  .hl {
+    background: rgba(108,99,255,0.15);
+    padding: 0.15rem 0.5rem;
+    border-radius: 5px;
+    font-weight: 600;
+    color: var(--accent-light);
+    font-size: 0.88rem;
+  }
+
+  /* ── Footer ── */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    border-top: 1px solid var(--border);
+    margin-top: 2rem;
+  }
+</style>
+</head>
+<body>
+
+<!-- ════════════════ HERO ════════════════ -->
+<div class="hero">
+  <h1>Machine Learning &mdash; Lecture 1</h1>
+  <p class="subtitle">EBA3530 &middot; BI Norwegian Business School &middot; Spring 2026</p>
+  <span class="tag">Exam-Focused Visual Summary</span>
+</div>
+
+<!-- ════════════════ EXAM ALERT ════════════════ -->
+<div class="exam-alert">
+  <span class="icon">&#9888;&#65039;</span>
+  <div>
+    <h3>What the Exam Tests from Lecture 1</h3>
+    <p>Based on past exams (2023-2025), Lecture 1 concepts appear in these question types:</p>
+    <ul>
+      <li><strong>Distance calculations</strong> &mdash; compute Euclidean/Manhattan by hand between given vectors</li>
+      <li><strong>Supervised vs. Unsupervised</strong> &mdash; explain differences, give examples, identify which paradigm a dataset falls under</li>
+      <li><strong>Clustering foundations</strong> &mdash; what it is, why it matters (sets up K-means in Lecture 2-3)</li>
+      <li><strong>Feature scaling</strong> &mdash; explain why scaling matters and what happens if you don't scale</li>
+      <li><strong>Vectors as data</strong> &mdash; represent real-world objects as feature vectors (images, text, tabular data)</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 1: VECTORS ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--blue-bg);color:var(--blue);">1</div>
+    <h2>Vectors &amp; Vector Spaces</h2>
+  </div>
+
+  <div class="card">
+    <h3>What is a Vector?</h3>
+    <p>A <strong>vector</strong> is a quantity with <strong>magnitude</strong> (length) and <strong>direction</strong>. In ML, we use vectors to represent data points &mdash; each element of the vector is a <strong>feature</strong>.</p>
+
+    <div class="diagram">
+      <svg width="520" height="180" viewBox="0 0 520 180">
+        <!-- Axes -->
+        <line x1="60" y1="150" x2="260" y2="150" stroke="#444" stroke-width="1.5"/>
+        <line x1="60" y1="150" x2="60" y2="20" stroke="#444" stroke-width="1.5"/>
+        <text x="265" y="155" fill="#888" font-size="13">x&#8321;</text>
+        <text x="45" y="15" fill="#888" font-size="13">x&#8322;</text>
+        <!-- Vector arrow -->
+        <line x1="60" y1="150" x2="200" y2="50" stroke="#6c63ff" stroke-width="2.5" marker-end="url(#arrowPurple)"/>
+        <defs><marker id="arrowPurple" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#6c63ff"/></marker></defs>
+        <!-- Dashed projections -->
+        <line x1="200" y1="50" x2="200" y2="150" stroke="#6c63ff" stroke-width="1" stroke-dasharray="5,4" opacity="0.4"/>
+        <line x1="200" y1="50" x2="60" y2="50" stroke="#6c63ff" stroke-width="1" stroke-dasharray="5,4" opacity="0.4"/>
+        <!-- Labels -->
+        <text x="120" y="85" fill="#8b83ff" font-size="14" font-weight="700">x = (x&#8321;, x&#8322;)</text>
+        <text x="205" y="155" fill="#6c63ff" font-size="12">x&#8321;</text>
+        <text x="35" y="55" fill="#6c63ff" font-size="12">x&#8322;</text>
+        <!-- Right side explanation -->
+        <text x="300" y="45" fill="#e4e4ef" font-size="13" font-weight="600">Think of it as:</text>
+        <text x="300" y="70" fill="#888" font-size="12">Person = (age, salary)</text>
+        <text x="300" y="90" fill="#888" font-size="12">Image  = (pixel1, pixel2, ...)</text>
+        <text x="300" y="110" fill="#888" font-size="12">Tweet  = (word1_freq, word2_freq, ...)</text>
+        <text x="300" y="140" fill="#6c63ff" font-size="12" font-weight="600">Anything can be a vector!</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Vector Spaces &mdash; Dimensions</h3>
+    <p>We write <span class="hl">x &#8712; &#8477;<sup>d</sup></span> meaning "vector x lives in d-dimensional real space".</p>
+    <div class="three-grid mt">
+      <div class="compare-card blue-card">
+        <h4>1D</h4>
+        <p>A single number line.<br><strong>Example:</strong> just age = (35)</p>
+      </div>
+      <div class="compare-card cyan-card">
+        <h4>2D</h4>
+        <p>A flat plane (x, y axes).<br><strong>Example:</strong> (age, salary) = (35, 50k)</p>
+      </div>
+      <div class="compare-card pink-card">
+        <h4>d-D</h4>
+        <p>Can't visualize, but math works the same!<br><strong>Example:</strong> image with 1000 pixels = &#8477;<sup>1000</sup></p>
+      </div>
+    </div>
+
+    <div class="takeaway">
+      <p><strong>Magnitude</strong> = length of the vector = &#8730;(x&#8321;&sup2; + x&#8322;&sup2; + ... + x<sub>d</sub>&sup2;) &mdash; same as Euclidean distance from origin.<br>
+      <strong>Direction</strong> = the angle the vector points &mdash; tells you the "ratio" between features.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 2: LEARNING PARADIGMS ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--green-bg);color:var(--green);">2</div>
+    <h2>Learning Paradigms</h2>
+  </div>
+
+  <div class="compare-grid">
+    <div class="compare-card green-card">
+      <h4>&#9989; Supervised Learning</h4>
+      <ul>
+        <li>You <strong>have labels</strong> (y) for each data point</li>
+        <li>Goal: learn a mapping x &rarr; y</li>
+        <li><strong>Classification:</strong> labels are categories (spam / not spam)</li>
+        <li><strong>Regression:</strong> labels are numbers (house price)</li>
+        <li>Examples: logistic regression, neural nets, decision trees</li>
+      </ul>
+    </div>
+    <div class="compare-card red-card">
+      <h4>&#10060; Unsupervised Learning</h4>
+      <ul>
+        <li>You <strong>don't have labels</strong> &mdash; just raw data x</li>
+        <li>Goal: find hidden structure/patterns</li>
+        <li><strong>Clustering:</strong> group similar data points</li>
+        <li><strong>Dim. reduction:</strong> compress data (PCA, autoencoders)</li>
+        <li>Examples: K-means, hierarchical clustering, VAEs</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Visual: same data, two views -->
+  <div class="card">
+    <h3>Same Data, Two Views</h3>
+    <div class="diagram">
+      <svg width="620" height="220" viewBox="0 0 620 220">
+        <!-- Supervised side -->
+        <text x="110" y="20" fill="#22c55e" font-size="14" font-weight="700" text-anchor="middle">SUPERVISED</text>
+        <text x="110" y="38" fill="#888" font-size="11" text-anchor="middle">(we know the colors)</text>
+        <rect x="20" y="50" width="180" height="150" rx="10" fill="none" stroke="#333" stroke-width="1"/>
+        <!-- Cluster 1 - red dots -->
+        <circle cx="60" cy="90" r="5" fill="#ef4444"/><circle cx="75" cy="80" r="5" fill="#ef4444"/>
+        <circle cx="55" cy="105" r="5" fill="#ef4444"/><circle cx="80" cy="100" r="5" fill="#ef4444"/>
+        <circle cx="70" cy="115" r="5" fill="#ef4444"/><circle cx="90" cy="90" r="5" fill="#ef4444"/>
+        <!-- Cluster 2 - blue dots -->
+        <circle cx="130" cy="150" r="5" fill="#3b82f6"/><circle cx="145" cy="140" r="5" fill="#3b82f6"/>
+        <circle cx="155" cy="155" r="5" fill="#3b82f6"/><circle cx="140" cy="165" r="5" fill="#3b82f6"/>
+        <circle cx="160" cy="170" r="5" fill="#3b82f6"/><circle cx="125" cy="170" r="5" fill="#3b82f6"/>
+        <!-- Cluster 3 - green dots -->
+        <circle cx="150" cy="80" r="5" fill="#22c55e"/><circle cx="165" cy="90" r="5" fill="#22c55e"/>
+        <circle cx="170" cy="75" r="5" fill="#22c55e"/><circle cx="155" cy="100" r="5" fill="#22c55e"/>
+        <!-- Legend -->
+        <circle cx="35" cy="210" r="4" fill="#ef4444"/><text x="45" y="214" fill="#888" font-size="10">Setosa</text>
+        <circle cx="100" cy="210" r="4" fill="#3b82f6"/><text x="110" y="214" fill="#888" font-size="10">Versicolor</text>
+        <circle cx="175" cy="210" r="4" fill="#22c55e"/><text x="185" y="214" fill="#888" font-size="10">Virginica</text>
+
+        <!-- Arrow -->
+        <text x="250" y="130" fill="#555" font-size="28">&#10230;</text>
+
+        <!-- Unsupervised side -->
+        <text x="450" y="20" fill="#ef4444" font-size="14" font-weight="700" text-anchor="middle">UNSUPERVISED</text>
+        <text x="450" y="38" fill="#888" font-size="11" text-anchor="middle">(all look the same - no labels!)</text>
+        <rect x="360" y="50" width="180" height="150" rx="10" fill="none" stroke="#333" stroke-width="1"/>
+        <!-- All same color dots -->
+        <circle cx="400" cy="90" r="5" fill="#6c63ff"/><circle cx="415" cy="80" r="5" fill="#6c63ff"/>
+        <circle cx="395" cy="105" r="5" fill="#6c63ff"/><circle cx="420" cy="100" r="5" fill="#6c63ff"/>
+        <circle cx="410" cy="115" r="5" fill="#6c63ff"/><circle cx="430" cy="90" r="5" fill="#6c63ff"/>
+        <circle cx="470" cy="150" r="5" fill="#6c63ff"/><circle cx="485" cy="140" r="5" fill="#6c63ff"/>
+        <circle cx="495" cy="155" r="5" fill="#6c63ff"/><circle cx="480" cy="165" r="5" fill="#6c63ff"/>
+        <circle cx="500" cy="170" r="5" fill="#6c63ff"/><circle cx="465" cy="170" r="5" fill="#6c63ff"/>
+        <circle cx="490" cy="80" r="5" fill="#6c63ff"/><circle cx="505" cy="90" r="5" fill="#6c63ff"/>
+        <circle cx="510" cy="75" r="5" fill="#6c63ff"/><circle cx="495" cy="100" r="5" fill="#6c63ff"/>
+        <!-- Question mark -->
+        <text x="450" y="214" fill="#f59e0b" font-size="13" font-weight="700" text-anchor="middle">? Find the groups yourself</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Semi-supervised -->
+  <div class="card">
+    <h3>Semi-Supervised Learning</h3>
+    <p>A <strong>mix</strong> of both worlds: you have <strong>some labeled</strong> data and <strong>lots of unlabeled</strong> data.</p>
+    <table>
+      <thead><tr><th>Feature 1</th><th>Feature 2</th><th>Label</th></tr></thead>
+      <tbody>
+        <tr><td>5.1</td><td>3.5</td><td style="color:var(--green);">Setosa</td></tr>
+        <tr><td>7.0</td><td>3.2</td><td style="color:var(--blue);">Versicolor</td></tr>
+        <tr><td>6.3</td><td>2.8</td><td style="color:var(--orange);">???</td></tr>
+        <tr><td>4.9</td><td>3.0</td><td style="color:var(--orange);">???</td></tr>
+        <tr><td>5.8</td><td>2.7</td><td style="color:var(--orange);">???</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:0.85rem;color:var(--text-muted);margin-top:0.5rem;">Uses labeled data as <strong>constraints</strong> (must-links / cannot-links) to guide the clustering of unlabeled data. Useful when labeling is expensive.</p>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 3: CLASSIFICATION PIPELINE ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--pink-bg);color:var(--pink);">3</div>
+    <h2>Classification System Design Pipeline</h2>
+  </div>
+
+  <div class="card">
+    <h3>The 5 Stages</h3>
+    <p>Every classification system follows this flow. Each stage feeds into the next, and you can loop back to improve earlier stages.</p>
+    <div class="pipeline mt">
+      <div class="pipe-step" style="border-color:var(--blue);color:var(--blue);">Sensor /<br>Raw Data</div>
+      <span class="pipe-arrow">&rarr;</span>
+      <div class="pipe-step" style="border-color:var(--cyan);color:var(--cyan);">Feature<br>Generation</div>
+      <span class="pipe-arrow">&rarr;</span>
+      <div class="pipe-step" style="border-color:var(--green);color:var(--green);">Feature<br>Selection</div>
+      <span class="pipe-arrow">&rarr;</span>
+      <div class="pipe-step" style="border-color:var(--orange);color:var(--orange);">Classifier<br>Design</div>
+      <span class="pipe-arrow">&rarr;</span>
+      <div class="pipe-step" style="border-color:var(--pink);color:var(--pink);">System<br>Evaluation</div>
+    </div>
+    <div style="margin-top:1rem;">
+      <table>
+        <thead><tr><th>Stage</th><th>What Happens</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Sensor</strong></td><td>Collect raw patterns from the real world</td><td>Camera captures an image</td></tr>
+          <tr><td><strong>Feature Generation</strong></td><td>Transform raw data into measurable features</td><td>Extract pixel intensities, edges</td></tr>
+          <tr><td><strong>Feature Selection</strong></td><td>Pick only the most useful features</td><td>Keep 10 best features out of 1000</td></tr>
+          <tr><td><strong>Classifier Design</strong></td><td>Train a model on selected features</td><td>Train a neural network</td></tr>
+          <tr><td><strong>Evaluation</strong></td><td>Test how well the system works</td><td>Compute accuracy, AUC, confusion matrix</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 4: CLUSTERING ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--cyan-bg);color:var(--cyan);">4</div>
+    <h2>Introduction to Clustering</h2>
+  </div>
+
+  <div class="card">
+    <h3>What is Clustering?</h3>
+    <p>Clustering = finding <strong>groups of similar data points</strong> without knowing the labels beforehand. It's the main tool of unsupervised learning.</p>
+
+    <div class="compare-grid mt">
+      <div class="compare-card cyan-card">
+        <h4>Key Idea</h4>
+        <ul>
+          <li>Points in the <strong>same cluster</strong> are similar to each other</li>
+          <li>Points in <strong>different clusters</strong> are dissimilar</li>
+          <li>We need a <strong>distance metric</strong> to define "similar"</li>
+        </ul>
+      </div>
+      <div class="compare-card orange-card">
+        <h4>Real-World Uses</h4>
+        <ul>
+          <li><strong>Marketing:</strong> customer segmentation</li>
+          <li><strong>Finance:</strong> risk group identification</li>
+          <li><strong>Remote sensing:</strong> land cover classification</li>
+          <li><strong>Social science:</strong> correlating GNP, illiteracy, mortality</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="takeaway">
+      <p><strong>Key challenge:</strong> How do you define "similarity"? Different distance measures and algorithms can give different clusters from the same data. That's why the next section on distances is critical.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 5: DISTANCES ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--orange-bg);color:var(--orange);">5</div>
+    <h2>Distance Metrics</h2>
+  </div>
+
+  <p style="color:var(--text-muted);margin-bottom:1.5rem;font-size:0.95rem;">Distances are how ML algorithms measure "how far apart" two data points are. This is foundational for clustering, KNN, and many other algorithms.</p>
+
+  <!-- Euclidean -->
+  <div class="card">
+    <h3 style="color:var(--blue);">Euclidean Distance (L2)</h3>
+    <p>The <strong>"straight line"</strong> distance between two points. Like measuring with a ruler.</p>
+
+    <div class="formula">
+      <div class="label">2D Formula</div>
+      d(x, y) = &radic;( (x&#8321; - y&#8321;)&sup2; + (x&#8322; - y&#8322;)&sup2; )
+    </div>
+    <div class="formula">
+      <div class="label">General d-Dimensional Formula</div>
+      d(x, y) = &radic;( &sum;<sub>i=1</sub><sup>d</sup> (x<sub>i</sub> - y<sub>i</sub>)&sup2; )
+    </div>
+
+    <div class="diagram">
+      <svg width="300" height="200" viewBox="0 0 300 200">
+        <line x1="40" y1="170" x2="280" y2="170" stroke="#333" stroke-width="1"/>
+        <line x1="40" y1="170" x2="40" y2="20" stroke="#333" stroke-width="1"/>
+        <!-- Points -->
+        <circle cx="80" cy="140" r="7" fill="#3b82f6"/>
+        <text x="65" y="160" fill="#3b82f6" font-size="12" font-weight="600">A(1,1)</text>
+        <circle cx="220" cy="50" r="7" fill="#ef4444"/>
+        <text x="225" y="45" fill="#ef4444" font-size="12" font-weight="600">B(4,4)</text>
+        <!-- Straight line -->
+        <line x1="80" y1="140" x2="220" y2="50" stroke="#6c63ff" stroke-width="2.5" stroke-dasharray="8,4"/>
+        <text x="115" y="85" fill="#8b83ff" font-size="13" font-weight="700">d = &radic;18 &asymp; 4.24</text>
+      </svg>
+    </div>
+
+    <div class="takeaway">
+      <p><strong>Exam tip:</strong> The Euclidean distance formula is the Pythagorean theorem generalized to d dimensions. You WILL be asked to compute it by hand.</p>
+    </div>
+  </div>
+
+  <!-- Manhattan -->
+  <div class="card">
+    <h3 style="color:var(--orange);">Manhattan Distance (L1)</h3>
+    <p>The <strong>"city block"</strong> distance &mdash; you can only walk along grid lines (like in Manhattan's street grid).</p>
+
+    <div class="formula">
+      <div class="label">2D Formula</div>
+      d(x, y) = |x&#8321; - y&#8321;| + |x&#8322; - y&#8322;|
+    </div>
+    <div class="formula">
+      <div class="label">General d-Dimensional Formula</div>
+      d(x, y) = &sum;<sub>i=1</sub><sup>d</sup> |x<sub>i</sub> - y<sub>i</sub>|
+    </div>
+
+    <div class="diagram">
+      <svg width="300" height="200" viewBox="0 0 300 200">
+        <line x1="40" y1="170" x2="280" y2="170" stroke="#333" stroke-width="1"/>
+        <line x1="40" y1="170" x2="40" y2="20" stroke="#333" stroke-width="1"/>
+        <!-- Points -->
+        <circle cx="80" cy="140" r="7" fill="#3b82f6"/>
+        <text x="65" y="160" fill="#3b82f6" font-size="12" font-weight="600">A(1,1)</text>
+        <circle cx="220" cy="50" r="7" fill="#ef4444"/>
+        <text x="225" y="45" fill="#ef4444" font-size="12" font-weight="600">B(4,4)</text>
+        <!-- Manhattan path -->
+        <line x1="80" y1="140" x2="220" y2="140" stroke="#f59e0b" stroke-width="2.5"/>
+        <line x1="220" y1="140" x2="220" y2="50" stroke="#f59e0b" stroke-width="2.5"/>
+        <text x="115" y="135" fill="#f59e0b" font-size="11" font-weight="600">|4-1| = 3</text>
+        <text x="228" y="100" fill="#f59e0b" font-size="11" font-weight="600">|4-1| = 3</text>
+        <text x="120" y="85" fill="#f59e0b" font-size="13" font-weight="700">d = 3 + 3 = 6</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Side by side comparison -->
+  <div class="card">
+    <h3>Euclidean vs Manhattan &mdash; Quick Comparison</h3>
+    <table>
+      <thead><tr><th></th><th>Euclidean (L2)</th><th>Manhattan (L1)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Path</strong></td><td>Straight line ("as the crow flies")</td><td>Grid path ("taxi cab")</td></tr>
+        <tr><td><strong>Formula</strong></td><td>&radic;(&sum; squared differences)</td><td>&sum; absolute differences</td></tr>
+        <tr><td><strong>Shape at equal distance</strong></td><td>Circle</td><td>Diamond (rotated square)</td></tr>
+        <tr><td><strong>Always true</strong></td><td colspan="2" style="text-align:center;">Manhattan &ge; Euclidean (Manhattan is always at least as large)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Worked Example -->
+  <div class="card" style="border-color:var(--accent);border-width:2px;">
+    <h3 style="color:var(--accent-light);">Worked Example (Exam-Style)</h3>
+    <p>Given <span class="hl">x = (2, 5)</span> and <span class="hl">y = (6, 8)</span>, compute both distances.</p>
+
+    <div class="formula">
+      <div class="label">Euclidean</div>
+      d = &radic;( (2-6)&sup2; + (5-8)&sup2; ) = &radic;( 16 + 9 ) = &radic;25 = <strong>5</strong>
+    </div>
+    <div class="formula">
+      <div class="label">Manhattan</div>
+      d = |2-6| + |5-8| = 4 + 3 = <strong>7</strong>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 6: DISTANCE PARADOX ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--red-bg);color:var(--red);">6</div>
+    <h2>The Distance Paradox &amp; Feature Scaling</h2>
+  </div>
+
+  <div class="card">
+    <h3>The Problem: Units Change Everything</h3>
+    <p>The <strong>same people</strong> with the <strong>same data</strong> can appear to be in completely different clusters depending on the measurement units. This is the "distance paradox."</p>
+
+    <div class="compare-grid mt">
+      <div class="compare-card red-card">
+        <h4>Example 1: Height in cm</h4>
+        <table>
+          <thead><tr><th>Person</th><th>Age (years)</th><th>Height (cm)</th></tr></thead>
+          <tbody>
+            <tr><td>A</td><td>35</td><td>190</td></tr>
+            <tr><td>B</td><td>40</td><td>190</td></tr>
+            <tr><td>C</td><td>35</td><td>160</td></tr>
+            <tr><td>D</td><td>40</td><td>160</td></tr>
+          </tbody>
+        </table>
+        <p class="mt" style="font-size:0.85rem;"><strong>Result:</strong> A&amp;B cluster together, C&amp;D cluster together (height dominates because cm values are much larger than age values).</p>
+      </div>
+      <div class="compare-card orange-card">
+        <h4>Example 2: Height in feet</h4>
+        <table>
+          <thead><tr><th>Person</th><th>Age (years)</th><th>Height (feet)</th></tr></thead>
+          <tbody>
+            <tr><td>A</td><td>35</td><td>6.2</td></tr>
+            <tr><td>B</td><td>40</td><td>6.2</td></tr>
+            <tr><td>C</td><td>35</td><td>5.2</td></tr>
+            <tr><td>D</td><td>40</td><td>5.2</td></tr>
+          </tbody>
+        </table>
+        <p class="mt" style="font-size:0.85rem;"><strong>Result:</strong> A&amp;C cluster together, B&amp;D cluster together (age dominates because age values are much larger than feet values).</p>
+      </div>
+    </div>
+
+    <div class="diagram">
+      <svg width="600" height="140" viewBox="0 0 600 140">
+        <text x="15" y="25" fill="#ef4444" font-size="13" font-weight="700">cm units:</text>
+        <text x="15" y="50" fill="#888" font-size="12">Height dominates &rarr; A,B are "close" (same height)</text>
+
+        <text x="15" y="85" fill="#f59e0b" font-size="13" font-weight="700">feet units:</text>
+        <text x="15" y="110" fill="#888" font-size="12">Age dominates &rarr; A,C are "close" (same age)</text>
+
+        <text x="350" y="25" fill="#22c55e" font-size="13" font-weight="700">After scaling:</text>
+        <text x="350" y="50" fill="#888" font-size="12">Both features have equal weight</text>
+        <text x="350" y="75" fill="#888" font-size="12">Clusters are consistent regardless of units!</text>
+        <text x="350" y="110" fill="#22c55e" font-size="14" font-weight="800">Same data &rarr; Same clusters</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="card" style="border-color:var(--green);border-width:2px;">
+    <h3 style="color:var(--green);">The Solution: Feature Scaling</h3>
+    <p><strong>Standardization</strong> (z-score normalization) transforms each feature to have mean = 0 and standard deviation = 1.</p>
+
+    <div class="formula">
+      <div class="label">Standardization Formula</div>
+      x<sub>scaled</sub> = (x - mean) / std
+    </div>
+
+    <div class="takeaway">
+      <p><strong>The 4 rules to remember:</strong></p>
+      <ul style="margin-top:0.5rem;padding-left:1.2rem;">
+        <li style="color:var(--text-muted);font-size:0.9rem;">Scaling gives every variable <strong>equal weight</strong></li>
+        <li style="color:var(--text-muted);font-size:0.9rem;"><strong>Always scale</strong> if variables are in different units</li>
+        <li style="color:var(--text-muted);font-size:0.9rem;">You don't need scaling if all variables are in the <strong>same unit</strong></li>
+        <li style="color:var(--green);font-size:0.9rem;font-weight:600;">Not sure? SCALE!</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 7: FULL COURSE ROADMAP ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:rgba(108,99,255,0.12);color:var(--accent);">7</div>
+    <h2>Course Roadmap &mdash; Where Lecture 1 Fits</h2>
+  </div>
+
+  <div class="card">
+    <h3>Full Course Topic Map</h3>
+    <p style="margin-bottom:1rem;">Lecture 1 lays the foundation. Here's how each topic builds on it:</p>
+    <table>
+      <thead><tr><th>Week</th><th>Topic</th><th>Builds on</th></tr></thead>
+      <tbody>
+        <tr style="background:rgba(108,99,255,0.08);"><td><strong>L1 (Jan 6)</strong></td><td style="color:var(--accent-light);font-weight:600;">Vectors, Learning Paradigms, Distances</td><td>Foundation for everything</td></tr>
+        <tr><td>L2 (Jan 13)</td><td>Hierarchical Clustering</td><td>Distances, clustering concept</td></tr>
+        <tr><td>L3 (Jan 21)</td><td>K-Means, Silhouette, Davies-Bouldin</td><td>Distances, clustering</td></tr>
+        <tr><td>L4 (Jan 27)</td><td>Bayesian Statistics &amp; Decision Theory</td><td>Probability, supervised learning</td></tr>
+        <tr><td>L5 (Feb 3)</td><td>Decision Theory (continued)</td><td>Bayesian stats</td></tr>
+        <tr><td>L6 (Feb 10)</td><td>Bayesian Linear Regression</td><td>Linear models, Bayes</td></tr>
+        <tr><td>L7 (Feb 17)</td><td>Linear Classification (LDA, Fisher)</td><td>Linear models, supervised</td></tr>
+        <tr><td>L8 (Feb 24)</td><td>Neural Networks &amp; Perceptron</td><td>Linear models, classification</td></tr>
+        <tr><td>L9 (Mar 3)</td><td>NN: Backpropagation, Activation, Loss</td><td>Perceptron</td></tr>
+        <tr><td>L10 (Mar 10)</td><td>Classification with NNs, Cross-validation</td><td>Neural networks</td></tr>
+        <tr><td>L11 (Mar 17)</td><td>Autoencoders &amp; Variational Inference</td><td>Neural networks, unsupervised</td></tr>
+        <tr><td>L12-14</td><td>VAEs, pPCA, Discriminant VAEs</td><td>All of the above</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 8: EXAM CHEAT SHEET ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--orange-bg);color:var(--orange);">&#9733;</div>
+    <h2>Lecture 1 &mdash; Exam Cheat Sheet</h2>
+  </div>
+
+  <div class="card" style="border-color:var(--orange);">
+    <h3 style="color:var(--orange);">Must-Know Definitions</h3>
+    <table>
+      <thead><tr><th>Term</th><th>Definition (keep it short on exams)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Vector</strong></td><td>Quantity with magnitude and direction; in ML, a list of feature values representing a data point.</td></tr>
+        <tr><td><strong>Feature</strong></td><td>A single measurable property of a data point (one dimension of a vector).</td></tr>
+        <tr><td><strong>Supervised learning</strong></td><td>Learning from labeled data (features + known target). Goal: predict target for new data.</td></tr>
+        <tr><td><strong>Unsupervised learning</strong></td><td>Learning from unlabeled data (features only). Goal: find hidden patterns/groups.</td></tr>
+        <tr><td><strong>Semi-supervised</strong></td><td>Mix of labeled + unlabeled data. Use structure from unlabeled data to improve predictions.</td></tr>
+        <tr><td><strong>Clustering</strong></td><td>Grouping similar data points together without labels. Core unsupervised technique.</td></tr>
+        <tr><td><strong>Euclidean distance</strong></td><td>Straight-line distance: &radic;(&sum;(x<sub>i</sub> - y<sub>i</sub>)&sup2;). Uses square root of sum of squared differences.</td></tr>
+        <tr><td><strong>Manhattan distance</strong></td><td>Grid/taxi distance: &sum;|x<sub>i</sub> - y<sub>i</sub>|. Sum of absolute differences.</td></tr>
+        <tr><td><strong>Feature scaling</strong></td><td>Standardizing features so no single feature dominates distance calculations due to unit differences.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card" style="border-color:var(--accent);">
+    <h3 style="color:var(--accent-light);">Common Exam Traps</h3>
+    <div class="three-grid mt">
+      <div class="compare-card red-card">
+        <h4>Trap 1</h4>
+        <p>"When should you scale?" &mdash; <strong>Always</strong> when features have different units. Not needed if all features share the same unit.</p>
+      </div>
+      <div class="compare-card red-card">
+        <h4>Trap 2</h4>
+        <p>"Is clustering supervised?" &mdash; <strong>No!</strong> Clustering is unsupervised. There are no labels. Don't confuse it with classification.</p>
+      </div>
+      <div class="compare-card red-card">
+        <h4>Trap 3</h4>
+        <p>"Manhattan vs Euclidean &mdash; which is bigger?" &mdash; Manhattan is <strong>always &ge;</strong> Euclidean for the same two points.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="border-color:var(--green);">
+    <h3 style="color:var(--green);">Practice Computation</h3>
+    <p>Try these yourself, then check the answers below:</p>
+
+    <div style="margin-top:1rem;">
+      <p><strong>Q1:</strong> Given a = (1, 3, 5) and b = (4, 1, 6), compute Euclidean and Manhattan distances.</p>
+      <details style="margin:0.5rem 0 1rem 0;">
+        <summary style="cursor:pointer;color:var(--accent-light);font-weight:600;font-size:0.9rem;">Show Answer</summary>
+        <div class="formula" style="margin-top:0.5rem;">
+          <div class="label">Euclidean</div>
+          &radic;((4-1)&sup2; + (1-3)&sup2; + (6-5)&sup2;) = &radic;(9 + 4 + 1) = &radic;14 &asymp; 3.74
+        </div>
+        <div class="formula">
+          <div class="label">Manhattan</div>
+          |4-1| + |1-3| + |6-5| = 3 + 2 + 1 = 6
+        </div>
+      </details>
+
+      <p><strong>Q2:</strong> You have Age (years) and Weight (kg). Person X = (25, 70), Person Y = (30, 72). Should you scale? Why?</p>
+      <details style="margin:0.5rem 0 1rem 0;">
+        <summary style="cursor:pointer;color:var(--accent-light);font-weight:600;font-size:0.9rem;">Show Answer</summary>
+        <p style="font-size:0.88rem;color:var(--text-muted);margin-top:0.5rem;">Yes, scale. Age is in years (range ~0-100) and weight is in kg (range ~40-150). They have different units and different ranges, so weight could dominate the distance calculation. Standardize both to mean=0, std=1.</p>
+      </details>
+
+      <p><strong>Q3:</strong> Is image segmentation (grouping pixels by color/texture) supervised or unsupervised?</p>
+      <details style="margin:0.5rem 0 1rem 0;">
+        <summary style="cursor:pointer;color:var(--accent-light);font-weight:600;font-size:0.9rem;">Show Answer</summary>
+        <p style="font-size:0.88rem;color:var(--text-muted);margin-top:0.5rem;">Unsupervised. You're grouping pixels based on similarity (color, texture) without pre-defined labels for each pixel. This is a clustering task.</p>
+      </details>
+    </div>
+  </div>
+</div>
+
+<footer>
+  EBA3530 Machine Learning &middot; Lecture 1 Summary &middot; BI Norwegian Business School &middot; Spring 2026<br>
+  Generated for exam preparation &mdash; covers all Lecture 1 content + exam patterns from 2023-2025
+</footer>
+
+</body>
+</html>

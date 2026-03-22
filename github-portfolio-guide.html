@@ -1,0 +1,1887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EBA3530 GitHub Portfolio Guide — What to Build & Practice</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  :root {
+    --bg: #0f0f13;
+    --surface: #1a1a24;
+    --surface2: #22223a;
+    --border: #2d2d4a;
+    --text: #e4e4ef;
+    --text-muted: #8888a8;
+    --accent: #6c63ff;
+    --accent-light: #8b83ff;
+    --green: #22c55e;
+    --green-bg: rgba(34,197,94,0.1);
+    --red: #ef4444;
+    --red-bg: rgba(239,68,68,0.1);
+    --orange: #f59e0b;
+    --orange-bg: rgba(245,158,11,0.1);
+    --blue: #3b82f6;
+    --blue-bg: rgba(59,130,246,0.1);
+    --pink: #ec4899;
+    --pink-bg: rgba(236,72,153,0.1);
+    --cyan: #06b6d4;
+    --cyan-bg: rgba(6,182,212,0.1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    text-align: center;
+    padding: 4rem 2rem;
+    margin-bottom: 3rem;
+    background: linear-gradient(135deg, #1e1b4b, #312e81, #1e1b4b);
+    border-radius: 24px;
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 40%, rgba(108,99,255,0.15), transparent 60%),
+                radial-gradient(circle at 70% 60%, rgba(236,72,153,0.1), transparent 60%);
+  }
+  .hero * { position: relative; }
+  .hero h1 {
+    font-size: 2.8rem;
+    font-weight: 900;
+    letter-spacing: -1px;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(135deg, #fff, #c7d2fe);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero .subtitle {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+  }
+  .hero .tag {
+    display: inline-block;
+    background: rgba(108,99,255,0.2);
+    border: 1px solid rgba(108,99,255,0.3);
+    padding: 0.35rem 1rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    color: var(--accent-light);
+    font-weight: 600;
+  }
+
+  /* ── Exam Alert ── */
+  .exam-alert {
+    background: linear-gradient(135deg, rgba(245,158,11,0.08), rgba(239,68,68,0.06));
+    border: 1px solid rgba(245,158,11,0.25);
+    border-radius: 16px;
+    padding: 1.5rem 2rem;
+    margin-bottom: 3rem;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+  .exam-alert .icon { font-size: 1.6rem; flex-shrink: 0; margin-top: 2px; }
+  .exam-alert h3 { color: var(--orange); font-size: 1rem; margin-bottom: 0.3rem; }
+  .exam-alert p { font-size: 0.9rem; color: var(--text-muted); }
+  .exam-alert ul { font-size: 0.88rem; color: var(--text-muted); margin-top: 0.4rem; padding-left: 1.2rem; }
+  .exam-alert li { margin-bottom: 0.2rem; }
+
+  /* ── Section ── */
+  .section {
+    margin-bottom: 3rem;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+  .section-num {
+    width: 40px; height: 40px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .section-header h2 {
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+
+  /* ── Cards ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.8rem;
+    margin-bottom: 1.25rem;
+  }
+  .card h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+  }
+  .card p, .card li {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+  }
+  .card ul { padding-left: 1.2rem; }
+  .card li { margin-bottom: 0.3rem; }
+
+  /* ── Visual Diagrams ── */
+  .diagram {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin: 1rem 0;
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    overflow-x: auto;
+  }
+
+  /* ── Compare Grid ── */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+  @media (max-width: 700px) {
+    .compare-grid { grid-template-columns: 1fr; }
+  }
+  .compare-card {
+    border-radius: 16px;
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+  }
+  .compare-card h4 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .compare-card p, .compare-card li {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.75;
+  }
+  .compare-card ul { padding-left: 1.1rem; }
+
+  /* Color Variants */
+  .green-card { background: var(--green-bg); border-color: rgba(34,197,94,0.2); }
+  .green-card h4 { color: var(--green); }
+  .red-card { background: var(--red-bg); border-color: rgba(239,68,68,0.2); }
+  .red-card h4 { color: var(--red); }
+  .blue-card { background: var(--blue-bg); border-color: rgba(59,130,246,0.2); }
+  .blue-card h4 { color: var(--blue); }
+  .pink-card { background: var(--pink-bg); border-color: rgba(236,72,153,0.2); }
+  .pink-card h4 { color: var(--pink); }
+  .orange-card { background: var(--orange-bg); border-color: rgba(245,158,11,0.2); }
+  .orange-card h4 { color: var(--orange); }
+  .cyan-card { background: var(--cyan-bg); border-color: rgba(6,182,212,0.2); }
+  .cyan-card h4 { color: var(--cyan); }
+
+  /* ── Formula Box ── */
+  .formula {
+    background: var(--surface2);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 10px 10px 0;
+    padding: 1.2rem 1.5rem;
+    margin: 1rem 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.92rem;
+    color: var(--accent-light);
+    overflow-x: auto;
+  }
+  .formula .label {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+  }
+
+  /* ── Pipeline ── */
+  .pipeline {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 1rem 0;
+  }
+  .pipe-step {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 0.7rem 1.1rem;
+    border-radius: 10px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .pipe-arrow {
+    color: var(--accent);
+    font-size: 1.2rem;
+    padding: 0 0.3rem;
+    font-weight: 700;
+  }
+
+  /* ── Table ── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.88rem;
+  }
+  th {
+    background: var(--surface2);
+    color: var(--accent-light);
+    padding: 0.75rem 1rem;
+    text-align: left;
+    font-weight: 600;
+    border-bottom: 2px solid var(--border);
+  }
+  td {
+    padding: 0.65rem 1rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+  tr:hover td { background: rgba(108,99,255,0.04); }
+
+  /* ── SVG Diagrams ── */
+  svg text { font-family: 'Inter', sans-serif; }
+
+  /* ── Key Takeaway ── */
+  .takeaway {
+    background: linear-gradient(135deg, rgba(108,99,255,0.08), rgba(59,130,246,0.06));
+    border: 1px solid rgba(108,99,255,0.2);
+    border-radius: 14px;
+    padding: 1.3rem 1.6rem;
+    margin: 1rem 0;
+  }
+  .takeaway strong { color: var(--accent-light); }
+  .takeaway p { font-size: 0.9rem; color: var(--text-muted); }
+
+  /* ── Spacing helpers ── */
+  .mt { margin-top: 1rem; }
+  .mb { margin-bottom: 1rem; }
+
+  /* ── Three-col grid ── */
+  .three-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+  @media (max-width: 800px) {
+    .three-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ── Inline highlight ── */
+  .hl {
+    background: rgba(108,99,255,0.15);
+    padding: 0.15rem 0.5rem;
+    border-radius: 5px;
+    font-weight: 600;
+    color: var(--accent-light);
+    font-size: 0.88rem;
+  }
+
+  /* ── Footer ── */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    border-top: 1px solid var(--border);
+    margin-top: 2rem;
+  }
+
+  /* ══════════════════════════════════════════════
+     PORTFOLIO-SPECIFIC STYLES
+     ══════════════════════════════════════════════ */
+
+  /* ── Project Card ── */
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.8rem;
+    margin-bottom: 1.25rem;
+    position: relative;
+  }
+  .project-card .project-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+    flex-wrap: wrap;
+  }
+  .project-card .project-header h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0;
+  }
+  .project-card .project-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--accent);
+    background: rgba(108,99,255,0.12);
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+    margin-bottom: 0.3rem;
+    display: inline-block;
+  }
+  .project-card p, .project-card li {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+  }
+  .project-card ul { padding-left: 1.2rem; }
+  .project-card li { margin-bottom: 0.3rem; }
+
+  /* ── Difficulty Badge ── */
+  .difficulty {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .diff-easy {
+    background: rgba(34,197,94,0.15);
+    color: var(--green);
+    border: 1px solid rgba(34,197,94,0.3);
+  }
+  .diff-medium {
+    background: rgba(245,158,11,0.15);
+    color: var(--orange);
+    border: 1px solid rgba(245,158,11,0.3);
+  }
+  .diff-hard {
+    background: rgba(239,68,68,0.15);
+    color: var(--red);
+    border: 1px solid rgba(239,68,68,0.3);
+  }
+
+  /* ── Exam Relevance Badge ── */
+  .exam-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background: rgba(236,72,153,0.12);
+    color: var(--pink);
+    border: 1px solid rgba(236,72,153,0.25);
+    white-space: nowrap;
+  }
+
+  /* ── Meta Grid (libraries, skills, output) ── */
+  .meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+  @media (max-width: 800px) {
+    .meta-grid { grid-template-columns: 1fr; }
+  }
+  .meta-item {
+    background: var(--surface2);
+    border-radius: 10px;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--border);
+  }
+  .meta-item .meta-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.3rem;
+  }
+  .meta-item p {
+    font-size: 0.82rem !important;
+    line-height: 1.6 !important;
+  }
+  .meta-lib .meta-label { color: var(--cyan); }
+  .meta-skills .meta-label { color: var(--green); }
+  .meta-output .meta-label { color: var(--orange); }
+
+  /* ── Badge Row ── */
+  .badge-row {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  /* ── Code block ── */
+  .code-block {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.2rem 1.5rem;
+    margin: 1rem 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    overflow-x: auto;
+    white-space: pre;
+    line-height: 1.6;
+  }
+  .code-block .comment { color: #555580; }
+  .code-block .keyword { color: var(--pink); }
+  .code-block .string { color: var(--green); }
+  .code-block .func { color: var(--cyan); }
+  .code-block .cls { color: var(--orange); }
+
+  /* ── Checklist ── */
+  .checklist {
+    list-style: none;
+    padding: 0;
+  }
+  .checklist li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.88rem;
+    color: var(--text-muted);
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--accent);
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .checklist .check-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--accent);
+    min-width: 24px;
+  }
+
+  /* ── Progress bar ── */
+  .progress-bar-container {
+    background: var(--surface2);
+    border-radius: 999px;
+    height: 12px;
+    overflow: hidden;
+    margin: 1rem 0;
+    border: 1px solid var(--border);
+  }
+  .progress-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent), var(--pink));
+    transition: width 0.5s ease;
+  }
+  .progress-text {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--accent-light);
+    text-align: center;
+    margin-bottom: 0.5rem;
+  }
+</style>
+</head>
+<body>
+
+<!-- ════════════════ HERO ════════════════ -->
+<div class="hero">
+  <h1>EBA3530 GitHub Portfolio Guide</h1>
+  <p class="subtitle">What to Build &amp; Practice &middot; BI Norwegian Business School &middot; Spring 2026</p>
+  <span class="tag">25 Projects &middot; Organized by Lecture Topic</span>
+</div>
+
+<!-- ════════════════ WHY BUILD A PORTFOLIO ════════════════ -->
+<div class="exam-alert">
+  <span class="icon">&#128187;</span>
+  <div>
+    <h3>Why Build a GitHub Code Portfolio?</h3>
+    <p>Your professor recommends building a GitHub portfolio to demonstrate practical ML skills. Here is why it matters:</p>
+    <ul>
+      <li><strong>Exam preparation</strong> &mdash; implementing algorithms from scratch forces deep understanding of the math</li>
+      <li><strong>Job market signal</strong> &mdash; recruiters and hiring managers check GitHub profiles for evidence of real coding ability</li>
+      <li><strong>Active recall</strong> &mdash; writing code is the most effective way to retain lecture material long-term</li>
+      <li><strong>Debugging intuition</strong> &mdash; you will encounter edge cases the slides never mention, building real understanding</li>
+      <li><strong>Portfolio proof</strong> &mdash; 25 well-documented projects show more than any CV bullet point</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 1: REPOSITORY SETUP ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--blue-bg);color:var(--blue);">1</div>
+    <h2>Repository Setup</h2>
+  </div>
+
+  <div class="card">
+    <h3>Recommended Repository Name</h3>
+    <p>Create a single repository to hold all your projects. A clean, descriptive name signals professionalism:</p>
+    <div class="formula">
+      <div class="label">Repository Name</div>
+      ml-eba3530-portfolio
+    </div>
+    <p>Initialize on GitHub with a README, then clone locally. All projects live in this one repo, organized by topic folders.</p>
+  </div>
+
+  <div class="card">
+    <h3>Recommended Folder Structure</h3>
+    <div class="code-block"><span class="string">ml-eba3530-portfolio/</span>
+<span class="comment">|</span>
+<span class="comment">|--</span> <span class="string">README.md</span>                      <span class="comment"># Overview of all projects, your name, course info</span>
+<span class="comment">|--</span> <span class="string">requirements.txt</span>               <span class="comment"># All Python dependencies</span>
+<span class="comment">|--</span> <span class="string">.gitignore</span>                     <span class="comment"># Ignore __pycache__, .ipynb_checkpoints, etc.</span>
+<span class="comment">|</span>
+<span class="comment">|--</span> <span class="string">01-clustering/</span>
+<span class="comment">|   |--</span> kmeans_from_scratch.py
+<span class="comment">|   |--</span> hierarchical_clustering.py
+<span class="comment">|   |--</span> cluster_evaluation.py
+<span class="comment">|   |--</span> kmeans_vs_hierarchical.ipynb
+<span class="comment">|</span>
+<span class="comment">|--</span> <span class="string">02-bayesian-statistics/</span>
+<span class="comment">|   |--</span> conjugate_models.py
+<span class="comment">|   |--</span> bayesian_vs_frequentist.ipynb
+<span class="comment">|</span>
+<span class="comment">|--</span> <span class="string">03-oop-practice/</span>
+<span class="comment">|   |--</span> kmeans_oop.py
+<span class="comment">|</span>
+<span class="comment">|--</span> <span class="string">04-decision-theory/</span>
+<span class="comment">|   |--</span> decision_boundaries.py
+<span class="comment">|   |--</span> loss_matrix_visualizer.py
+<span class="comment">|   |--</span> regression_loss_comparison.py
+<span class="comment">|</span>
+<span class="comment">|--</span> <span class="string">05-linear-regression/</span>
+<span class="comment">|   |--</span> bayesian_linear_regression.py
+<span class="comment">|   |--</span> basis_functions.ipynb
+<span class="comment">|   |--</span> ridge_vs_lasso.py
+<span class="comment">|</span>
+<span class="comment">|--</span> <span class="string">06-linear-classification/</span>
+<span class="comment">|   |--</span> bayesian_logistic_regression.py
+<span class="comment">|   |--</span> fishers_lda.py
+<span class="comment">|   |--</span> least_squares_limitations.ipynb
+<span class="comment">|</span>
+<span class="comment">|--</span> <span class="string">07-neural-networks/</span>
+<span class="comment">|   |--</span> perceptron.py
+<span class="comment">|   |--</span> xor_solver.py
+<span class="comment">|   |--</span> backpropagation.py
+<span class="comment">|   |--</span> nn_regression_uncertainty.py
+<span class="comment">|</span>
+<span class="comment">|--</span> <span class="string">08-advanced-nn/</span>
+<span class="comment">|   |--</span> regularization_comparison.py
+<span class="comment">|   |--</span> kfold_hyperparameter.py
+<span class="comment">|   |--</span> autoencoder_zoo.py
+<span class="comment">|   |--</span> variational_inference.py
+<span class="comment">|</span>
+<span class="comment">|--</span> <span class="string">09-mega-project/</span>
+<span class="comment">    |--</span> end_to_end_pipeline.ipynb
+<span class="comment">    |--</span> README.md</div>
+  </div>
+
+  <div class="card">
+    <h3>Tools &amp; Libraries Needed</h3>
+    <div class="three-grid mt">
+      <div class="compare-card blue-card">
+        <h4>Core</h4>
+        <ul>
+          <li>Python 3.10+</li>
+          <li>NumPy</li>
+          <li>SciPy</li>
+          <li>Matplotlib</li>
+        </ul>
+      </div>
+      <div class="compare-card cyan-card">
+        <h4>ML Frameworks</h4>
+        <ul>
+          <li>scikit-learn</li>
+          <li>TensorFlow 2.x</li>
+          <li>TensorFlow Probability</li>
+        </ul>
+      </div>
+      <div class="compare-card green-card">
+        <h4>Utilities</h4>
+        <ul>
+          <li>Jupyter Notebook</li>
+          <li>pandas</li>
+          <li>seaborn</li>
+          <li>tqdm (progress bars)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="formula">
+      <div class="label">requirements.txt</div>
+numpy>=1.24
+scipy>=1.10
+matplotlib>=3.7
+scikit-learn>=1.3
+tensorflow>=2.14
+tensorflow-probability>=0.22
+pandas>=2.0
+seaborn>=0.12
+jupyter>=1.0
+tqdm>=4.65
+    </div>
+  </div>
+
+  <div class="takeaway">
+    <p><strong>Pro tip:</strong> Write a clear README.md for the root of your repo. Include your name, the course name (EBA3530 Machine Learning, BI Norwegian Business School), a table of contents linking to each project, and a one-line description of each. This is the first thing recruiters see.</p>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 2: CLUSTERING PROJECTS ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--cyan-bg);color:var(--cyan);">2</div>
+    <h2>Clustering Projects (Lectures 1&ndash;3)</h2>
+  </div>
+
+  <p style="color:var(--text-muted);margin-bottom:1.5rem;font-size:0.95rem;">Clustering is the first major topic and the foundation of unsupervised learning in this course. These four projects cover K-Means, Hierarchical Clustering, evaluation metrics, and a comparative analysis.</p>
+
+  <!-- Project 1 -->
+  <div class="project-card">
+    <span class="project-num">PROJECT 01</span>
+    <div class="project-header">
+      <h3>K-Means from Scratch</h3>
+      <div class="badge-row">
+        <span class="difficulty diff-medium">MEDIUM</span>
+        <span class="exam-badge">HIGH EXAM RELEVANCE</span>
+      </div>
+    </div>
+    <p>Implement the complete K-Means algorithm as an OOP class. No scikit-learn allowed for the core algorithm. You must understand every step: random initialization, distance computation, cluster assignment, centroid updates, and convergence checking.</p>
+    <ul>
+      <li>Write a <span class="hl">KMeans</span> class with <span class="hl">fit(X)</span>, <span class="hl">predict(X)</span>, and <span class="hl">plot()</span> methods</li>
+      <li>Support both Euclidean and Manhattan distance metrics</li>
+      <li>Implement the elbow method to find optimal K</li>
+      <li>Handle convergence via centroid change threshold or max iterations</li>
+      <li>Animate the iteration steps: show centroids moving and cluster re-assignments</li>
+    </ul>
+    <div class="meta-grid">
+      <div class="meta-item meta-lib">
+        <div class="meta-label">Libraries</div>
+        <p>NumPy, Matplotlib, SciPy (cdist)</p>
+      </div>
+      <div class="meta-item meta-skills">
+        <div class="meta-label">Skills Demonstrated</div>
+        <p>OOP design, distance metrics, iterative optimization, data visualization</p>
+      </div>
+      <div class="meta-item meta-output">
+        <div class="meta-label">Expected Output</div>
+        <p>Scatter plots of clusters at each iteration, elbow curve, final cluster visualization</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project 2 -->
+  <div class="project-card">
+    <span class="project-num">PROJECT 02</span>
+    <div class="project-header">
+      <h3>Hierarchical Clustering from Scratch</h3>
+      <div class="badge-row">
+        <span class="difficulty diff-hard">HARD</span>
+        <span class="exam-badge">HIGH EXAM RELEVANCE</span>
+      </div>
+    </div>
+    <p>Implement agglomerative (bottom-up) hierarchical clustering. Start with each point as its own cluster and iteratively merge the closest pair. This is a core exam topic &mdash; you need to understand how the distance matrix updates at each merge step.</p>
+    <ul>
+      <li>Support all four linkage types: <span class="hl">single</span>, <span class="hl">complete</span>, <span class="hl">average</span>, and <span class="hl">Ward's</span></li>
+      <li>Build a dendrogram from the merge history</li>
+      <li>Implement a <span class="hl">cut_tree(n_clusters)</span> method to extract flat clusters at any level</li>
+      <li>Compare your output with SciPy's <span class="hl">linkage()</span> and <span class="hl">dendrogram()</span> for validation</li>
+    </ul>
+    <div class="meta-grid">
+      <div class="meta-item meta-lib">
+        <div class="meta-label">Libraries</div>
+        <p>NumPy, Matplotlib, SciPy (for validation only)</p>
+      </div>
+      <div class="meta-item meta-skills">
+        <div class="meta-label">Skills Demonstrated</div>
+        <p>Algorithm design, distance matrix operations, tree data structures, linkage methods</p>
+      </div>
+      <div class="meta-item meta-output">
+        <div class="meta-label">Expected Output</div>
+        <p>Dendrograms for each linkage type, side-by-side comparison plots, merge step tables</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project 3 -->
+  <div class="project-card">
+    <span class="project-num">PROJECT 03</span>
+    <div class="project-header">
+      <h3>Cluster Evaluation Dashboard</h3>
+      <div class="badge-row">
+        <span class="difficulty diff-medium">MEDIUM</span>
+        <span class="exam-badge">HIGH EXAM RELEVANCE</span>
+      </div>
+    </div>
+    <p>Build a comprehensive dashboard that evaluates clustering quality using both internal validation metrics. The exam regularly asks you to compute and interpret these metrics.</p>
+    <ul>
+      <li>Implement <span class="hl">Silhouette Score</span> from scratch: compute a(i), b(i), and s(i) for each point</li>
+      <li>Implement <span class="hl">Davies-Bouldin Index</span> from scratch: compute within-cluster scatter and between-cluster distances</li>
+      <li>Create silhouette plots (bar charts sorted by score, colored by cluster)</li>
+      <li>Plot both metrics vs. K to show optimal cluster count</li>
+      <li>Add interactive sliders (using Matplotlib widgets) to change K in real time</li>
+    </ul>
+    <div class="meta-grid">
+      <div class="meta-item meta-lib">
+        <div class="meta-label">Libraries</div>
+        <p>NumPy, Matplotlib, scikit-learn (for comparison)</p>
+      </div>
+      <div class="meta-item meta-skills">
+        <div class="meta-label">Skills Demonstrated</div>
+        <p>Metric computation, evaluation methodology, interactive visualization</p>
+      </div>
+      <div class="meta-item meta-output">
+        <div class="meta-label">Expected Output</div>
+        <p>Silhouette bar plots, DB index curves, metric comparison dashboard across K values</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project 4 -->
+  <div class="project-card">
+    <span class="project-num">PROJECT 04</span>
+    <div class="project-header">
+      <h3>K-Means vs Hierarchical on Wine Dataset</h3>
+      <div class="badge-row">
+        <span class="difficulty diff-easy">EASY</span>
+        <span class="exam-badge">MEDIUM EXAM RELEVANCE</span>
+      </div>
+    </div>
+    <p>Apply both clustering algorithms to a real dataset, demonstrating the full ML workflow: load data, scale features, cluster, evaluate, and compare. Use scikit-learn's Wine dataset, which has 13 chemical features and 3 known cultivar classes.</p>
+    <ul>
+      <li>Load the Wine dataset from <span class="hl">sklearn.datasets</span></li>
+      <li>Apply <span class="hl">StandardScaler</span> and show the effect of scaling vs. not scaling</li>
+      <li>Run K-Means and Hierarchical (Ward's linkage) for K=2,3,4,5</li>
+      <li>Compare using Silhouette Score and Davies-Bouldin Index</li>
+      <li>Use PCA (2 components) to visualize the clusters in 2D</li>
+      <li>Compare clustering labels with the true cultivar labels (external validation)</li>
+    </ul>
+    <div class="meta-grid">
+      <div class="meta-item meta-lib">
+        <div class="meta-label">Libraries</div>
+        <p>scikit-learn, NumPy, Matplotlib, pandas</p>
+      </div>
+      <div class="meta-item meta-skills">
+        <div class="meta-label">Skills Demonstrated</div>
+        <p>End-to-end workflow, feature scaling, algorithm comparison, PCA for visualization</p>
+      </div>
+      <div class="meta-item meta-output">
+        <div class="meta-label">Expected Output</div>
+        <p>Comparison table, PCA scatter plots, bar chart of metrics, scaling impact visualization</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 3: BAYESIAN STATISTICS ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--green-bg);color:var(--green);">3</div>
+    <h2>Bayesian Statistics (Lecture 4)</h2>
+  </div>
+
+  <p style="color:var(--text-muted);margin-bottom:1.5rem;font-size:0.95rem;">Bayesian inference is the backbone of the course's probabilistic approach. These projects build intuition for priors, posteriors, and the difference from frequentist thinking.</p>
+
+  <!-- Project 5 -->
+  <div class="project-card">
+    <span class="project-num">PROJECT 05</span>
+    <div class="project-header">
+      <h3>Conjugate Bayesian Models</h3>
+      <div class="badge-row">
+        <span class="difficulty diff-medium">MEDIUM</span>
+        <span class="exam-badge">HIGH EXAM RELEVANCE</span>
+      </div>
+    </div>
+    <p>Implement the three conjugate prior-likelihood pairs from the lecture. For each model, show how the prior distribution updates to a posterior as data arrives. This is a frequent exam topic: "given prior parameters and observed data, compute the posterior."</p>
+    <ul>
+      <li><strong>Beta-Binomial:</strong> prior Beta(&alpha;,&beta;) + coin flip data &rarr; posterior Beta(&alpha;+h, &beta;+t)</li>
+      <li><strong>Gamma-Exponential:</strong> prior Gamma(&alpha;,&beta;) + waiting times &rarr; posterior Gamma(&alpha;+n, &beta;+&sum;x<sub>i</sub>)</li>
+      <li><strong>Gamma-Gamma:</strong> prior Gamma(&alpha;,&beta;) + event counts &rarr; posterior with updated parameters</li>
+      <li>For each: plot prior, likelihood, and posterior on the same axes</li>
+      <li>Show sequential updating: how the posterior sharpens as more data is observed (1, 5, 10, 50, 200 observations)</li>
+      <li>Demonstrate the effect of different prior strengths (informative vs. uninformative priors)</li>
+    </ul>
+    <div class="meta-grid">
+      <div class="meta-item meta-lib">
+        <div class="meta-label">Libraries</div>
+        <p>NumPy, SciPy (stats), Matplotlib</p>
+      </div>
+      <div class="meta-item meta-skills">
+        <div class="meta-label">Skills Demonstrated</div>
+        <p>Bayesian inference, conjugate priors, probability distributions, sequential updating</p>
+      </div>
+      <div class="meta-item meta-output">
+        <div class="meta-label">Expected Output</div>
+        <p>Prior-to-posterior evolution plots, side-by-side conjugate pairs, prior sensitivity analysis</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project 6 -->
+  <div class="project-card">
+    <span class="project-num">PROJECT 06</span>
+    <div class="project-header">
+      <h3>Bayesian vs Frequentist Comparison</h3>
+      <div class="badge-row">
+        <span class="difficulty diff-easy">EASY</span>
+        <span class="exam-badge">HIGH EXAM RELEVANCE</span>
+      </div>
+    </div>
+    <p>Create a visual comparison of Bayesian and frequentist inference using simple experiments. The exam frequently asks students to explain the conceptual and practical differences between these paradigms.</p>
+    <ul>
+      <li><strong>Coin toss experiment:</strong> Flip a biased coin N times. Compare MLE (h/N) with Bayesian posterior mean</li>
+      <li><strong>Die rolling experiment:</strong> Roll a die and estimate probabilities both ways</li>
+      <li>Show how Bayesian estimates are "pulled" toward the prior with small N, but converge to MLE with large N</li>
+      <li>Plot confidence intervals (frequentist) vs. credible intervals (Bayesian) side by side</li>
+      <li>Create an animation showing both estimates evolving as data accumulates</li>
+    </ul>
+    <div class="meta-grid">
+      <div class="meta-item meta-lib">
+        <div class="meta-label">Libraries</div>
+        <p>NumPy, SciPy (stats), Matplotlib</p>
+      </div>
+      <div class="meta-item meta-skills">
+        <div class="meta-label">Skills Demonstrated</div>
+        <p>Statistical inference paradigms, simulation, interval estimation, visualization</p>
+      </div>
+      <div class="meta-item meta-output">
+        <div class="meta-label">Expected Output</div>
+        <p>Side-by-side estimate plots, convergence animations, interval comparison charts</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 4: OOP PRACTICE ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--pink-bg);color:var(--pink);">4</div>
+    <h2>OOP Practice (Lecture 5)</h2>
+  </div>
+
+  <p style="color:var(--text-muted);margin-bottom:1.5rem;font-size:0.95rem;">The professor emphasizes OOP design for ML implementations. This project reinforces the class-based K-Means pattern used throughout the course.</p>
+
+  <!-- Project 7 -->
+  <div class="project-card">
+    <span class="project-num">PROJECT 07</span>
+    <div class="project-header">
+      <h3>K-Means OOP Class with Multiple Distance Metrics</h3>
+      <div class="badge-row">
+        <span class="difficulty diff-medium">MEDIUM</span>
+        <span class="exam-badge">HIGH EXAM RELEVANCE</span>
+      </div>
+    </div>
+    <p>Build a production-quality K-Means class following the exact OOP structure from the lecture. This is the design pattern used for all subsequent ML implementations in the course.</p>
+
+    <div class="formula">
+      <div class="label">Required Class Structure</div>
+<span style="color:var(--pink);">class</span> <span style="color:var(--orange);">KMeans</span>:
+    <span style="color:var(--pink);">def</span> __init__(self, K, metric, max_iter, tol)
+    <span style="color:var(--pink);">def</span> get_distance(self, X, centroids)      <span style="color:#555580;"># uses cdist</span>
+    <span style="color:var(--pink);">def</span> cluster_assignment(self, distances)    <span style="color:#555580;"># argmin per row</span>
+    <span style="color:var(--pink);">def</span> updating_centroids(self, X, labels)    <span style="color:#555580;"># new mean per cluster</span>
+    <span style="color:var(--pink);">def</span> fit(self, X)                           <span style="color:#555580;"># main training loop</span>
+    <span style="color:var(--pink);">def</span> predict(self, X_new)                   <span style="color:#555580;"># assign new points</span>
+    <span style="color:var(--pink);">def</span> plot(self)                             <span style="color:#555580;"># visualize results</span>
+    </div>
+
+    <ul>
+      <li>Use <span class="hl">scipy.spatial.distance.cdist</span> for flexible distance computation</li>
+      <li>Support at least: <span class="hl">euclidean</span>, <span class="hl">cityblock</span> (Manhattan), <span class="hl">cosine</span>, <span class="hl">chebyshev</span></li>
+      <li>Store training history (centroids per iteration, inertia per iteration) for debugging</li>
+      <li>Implement K-Means++ initialization as an option</li>
+      <li>Add a <span class="hl">summary()</span> method that prints cluster sizes, inertia, and iterations to convergence</li>
+    </ul>
+    <div class="meta-grid">
+      <div class="meta-item meta-lib">
+        <div class="meta-label">Libraries</div>
+        <p>NumPy, SciPy (cdist), Matplotlib</p>
+      </div>
+      <div class="meta-item meta-skills">
+        <div class="meta-label">Skills Demonstrated</div>
+        <p>OOP design patterns, abstraction, cdist usage, clean API design</p>
+      </div>
+      <div class="meta-item meta-output">
+        <div class="meta-label">Expected Output</div>
+        <p>Cluster plots per metric, convergence history, summary printout, comparison of metric effects</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 5: DECISION THEORY ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--orange-bg);color:var(--orange);">5</div>
+    <h2>Decision Theory (Lecture 6)</h2>
+  </div>
+
+  <p style="color:var(--text-muted);margin-bottom:1.5rem;font-size:0.95rem;">Decision theory connects probabilities to actions. These projects visualize how class-conditional distributions, priors, and loss functions combine to form optimal decision boundaries.</p>
+
+  <!-- Project 8 -->
+  <div class="project-card">
+    <span class="project-num">PROJECT 08</span>
+    <div class="project-header">
+      <h3>Decision Boundary Visualization</h3>
+      <div class="badge-row">
+        <span class="difficulty diff-medium">MEDIUM</span>
+        <span class="exam-badge">HIGH EXAM RELEVANCE</span>
+      </div>
+    </div>
+    <p>Visualize how Bayesian decision theory works for classification. Given class-conditional Gaussian distributions and priors, compute and plot the optimal decision boundary where the posterior probabilities cross.</p>
+    <ul>
+      <li>Define two (or three) classes with Gaussian class-conditionals: p(x|C<sub>k</sub>) = N(&mu;<sub>k</sub>, &sigma;<sub>k</sub>&sup2;)</li>
+      <li>Set class priors p(C<sub>k</sub>) and compute posteriors via Bayes' theorem</li>
+      <li>Plot class-conditional densities, priors, posteriors, and the decision boundary</li>
+      <li>Show the regions of "decide Class 1" vs. "decide Class 2" with shaded areas</li>
+      <li>Visualize the misclassification error regions (where the wrong class has some probability)</li>
+      <li>Add sliders to interactively change means, variances, and priors</li>
+    </ul>
+    <div class="meta-grid">
+      <div class="meta-item meta-lib">
+        <div class="meta-label">Libraries</div>
+        <p>NumPy, SciPy (stats), Matplotlib</p>
+      </div>
+      <div class="meta-item meta-skills">
+        <div class="meta-label">Skills Demonstrated</div>
+        <p>Bayes' theorem, class-conditionals, decision boundaries, posterior computation</p>
+      </div>
+      <div class="meta-item meta-output">
+        <div class="meta-label">Expected Output</div>
+        <p>Posterior probability plots, decision boundary lines, shaded decision regions, error areas</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project 9 -->
+  <div class="project-card">
+    <span class="project-num">PROJECT 09</span>
+    <div class="project-header">
+      <h3>Loss Matrix Impact Visualizer</h3>
+      <div class="badge-row">
+        <span class="difficulty diff-hard">HARD</span>
+        <span class="exam-badge">HIGH EXAM RELEVANCE</span>
+      </div>
+    </div>
+    <p>Show how an asymmetric loss matrix shifts the decision boundary compared to 0-1 loss. This is a critical exam concept: in medical diagnosis, missing a disease (false negative) is far worse than a false alarm (false positive).</p>
+    <ul>
+      <li>Start with the symmetric (0-1) loss matrix and show the baseline decision boundary</li>
+      <li>Introduce an asymmetric loss matrix (e.g., false negative costs 10x more than false positive)</li>
+      <li>Compute the expected loss for each class and show how the boundary shifts</li>
+      <li>Demonstrate with a medical diagnosis example: classify "healthy" vs. "sick"</li>
+      <li>Create side-by-side plots: symmetric loss vs. asymmetric loss with boundary shift</li>
+      <li>Compute and display the total expected risk under each loss matrix</li>
+    </ul>
+    <div class="meta-grid">
+      <div class="meta-item meta-lib">
+        <div class="meta-label">Libraries</div>
+        <p>NumPy, SciPy (stats), Matplotlib</p>
+      </div>
+      <div class="meta-item meta-skills">
+        <div class="meta-label">Skills Demonstrated</div>
+        <p>Loss functions, expected risk, decision theory, asymmetric costs</p>
+      </div>
+      <div class="meta-item meta-output">
+        <div class="meta-label">Expected Output</div>
+        <p>Side-by-side boundary plots, loss matrix heatmaps, risk comparison tables</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project 10 -->
+  <div class="project-card">
+    <span class="project-num">PROJECT 10</span>
+    <div class="project-header">
+      <h3>Regression Loss Comparison</h3>
+      <div class="badge-row">
+        <span class="difficulty diff-easy">EASY</span>
+        <span class="exam-badge">MEDIUM EXAM RELEVANCE</span>
+      </div>
+    </div>
+    <p>Visualize and compare the three regression loss functions from the lecture: squared error, absolute error, and Minkowski loss. Show how each handles outliers differently.</p>
+    <ul>
+      <li>Plot the loss function shape: L(error) vs. error for each loss type</li>
+      <li>Generate synthetic regression data with outliers</li>
+      <li>Fit a simple linear model under each loss and show the resulting line</li>
+      <li>Demonstrate that squared loss is sensitive to outliers while absolute loss is robust</li>
+      <li>Show Minkowski loss as the generalization with parameter q, sweeping q from 1 to 3</li>
+    </ul>
+    <div class="meta-grid">
+      <div class="meta-item meta-lib">
+        <div class="meta-label">Libraries</div>
+        <p>NumPy, Matplotlib, SciPy (optimize)</p>
+      </div>
+      <div class="meta-item meta-skills">
+        <div class="meta-label">Skills Demonstrated</div>
+        <p>Loss functions, robustness to outliers, optimization, comparative analysis</p>
+      </div>
+      <div class="meta-item meta-output">
+        <div class="meta-label">Expected Output</div>
+        <p>Loss shape plots, fitted lines under each loss, outlier sensitivity demonstration</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 6: LINEAR REGRESSION ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--blue-bg);color:var(--blue);">6</div>
+    <h2>Linear Regression (Lecture 7)</h2>
+  </div>
+
+  <p style="color:var(--text-muted);margin-bottom:1.5rem;font-size:0.95rem;">Bayesian linear regression is a flagship topic of this course. These projects cover the full Bayesian treatment with TensorFlow Probability, basis function expansions, and regularization.</p>
+
+  <!-- Project 11 -->
+  <div class="project-card">
+    <span class="project-num">PROJECT 11</span>
+    <div class="project-header">
+      <h3>Bayesian Linear Regression from Scratch</h3>
+      <div class="badge-row">
+        <span class="difficulty diff-hard">HARD</span>
+        <span class="exam-badge">HIGH EXAM RELEVANCE</span>
+      </div>
+    </div>
+    <p>Implement Bayesian Linear Regression as an OOP class using TensorFlow Probability. This is the full Bayesian pipeline: define a prior on weights, update to posterior given data, and make predictions with uncertainty bands.</p>
+    <ul>
+      <li>Define a Gaussian prior on weights: p(w) = N(m<sub>0</sub>, S<sub>0</sub>)</li>
+      <li>Compute the posterior analytically: p(w|X,t) = N(m<sub>N</sub>, S<sub>N</sub>)</li>
+      <li>Implement the predictive distribution with uncertainty: p(t*|x*, X, t)</li>
+      <li>Plot the mean prediction line with &plusmn;1&sigma; and &plusmn;2&sigma; shaded uncertainty bands</li>
+      <li>Show sequential learning: plot how the posterior and predictions update as data points are added one by one</li>
+      <li>Compare with the MLE solution (least squares) &mdash; show when they agree and disagree</li>
+    </ul>
+    <div class="meta-grid">
+      <div class="meta-item meta-lib">
+        <div class="meta-label">Libraries</div>
+        <p>TensorFlow, TensorFlow Probability, NumPy, Matplotlib</p>
+      </div>
+      <div class="meta-item meta-skills">
+        <div class="meta-label">Skills Demonstrated</div>
+        <p>Bayesian inference, posterior computation, predictive distributions, TFP usage</p>
+      </div>
+      <div class="meta-item meta-output">
+        <div class="meta-label">Expected Output</div>
+        <p>Uncertainty band plots, sequential learning animation, posterior weight distributions</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project 12 -->
+  <div class="project-card">
+    <span class="project-num">PROJECT 12</span>
+    <div class="project-header">
+      <h3>Basis Function Comparison</h3>
+      <div class="badge-row">
+        <span class="difficulty diff-medium">MEDIUM</span>
+        <span class="exam-badge">HIGH EXAM RELEVANCE</span>
+      </div>
+    </div>
+    <p>Compare polynomial, Gaussian (RBF), and sigmoidal basis functions for regression. Show how the choice of basis function affects model flexibility, and visualize the uncertainty bands for each.</p>
+    <ul>
+      <li>Implement <span class="hl">polynomial</span> basis: &phi;(x) = [1, x, x&sup2;, ..., x<sup>M</sup>]</li>
+      <li>Implement <span class="hl">Gaussian RBF</span> basis: &phi;<sub>j</sub>(x) = exp(-||x-&mu;<sub>j</sub>||&sup2; / 2s&sup2;)</li>
+      <li>Implement <span class="hl">sigmoidal</span> basis: &phi;<sub>j</sub>(x) = &sigma;((x-&mu;<sub>j</sub>)/s)</li>
+      <li>Fit Bayesian linear regression in each basis and plot the results with uncertainty</li>
+      <li>Show how increasing the number of basis functions increases model complexity</li>
+      <li>Demonstrate overfitting when M is too large relative to N (number of data points)</li>
+    </ul>
+    <div class="meta-grid">
+      <div class="meta-item meta-lib">
+        <div class="meta-label">Libraries</div>
+        <p>NumPy, Matplotlib, TensorFlow Probability</p>
+      </div>
+      <div class="meta-item meta-skills">
+        <div class="meta-label">Skills Demonstrated</div>
+        <p>Feature engineering, basis expansions, model complexity, overfitting</p>
+      </div>
+      <div class="meta-item meta-output">
+        <div class="meta-label">Expected Output</div>
+        <p>3-panel comparison plot, basis function shapes, complexity vs. fit quality curves</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project 13 -->
+  <div class="project-card">
+    <span class="project-num">PROJECT 13</span>
+    <div class="project-header">
+      <h3>Ridge vs Lasso Regularization Visualizer</h3>
+      <div class="badge-row">
+        <span class="difficulty diff-medium">MEDIUM</span>
+        <span class="exam-badge">MEDIUM EXAM RELEVANCE</span>
+      </div>
+    </div>
+    <p>Compare L2 (Ridge) and L1 (Lasso) regularization. Visualize the constraint regions, the regularization path (coefficients vs. &lambda;), and demonstrate feature selection with Lasso.</p>
+    <ul>
+      <li>Generate polynomial regression data with many features (some irrelevant)</li>
+      <li>Plot the Ridge constraint region (circle) vs. Lasso constraint region (diamond) in 2D weight space</li>
+      <li>Show the regularization path: how each weight coefficient shrinks as &lambda; increases</li>
+      <li>Demonstrate that Lasso drives some coefficients exactly to zero (feature selection)</li>
+      <li>Compare test error vs. &lambda; for both methods</li>
+    </ul>
+    <div class="meta-grid">
+      <div class="meta-item meta-lib">
+        <div class="meta-label">Libraries</div>
+        <p>scikit-learn, NumPy, Matplotlib</p>
+      </div>
+      <div class="meta-item meta-skills">
+        <div class="meta-label">Skills Demonstrated</div>
+        <p>Regularization, L1 vs L2 penalties, feature selection, bias-variance trade-off</p>
+      </div>
+      <div class="meta-item meta-output">
+        <div class="meta-label">Expected Output</div>
+        <p>Constraint region plots, regularization paths, test error curves, zero-coefficient counts</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 7: LINEAR CLASSIFICATION ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--green-bg);color:var(--green);">7</div>
+    <h2>Linear Classification (Lectures 8&ndash;9)</h2>
+  </div>
+
+  <p style="color:var(--text-muted);margin-bottom:1.5rem;font-size:0.95rem;">Linear classification methods are heavily tested on the exam. These projects cover Bayesian logistic regression, Fisher's LDA, and the known failure modes of least squares classification.</p>
+
+  <!-- Project 14 -->
+  <div class="project-card">
+    <span class="project-num">PROJECT 14</span>
+    <div class="project-header">
+      <h3>Bayesian Logistic Regression (OOP)</h3>
+      <div class="badge-row">
+        <span class="difficulty diff-hard">HARD</span>
+        <span class="exam-badge">HIGH EXAM RELEVANCE</span>
+      </div>
+    </div>
+    <p>Implement Bayesian Logistic Regression with Laplace approximation. Unlike standard logistic regression, the Bayesian version provides a full posterior over the weights and a predictive distribution with calibrated uncertainty.</p>
+    <ul>
+      <li>Implement the sigmoid function &sigma;(a) = 1/(1+exp(-a)) and its gradient</li>
+      <li>Define a Gaussian prior on weights and find the MAP estimate using IRLS (Iterative Reweighted Least Squares)</li>
+      <li>Compute the Laplace approximation to the posterior: Gaussian centered at MAP with Hessian-based covariance</li>
+      <li>Implement the predictive distribution: integrate over the posterior to get calibrated probabilities</li>
+      <li>Plot decision boundaries with uncertainty: show how confidence decreases far from the training data</li>
+      <li>Compare with standard (non-Bayesian) logistic regression from scikit-learn</li>
+    </ul>
+    <div class="meta-grid">
+      <div class="meta-item meta-lib">
+        <div class="meta-label">Libraries</div>
+        <p>NumPy, SciPy (optimize), Matplotlib, scikit-learn (for comparison)</p>
+      </div>
+      <div class="meta-item meta-skills">
+        <div class="meta-label">Skills Demonstrated</div>
+        <p>Laplace approximation, IRLS, posterior inference, predictive uncertainty</p>
+      </div>
+      <div class="meta-item meta-output">
+        <div class="meta-label">Expected Output</div>
+        <p>Decision boundary with uncertainty gradient, weight posterior contours, prediction confidence map</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project 15 -->
+  <div class="project-card">
+    <span class="project-num">PROJECT 15</span>
+    <div class="project-header">
+      <h3>Fisher's LDA from Scratch</h3>
+      <div class="badge-row">
+        <span class="difficulty diff-medium">MEDIUM</span>
+        <span class="exam-badge">HIGH EXAM RELEVANCE</span>
+      </div>
+    </div>
+    <p>Implement Fisher's Linear Discriminant Analysis from scratch. Compute the between-class and within-class scatter matrices, find the optimal projection direction, and visualize the dimensionality reduction.</p>
+    <ul>
+      <li>Compute the within-class scatter matrix: <span class="hl">S<sub>W</sub> = &sum;<sub>k</sub> &sum;<sub>n in C_k</sub> (x<sub>n</sub>-m<sub>k</sub>)(x<sub>n</sub>-m<sub>k</sub>)<sup>T</sup></span></li>
+      <li>Compute the between-class scatter matrix: <span class="hl">S<sub>B</sub> = &sum;<sub>k</sub> N<sub>k</sub>(m<sub>k</sub>-m)(m<sub>k</sub>-m)<sup>T</sup></span></li>
+      <li>Find optimal w by solving the generalized eigenvalue problem: S<sub>W</sub><sup>-1</sup>S<sub>B</sub>w = &lambda;w</li>
+      <li>Project 2D data onto the 1D discriminant direction and show the class separation</li>
+      <li>Plot histograms of projected values for each class</li>
+      <li>Compare with scikit-learn's <span class="hl">LinearDiscriminantAnalysis</span></li>
+    </ul>
+    <div class="meta-grid">
+      <div class="meta-item meta-lib">
+        <div class="meta-label">Libraries</div>
+        <p>NumPy, Matplotlib, scikit-learn (for comparison)</p>
+      </div>
+      <div class="meta-item meta-skills">
+        <div class="meta-label">Skills Demonstrated</div>
+        <p>Matrix operations, scatter matrices, eigenvalue problems, dimensionality reduction</p>
+      </div>
+      <div class="meta-item meta-output">
+        <div class="meta-label">Expected Output</div>
+        <p>2D data with projection direction, 1D projected histograms, scatter matrix visualizations</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project 16 -->
+  <div class="project-card">
+    <span class="project-num">PROJECT 16</span>
+    <div class="project-header">
+      <h3>Least Squares Classification Limitations Demo</h3>
+      <div class="badge-row">
+        <span class="difficulty diff-easy">EASY</span>
+        <span class="exam-badge">HIGH EXAM RELEVANCE</span>
+      </div>
+    </div>
+    <p>Demonstrate the two famous failure modes of least squares for classification that are frequently tested on the exam: sensitivity to outliers and the class masking problem.</p>
+    <ul>
+      <li><strong>Outlier sensitivity:</strong> Show how adding a few outliers to one class drastically shifts the decision boundary</li>
+      <li><strong>Class masking (K>2):</strong> With 3 classes, show how one class gets "masked" &mdash; least squares assigns its region to other classes</li>
+      <li>Plot decision boundaries before and after adding outliers</li>
+      <li>Compare with logistic regression, which handles both cases correctly</li>
+      <li>Create a clear before/after visualization for each failure mode</li>
+    </ul>
+    <div class="meta-grid">
+      <div class="meta-item meta-lib">
+        <div class="meta-label">Libraries</div>
+        <p>NumPy, Matplotlib, scikit-learn</p>
+      </div>
+      <div class="meta-item meta-skills">
+        <div class="meta-label">Skills Demonstrated</div>
+        <p>Model limitations, comparative analysis, decision boundary visualization</p>
+      </div>
+      <div class="meta-item meta-output">
+        <div class="meta-label">Expected Output</div>
+        <p>Before/after outlier plots, 3-class masking demonstration, logistic regression comparison</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 8: NEURAL NETWORKS ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--red-bg);color:var(--red);">8</div>
+    <h2>Neural Networks (Lectures 10&ndash;11)</h2>
+  </div>
+
+  <p style="color:var(--text-muted);margin-bottom:1.5rem;font-size:0.95rem;">Neural networks are the second half of the course. These projects build from the simplest model (perceptron) to full backpropagation, with emphasis on understanding the math behind the magic.</p>
+
+  <!-- Project 17 -->
+  <div class="project-card">
+    <span class="project-num">PROJECT 17</span>
+    <div class="project-header">
+      <h3>Perceptron from Scratch</h3>
+      <div class="badge-row">
+        <span class="difficulty diff-easy">EASY</span>
+        <span class="exam-badge">HIGH EXAM RELEVANCE</span>
+      </div>
+    </div>
+    <p>Implement Rosenblatt's Perceptron algorithm. The simplest neural network: a single neuron that learns a linear decision boundary for binary classification. The exam often asks you to trace through perceptron updates by hand.</p>
+    <ul>
+      <li>Implement the perceptron update rule: w &larr; w + &eta;(t<sub>n</sub> - y<sub>n</sub>)x<sub>n</sub></li>
+      <li>Support the step activation function: y = 1 if w<sup>T</sup>x &ge; 0, else 0</li>
+      <li>Visualize the decision boundary evolving at each iteration</li>
+      <li>Show convergence on linearly separable data</li>
+      <li>Demonstrate failure on non-linearly separable data (e.g., XOR) &mdash; it never converges</li>
+      <li>Create an animation of the boundary rotating and shifting until convergence</li>
+    </ul>
+    <div class="meta-grid">
+      <div class="meta-item meta-lib">
+        <div class="meta-label">Libraries</div>
+        <p>NumPy, Matplotlib</p>
+      </div>
+      <div class="meta-item meta-skills">
+        <div class="meta-label">Skills Demonstrated</div>
+        <p>Perceptron algorithm, convergence properties, linear separability</p>
+      </div>
+      <div class="meta-item meta-output">
+        <div class="meta-label">Expected Output</div>
+        <p>Animated decision boundary, convergence plot, XOR failure demonstration</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project 18 -->
+  <div class="project-card">
+    <span class="project-num">PROJECT 18</span>
+    <div class="project-header">
+      <h3>XOR Solver &mdash; The Power of Hidden Layers</h3>
+      <div class="badge-row">
+        <span class="difficulty diff-medium">MEDIUM</span>
+        <span class="exam-badge">HIGH EXAM RELEVANCE</span>
+      </div>
+    </div>
+    <p>Build a 2-layer MLP that solves XOR, demonstrating why hidden layers are necessary. Visualize the feature space transformation: how the hidden layer maps non-linearly separable data into a linearly separable space.</p>
+    <ul>
+      <li>Build a network: 2 inputs &rarr; 2 hidden neurons (tanh) &rarr; 1 output (sigmoid)</li>
+      <li>Train with gradient descent on the 4 XOR points</li>
+      <li>Plot the original input space with XOR points (not linearly separable)</li>
+      <li>Plot the hidden layer activations (the transformed space where XOR IS linearly separable)</li>
+      <li>Show the decision boundary in both the original and transformed spaces</li>
+      <li>Visualize the learned weights as a transformation diagram</li>
+    </ul>
+    <div class="meta-grid">
+      <div class="meta-item meta-lib">
+        <div class="meta-label">Libraries</div>
+        <p>NumPy, Matplotlib</p>
+      </div>
+      <div class="meta-item meta-skills">
+        <div class="meta-label">Skills Demonstrated</div>
+        <p>MLP architecture, feature space transformation, non-linear decision boundaries</p>
+      </div>
+      <div class="meta-item meta-output">
+        <div class="meta-label">Expected Output</div>
+        <p>Input space plot, hidden space plot, transformation diagram, decision boundary visualization</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project 19 -->
+  <div class="project-card">
+    <span class="project-num">PROJECT 19</span>
+    <div class="project-header">
+      <h3>Backpropagation from Scratch</h3>
+      <div class="badge-row">
+        <span class="difficulty diff-hard">HARD</span>
+        <span class="exam-badge">HIGH EXAM RELEVANCE</span>
+      </div>
+    </div>
+    <p>Implement backpropagation manually for a multi-layer network. Compute all gradients by hand using the chain rule, then verify your results against automatic differentiation. The exam tests chain rule and gradient computation.</p>
+    <ul>
+      <li>Build a network with configurable layers: input &rarr; hidden1 &rarr; hidden2 &rarr; output</li>
+      <li>Implement the forward pass: store all intermediate activations and pre-activations</li>
+      <li>Implement the backward pass: compute &delta; for each layer using the chain rule</li>
+      <li>Compute weight gradients: &part;E/&part;w<sub>jk</sub> = &delta;<sub>j</sub> &middot; z<sub>k</sub></li>
+      <li>Verify your manual gradients against TensorFlow's <span class="hl">GradientTape</span> or PyTorch's <span class="hl">autograd</span></li>
+      <li>Print a gradient comparison table showing manual vs. autograd values match</li>
+    </ul>
+    <div class="meta-grid">
+      <div class="meta-item meta-lib">
+        <div class="meta-label">Libraries</div>
+        <p>NumPy, TensorFlow (for autograd verification), Matplotlib</p>
+      </div>
+      <div class="meta-item meta-skills">
+        <div class="meta-label">Skills Demonstrated</div>
+        <p>Chain rule, gradient computation, forward/backward passes, numerical verification</p>
+      </div>
+      <div class="meta-item meta-output">
+        <div class="meta-label">Expected Output</div>
+        <p>Gradient comparison table, loss convergence curve, computation graph diagram</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project 20 -->
+  <div class="project-card">
+    <span class="project-num">PROJECT 20</span>
+    <div class="project-header">
+      <h3>Neural Network for Regression with Uncertainty</h3>
+      <div class="badge-row">
+        <span class="difficulty diff-medium">MEDIUM</span>
+        <span class="exam-badge">MEDIUM EXAM RELEVANCE</span>
+      </div>
+    </div>
+    <p>Build a neural network for regression that outputs both a prediction and an uncertainty estimate. Use tanh hidden units and a linear output, modeling both the mean and variance of the predictive distribution.</p>
+    <ul>
+      <li>Architecture: input &rarr; tanh hidden layer &rarr; linear output (two heads: mean and log-variance)</li>
+      <li>Use negative log-likelihood loss (not MSE) to train both the mean and variance outputs</li>
+      <li>Generate sinusoidal data with heteroscedastic noise (noise varies with x)</li>
+      <li>Plot predictions with &plusmn;1&sigma; and &plusmn;2&sigma; uncertainty bands</li>
+      <li>Show that the network learns larger uncertainty in regions with more noise or fewer data points</li>
+      <li>Compare with a standard MSE-trained network that has no uncertainty quantification</li>
+    </ul>
+    <div class="meta-grid">
+      <div class="meta-item meta-lib">
+        <div class="meta-label">Libraries</div>
+        <p>TensorFlow / Keras, NumPy, Matplotlib</p>
+      </div>
+      <div class="meta-item meta-skills">
+        <div class="meta-label">Skills Demonstrated</div>
+        <p>Probabilistic neural networks, uncertainty estimation, NLL loss, heteroscedasticity</p>
+      </div>
+      <div class="meta-item meta-output">
+        <div class="meta-label">Expected Output</div>
+        <p>Prediction with uncertainty bands, learned variance plot, MSE vs NLL comparison</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 9: ADVANCED NN ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--pink-bg);color:var(--pink);">9</div>
+    <h2>Advanced NN Topics (Lectures 12&ndash;13)</h2>
+  </div>
+
+  <p style="color:var(--text-muted);margin-bottom:1.5rem;font-size:0.95rem;">The final lectures cover regularization, model selection, and generative models. These projects round out your portfolio with production-relevant skills.</p>
+
+  <!-- Project 21 -->
+  <div class="project-card">
+    <span class="project-num">PROJECT 21</span>
+    <div class="project-header">
+      <h3>Regularization Comparison</h3>
+      <div class="badge-row">
+        <span class="difficulty diff-medium">MEDIUM</span>
+        <span class="exam-badge">HIGH EXAM RELEVANCE</span>
+      </div>
+    </div>
+    <p>Compare three neural network regularization techniques on the same dataset: weight decay (L2), early stopping, and dropout. Show how each prevents overfitting in different ways.</p>
+    <ul>
+      <li>Create a dataset where overfitting is easy (small N, complex pattern)</li>
+      <li><strong>Weight decay:</strong> Add L2 penalty to the loss function with varying &lambda;</li>
+      <li><strong>Early stopping:</strong> Track validation loss and stop when it starts increasing</li>
+      <li><strong>Dropout:</strong> Apply dropout at various rates (0.1, 0.3, 0.5) during training</li>
+      <li>Plot train vs. validation loss curves for each method</li>
+      <li>Compare the final test accuracy and the learned decision boundaries</li>
+      <li>Show weight distributions (histograms) for regularized vs. unregularized networks</li>
+    </ul>
+    <div class="meta-grid">
+      <div class="meta-item meta-lib">
+        <div class="meta-label">Libraries</div>
+        <p>TensorFlow / Keras, NumPy, Matplotlib</p>
+      </div>
+      <div class="meta-item meta-skills">
+        <div class="meta-label">Skills Demonstrated</div>
+        <p>Regularization strategies, overfitting prevention, model selection, training diagnostics</p>
+      </div>
+      <div class="meta-item meta-output">
+        <div class="meta-label">Expected Output</div>
+        <p>Train/val loss curves, decision boundary comparison, weight histograms, accuracy table</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project 22 -->
+  <div class="project-card">
+    <span class="project-num">PROJECT 22</span>
+    <div class="project-header">
+      <h3>K-Fold Cross-Validation Framework</h3>
+      <div class="badge-row">
+        <span class="difficulty diff-medium">MEDIUM</span>
+        <span class="exam-badge">HIGH EXAM RELEVANCE</span>
+      </div>
+    </div>
+    <p>Build a reusable K-fold cross-validation framework that works with any model. Use it to tune hyperparameters (learning rate, hidden units, regularization strength) and select the best model configuration.</p>
+    <ul>
+      <li>Implement K-fold splitting from scratch (no sklearn.model_selection)</li>
+      <li>Build a <span class="hl">CrossValidator</span> class that accepts any model with fit/predict methods</li>
+      <li>Create a hyperparameter grid search that evaluates all combinations</li>
+      <li>Track mean and std of validation scores across folds for each configuration</li>
+      <li>Visualize results: heatmaps for 2D hyperparameter grids, box plots for score distributions</li>
+      <li>Demonstrate on a neural network: tune hidden_units and learning_rate</li>
+    </ul>
+    <div class="meta-grid">
+      <div class="meta-item meta-lib">
+        <div class="meta-label">Libraries</div>
+        <p>NumPy, Matplotlib, TensorFlow / Keras</p>
+      </div>
+      <div class="meta-item meta-skills">
+        <div class="meta-label">Skills Demonstrated</div>
+        <p>Cross-validation, hyperparameter tuning, model selection, reusable frameworks</p>
+      </div>
+      <div class="meta-item meta-output">
+        <div class="meta-label">Expected Output</div>
+        <p>Hyperparameter heatmap, fold score distributions, best config report</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project 23 -->
+  <div class="project-card">
+    <span class="project-num">PROJECT 23</span>
+    <div class="project-header">
+      <h3>Autoencoder Zoo on MNIST</h3>
+      <div class="badge-row">
+        <span class="difficulty diff-hard">HARD</span>
+        <span class="exam-badge">HIGH EXAM RELEVANCE</span>
+      </div>
+    </div>
+    <p>Implement four types of autoencoders and compare their learned representations on MNIST. Autoencoders are a key topic in the later lectures, connecting unsupervised learning with neural networks.</p>
+    <ul>
+      <li><strong>Linear autoencoder:</strong> Single linear layer encoder + decoder (equivalent to PCA)</li>
+      <li><strong>Deep autoencoder:</strong> Multiple hidden layers with ReLU activations</li>
+      <li><strong>Sparse autoencoder:</strong> Add L1 penalty on hidden activations to encourage sparsity</li>
+      <li><strong>Denoising autoencoder:</strong> Corrupt inputs with noise, train to reconstruct clean inputs</li>
+      <li>For each: visualize the latent space (2D), show reconstructions, plot learned filters</li>
+      <li>Compare reconstruction quality (MSE) and latent space structure across all four types</li>
+      <li>Show interpolation in latent space: generate smooth transitions between digits</li>
+    </ul>
+    <div class="meta-grid">
+      <div class="meta-item meta-lib">
+        <div class="meta-label">Libraries</div>
+        <p>TensorFlow / Keras, NumPy, Matplotlib</p>
+      </div>
+      <div class="meta-item meta-skills">
+        <div class="meta-label">Skills Demonstrated</div>
+        <p>Autoencoder architectures, representation learning, latent spaces, generative models</p>
+      </div>
+      <div class="meta-item meta-output">
+        <div class="meta-label">Expected Output</div>
+        <p>Reconstruction grids, latent space scatter plots, interpolation strips, filter visualizations</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project 24 -->
+  <div class="project-card">
+    <span class="project-num">PROJECT 24</span>
+    <div class="project-header">
+      <h3>Variational Inference Visualization</h3>
+      <div class="badge-row">
+        <span class="difficulty diff-hard">HARD</span>
+        <span class="exam-badge">MEDIUM EXAM RELEVANCE</span>
+      </div>
+    </div>
+    <p>Visualize the variational inference process: approximate an intractable posterior with a simpler distribution by maximizing the Evidence Lower Bound (ELBO). This connects the Bayesian foundations from Lecture 4 with the neural network tools from Lectures 10-11.</p>
+    <ul>
+      <li>Define a simple intractable posterior (e.g., mixture of Gaussians)</li>
+      <li>Approximate it with a factorized Gaussian (mean-field variational inference)</li>
+      <li>Implement the ELBO: ELBO = E<sub>q</sub>[log p(x,z)] - E<sub>q</sub>[log q(z)]</li>
+      <li>Optimize using gradient ascent and plot the ELBO convergence curve</li>
+      <li>Visualize the variational approximation q(z) approaching the true posterior p(z|x) over iterations</li>
+      <li>Show the KL divergence decreasing as the approximation improves</li>
+    </ul>
+    <div class="meta-grid">
+      <div class="meta-item meta-lib">
+        <div class="meta-label">Libraries</div>
+        <p>TensorFlow Probability, NumPy, Matplotlib</p>
+      </div>
+      <div class="meta-item meta-skills">
+        <div class="meta-label">Skills Demonstrated</div>
+        <p>Variational inference, ELBO, KL divergence, approximate Bayesian methods</p>
+      </div>
+      <div class="meta-item meta-output">
+        <div class="meta-label">Expected Output</div>
+        <p>ELBO convergence plot, q(z) evolution animation, KL divergence curve, posterior comparison</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 10: MEGA PROJECT ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:rgba(108,99,255,0.12);color:var(--accent);">10</div>
+    <h2>Exam Prep Mega-Project</h2>
+  </div>
+
+  <p style="color:var(--text-muted);margin-bottom:1.5rem;font-size:0.95rem;">This capstone project ties together everything from the course into a single end-to-end ML pipeline. It is the ultimate exam preparation exercise and the crown jewel of your portfolio.</p>
+
+  <!-- Project 25 -->
+  <div class="project-card" style="border-color:var(--accent);border-width:2px;">
+    <span class="project-num">PROJECT 25 &mdash; CAPSTONE</span>
+    <div class="project-header">
+      <h3 style="color:var(--accent-light);">End-to-End ML Pipeline</h3>
+      <div class="badge-row">
+        <span class="difficulty diff-hard">HARD</span>
+        <span class="exam-badge">CRITICAL EXAM RELEVANCE</span>
+      </div>
+    </div>
+    <p>Build a complete ML pipeline on a real dataset that combines clustering, classification, and neural networks. This single project demonstrates mastery of the entire course and is the most impressive portfolio piece.</p>
+
+    <div class="takeaway">
+      <p><strong>Suggested dataset:</strong> Fashion-MNIST (70,000 grayscale images of clothing, 10 classes). It is complex enough to be interesting but simple enough to complete in a few days.</p>
+    </div>
+
+    <h3 style="margin-top:1.5rem;">Pipeline Stages</h3>
+    <div class="pipeline mt">
+      <div class="pipe-step" style="border-color:var(--cyan);color:var(--cyan);">EDA &amp;<br>Scaling</div>
+      <span class="pipe-arrow">&rarr;</span>
+      <div class="pipe-step" style="border-color:var(--green);color:var(--green);">Clustering<br>Analysis</div>
+      <span class="pipe-arrow">&rarr;</span>
+      <div class="pipe-step" style="border-color:var(--orange);color:var(--orange);">Bayesian<br>Classification</div>
+      <span class="pipe-arrow">&rarr;</span>
+      <div class="pipe-step" style="border-color:var(--pink);color:var(--pink);">Neural<br>Network</div>
+      <span class="pipe-arrow">&rarr;</span>
+      <div class="pipe-step" style="border-color:var(--accent);color:var(--accent);">Model<br>Comparison</div>
+    </div>
+
+    <ul style="margin-top:1rem;">
+      <li><strong>Stage 1 &mdash; EDA &amp; Preprocessing:</strong> Load data, explore distributions, apply StandardScaler, visualize sample images</li>
+      <li><strong>Stage 2 &mdash; Clustering:</strong> Run K-Means and Hierarchical Clustering on a subset. Evaluate with Silhouette and Davies-Bouldin. Compare cluster labels with true labels using PCA visualization</li>
+      <li><strong>Stage 3 &mdash; Bayesian Classification:</strong> Apply Bayesian logistic regression or Fisher's LDA. Compute posteriors, plot decision boundaries on PCA-projected data</li>
+      <li><strong>Stage 4 &mdash; Neural Network:</strong> Build a deep network (MLP or small CNN). Train with cross-validation. Apply regularization (dropout + early stopping). Plot training curves</li>
+      <li><strong>Stage 5 &mdash; Model Comparison:</strong> Compare all methods on test accuracy, confusion matrices, computation time. Create a comprehensive results table</li>
+      <li><strong>Stage 6 &mdash; Autoencoder Bonus:</strong> Train an autoencoder for dimensionality reduction. Use the latent representations as features for classification</li>
+    </ul>
+
+    <div class="meta-grid">
+      <div class="meta-item meta-lib">
+        <div class="meta-label">Libraries</div>
+        <p>All: NumPy, SciPy, scikit-learn, TensorFlow, TFP, Matplotlib, pandas, seaborn</p>
+      </div>
+      <div class="meta-item meta-skills">
+        <div class="meta-label">Skills Demonstrated</div>
+        <p>Complete ML workflow, method comparison, experiment design, scientific reporting</p>
+      </div>
+      <div class="meta-item meta-output">
+        <div class="meta-label">Expected Output</div>
+        <p>Full Jupyter notebook with narrative, comparison tables, confusion matrices, all visualizations</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ DIFFICULTY LEGEND ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--orange-bg);color:var(--orange);">&#9733;</div>
+    <h2>Difficulty &amp; Exam Relevance Guide</h2>
+  </div>
+
+  <div class="card">
+    <h3>Difficulty Levels</h3>
+    <div class="three-grid mt">
+      <div class="compare-card green-card">
+        <h4>EASY</h4>
+        <p><strong>Estimated time:</strong> 2&ndash;4 hours<br>
+        Uses existing libraries for the heavy lifting. Focus is on applying concepts and creating good visualizations.<br>
+        <strong>Projects:</strong> 4, 6, 10, 16, 17</p>
+      </div>
+      <div class="compare-card orange-card">
+        <h4>MEDIUM</h4>
+        <p><strong>Estimated time:</strong> 4&ndash;8 hours<br>
+        Requires implementing core algorithms from scratch. Combines multiple concepts. Good OOP design expected.<br>
+        <strong>Projects:</strong> 1, 3, 5, 7, 8, 12, 13, 15, 18, 20, 21, 22</p>
+      </div>
+      <div class="compare-card red-card">
+        <h4>HARD</h4>
+        <p><strong>Estimated time:</strong> 8&ndash;16 hours<br>
+        Deep implementation work. Requires strong math understanding. Often involves deriving and coding gradients or posteriors from scratch.<br>
+        <strong>Projects:</strong> 2, 9, 11, 14, 19, 23, 24, 25</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Exam Relevance Indicators</h3>
+    <table>
+      <thead><tr><th>Level</th><th>What It Means</th><th>Projects</th></tr></thead>
+      <tbody>
+        <tr><td><span class="exam-badge">CRITICAL EXAM RELEVANCE</span></td><td>Directly tested concepts. You will almost certainly be asked about these on the exam. Implementing them from scratch gives you the deepest understanding.</td><td>25</td></tr>
+        <tr><td><span class="exam-badge">HIGH EXAM RELEVANCE</span></td><td>Core concepts that appear regularly in exam questions. Understanding the implementation details helps answer both conceptual and computational questions.</td><td>1, 2, 3, 5, 6, 7, 8, 9, 11, 12, 14, 15, 16, 17, 18, 19, 21, 22, 23</td></tr>
+        <tr><td><span class="exam-badge">MEDIUM EXAM RELEVANCE</span></td><td>Supporting concepts. Tested less frequently but deepen your understanding and make your portfolio more comprehensive.</td><td>4, 10, 13, 20, 24</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ════════════════ SUGGESTED ORDER ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--cyan-bg);color:var(--cyan);">&#8594;</div>
+    <h2>Suggested Build Order</h2>
+  </div>
+
+  <div class="card">
+    <h3>Priority-Based Roadmap</h3>
+    <p>If you cannot complete all 25 projects, prioritize in this order. Each tier builds on the previous one.</p>
+
+    <div class="compare-grid mt">
+      <div class="compare-card green-card">
+        <h4>Tier 1: Must-Have (Projects 1, 5, 7, 17, 19)</h4>
+        <ul>
+          <li>K-Means from scratch</li>
+          <li>Conjugate Bayesian Models</li>
+          <li>K-Means OOP with cdist</li>
+          <li>Perceptron from scratch</li>
+          <li>Backpropagation from scratch</li>
+        </ul>
+        <p style="margin-top:0.5rem;"><strong>Why:</strong> These cover the five core algorithm families on the exam.</p>
+      </div>
+      <div class="compare-card blue-card">
+        <h4>Tier 2: High Value (Projects 2, 3, 8, 11, 15)</h4>
+        <ul>
+          <li>Hierarchical Clustering</li>
+          <li>Cluster Evaluation Dashboard</li>
+          <li>Decision Boundary Visualization</li>
+          <li>Bayesian Linear Regression</li>
+          <li>Fisher's LDA</li>
+        </ul>
+        <p style="margin-top:0.5rem;"><strong>Why:</strong> These fill in the remaining frequently-tested topics.</p>
+      </div>
+    </div>
+    <div class="compare-grid">
+      <div class="compare-card orange-card">
+        <h4>Tier 3: Portfolio Polish (Projects 6, 9, 12, 16, 18, 21, 22, 23)</h4>
+        <ul>
+          <li>Bayesian vs Frequentist, Loss Matrix Visualizer</li>
+          <li>Basis Functions, LS Classification Limitations</li>
+          <li>XOR Solver, Regularization Comparison</li>
+          <li>K-Fold CV Framework, Autoencoder Zoo</li>
+        </ul>
+        <p style="margin-top:0.5rem;"><strong>Why:</strong> Deepens understanding and makes portfolio stand out.</p>
+      </div>
+      <div class="compare-card pink-card">
+        <h4>Tier 4: Excellence (Projects 4, 10, 13, 14, 20, 24, 25)</h4>
+        <ul>
+          <li>Wine Dataset Comparison, Regression Losses</li>
+          <li>Ridge vs Lasso, Bayesian Logistic Regression</li>
+          <li>NN Regression with Uncertainty</li>
+          <li>Variational Inference, End-to-End Pipeline</li>
+        </ul>
+        <p style="margin-top:0.5rem;"><strong>Why:</strong> Comprehensive coverage. The mega-project is the ultimate test.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ PROGRESS CHECKLIST ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:rgba(108,99,255,0.12);color:var(--accent);">&#10003;</div>
+    <h2>Progress Tracker &mdash; All 25 Projects</h2>
+  </div>
+
+  <div class="card" style="border-color:var(--accent);">
+    <h3 style="color:var(--accent-light);">Check off projects as you complete them</h3>
+    <p style="margin-bottom:0.5rem;">Track your progress here. Check a box when you have pushed the completed project to your GitHub repository.</p>
+
+    <div class="progress-text" id="progressText">0 / 25 completed (0%)</div>
+    <div class="progress-bar-container">
+      <div class="progress-bar-fill" id="progressBar" style="width: 0%;"></div>
+    </div>
+
+    <ul class="checklist" id="projectChecklist">
+      <!-- Clustering -->
+      <li><input type="checkbox" onchange="updateProgress()"><span class="check-num">01</span> <span>K-Means from Scratch <span class="difficulty diff-medium" style="font-size:0.68rem;padding:0.15rem 0.5rem;">MEDIUM</span></span></li>
+      <li><input type="checkbox" onchange="updateProgress()"><span class="check-num">02</span> <span>Hierarchical Clustering from Scratch <span class="difficulty diff-hard" style="font-size:0.68rem;padding:0.15rem 0.5rem;">HARD</span></span></li>
+      <li><input type="checkbox" onchange="updateProgress()"><span class="check-num">03</span> <span>Cluster Evaluation Dashboard <span class="difficulty diff-medium" style="font-size:0.68rem;padding:0.15rem 0.5rem;">MEDIUM</span></span></li>
+      <li><input type="checkbox" onchange="updateProgress()"><span class="check-num">04</span> <span>K-Means vs Hierarchical on Wine Dataset <span class="difficulty diff-easy" style="font-size:0.68rem;padding:0.15rem 0.5rem;">EASY</span></span></li>
+      <!-- Bayesian -->
+      <li><input type="checkbox" onchange="updateProgress()"><span class="check-num">05</span> <span>Conjugate Bayesian Models <span class="difficulty diff-medium" style="font-size:0.68rem;padding:0.15rem 0.5rem;">MEDIUM</span></span></li>
+      <li><input type="checkbox" onchange="updateProgress()"><span class="check-num">06</span> <span>Bayesian vs Frequentist Comparison <span class="difficulty diff-easy" style="font-size:0.68rem;padding:0.15rem 0.5rem;">EASY</span></span></li>
+      <!-- OOP -->
+      <li><input type="checkbox" onchange="updateProgress()"><span class="check-num">07</span> <span>K-Means OOP Class with Multiple Metrics <span class="difficulty diff-medium" style="font-size:0.68rem;padding:0.15rem 0.5rem;">MEDIUM</span></span></li>
+      <!-- Decision Theory -->
+      <li><input type="checkbox" onchange="updateProgress()"><span class="check-num">08</span> <span>Decision Boundary Visualization <span class="difficulty diff-medium" style="font-size:0.68rem;padding:0.15rem 0.5rem;">MEDIUM</span></span></li>
+      <li><input type="checkbox" onchange="updateProgress()"><span class="check-num">09</span> <span>Loss Matrix Impact Visualizer <span class="difficulty diff-hard" style="font-size:0.68rem;padding:0.15rem 0.5rem;">HARD</span></span></li>
+      <li><input type="checkbox" onchange="updateProgress()"><span class="check-num">10</span> <span>Regression Loss Comparison <span class="difficulty diff-easy" style="font-size:0.68rem;padding:0.15rem 0.5rem;">EASY</span></span></li>
+      <!-- Linear Regression -->
+      <li><input type="checkbox" onchange="updateProgress()"><span class="check-num">11</span> <span>Bayesian Linear Regression from Scratch <span class="difficulty diff-hard" style="font-size:0.68rem;padding:0.15rem 0.5rem;">HARD</span></span></li>
+      <li><input type="checkbox" onchange="updateProgress()"><span class="check-num">12</span> <span>Basis Function Comparison <span class="difficulty diff-medium" style="font-size:0.68rem;padding:0.15rem 0.5rem;">MEDIUM</span></span></li>
+      <li><input type="checkbox" onchange="updateProgress()"><span class="check-num">13</span> <span>Ridge vs Lasso Regularization Visualizer <span class="difficulty diff-medium" style="font-size:0.68rem;padding:0.15rem 0.5rem;">MEDIUM</span></span></li>
+      <!-- Linear Classification -->
+      <li><input type="checkbox" onchange="updateProgress()"><span class="check-num">14</span> <span>Bayesian Logistic Regression (OOP) <span class="difficulty diff-hard" style="font-size:0.68rem;padding:0.15rem 0.5rem;">HARD</span></span></li>
+      <li><input type="checkbox" onchange="updateProgress()"><span class="check-num">15</span> <span>Fisher's LDA from Scratch <span class="difficulty diff-medium" style="font-size:0.68rem;padding:0.15rem 0.5rem;">MEDIUM</span></span></li>
+      <li><input type="checkbox" onchange="updateProgress()"><span class="check-num">16</span> <span>Least Squares Classification Limitations <span class="difficulty diff-easy" style="font-size:0.68rem;padding:0.15rem 0.5rem;">EASY</span></span></li>
+      <!-- Neural Networks -->
+      <li><input type="checkbox" onchange="updateProgress()"><span class="check-num">17</span> <span>Perceptron from Scratch <span class="difficulty diff-easy" style="font-size:0.68rem;padding:0.15rem 0.5rem;">EASY</span></span></li>
+      <li><input type="checkbox" onchange="updateProgress()"><span class="check-num">18</span> <span>XOR Solver &mdash; The Power of Hidden Layers <span class="difficulty diff-medium" style="font-size:0.68rem;padding:0.15rem 0.5rem;">MEDIUM</span></span></li>
+      <li><input type="checkbox" onchange="updateProgress()"><span class="check-num">19</span> <span>Backpropagation from Scratch <span class="difficulty diff-hard" style="font-size:0.68rem;padding:0.15rem 0.5rem;">HARD</span></span></li>
+      <li><input type="checkbox" onchange="updateProgress()"><span class="check-num">20</span> <span>Neural Network Regression with Uncertainty <span class="difficulty diff-medium" style="font-size:0.68rem;padding:0.15rem 0.5rem;">MEDIUM</span></span></li>
+      <!-- Advanced NN -->
+      <li><input type="checkbox" onchange="updateProgress()"><span class="check-num">21</span> <span>Regularization Comparison <span class="difficulty diff-medium" style="font-size:0.68rem;padding:0.15rem 0.5rem;">MEDIUM</span></span></li>
+      <li><input type="checkbox" onchange="updateProgress()"><span class="check-num">22</span> <span>K-Fold Cross-Validation Framework <span class="difficulty diff-medium" style="font-size:0.68rem;padding:0.15rem 0.5rem;">MEDIUM</span></span></li>
+      <li><input type="checkbox" onchange="updateProgress()"><span class="check-num">23</span> <span>Autoencoder Zoo on MNIST <span class="difficulty diff-hard" style="font-size:0.68rem;padding:0.15rem 0.5rem;">HARD</span></span></li>
+      <li><input type="checkbox" onchange="updateProgress()"><span class="check-num">24</span> <span>Variational Inference Visualization <span class="difficulty diff-hard" style="font-size:0.68rem;padding:0.15rem 0.5rem;">HARD</span></span></li>
+      <!-- Capstone -->
+      <li><input type="checkbox" onchange="updateProgress()"><span class="check-num">25</span> <span>End-to-End ML Pipeline (Capstone) <span class="difficulty diff-hard" style="font-size:0.68rem;padding:0.15rem 0.5rem;">HARD</span></span></li>
+    </ul>
+  </div>
+
+  <div class="takeaway">
+    <p><strong>Completion target:</strong> Aim to complete at least Tier 1 (5 projects) before mid-semester and all of Tier 2 (10 total) before the final exam period. Completing all 25 would be an exceptional achievement and a portfolio that will impress any technical interviewer.</p>
+  </div>
+</div>
+
+<!-- ════════════════ FINAL TIPS ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--green-bg);color:var(--green);">&#9733;</div>
+    <h2>GitHub Best Practices</h2>
+  </div>
+
+  <div class="card" style="border-color:var(--green);">
+    <h3 style="color:var(--green);">Making Your Portfolio Shine</h3>
+    <div class="three-grid mt">
+      <div class="compare-card green-card">
+        <h4>Code Quality</h4>
+        <ul>
+          <li>Add docstrings to every class and method</li>
+          <li>Use type hints (Python 3.10+)</li>
+          <li>Follow PEP 8 style guide</li>
+          <li>Keep functions under 30 lines</li>
+          <li>Add comments explaining the math</li>
+        </ul>
+      </div>
+      <div class="compare-card blue-card">
+        <h4>Documentation</h4>
+        <ul>
+          <li>Write a README for each project folder</li>
+          <li>Include "how to run" instructions</li>
+          <li>Show sample output images in the README</li>
+          <li>Link to the relevant lecture slides</li>
+          <li>Explain the math in markdown cells</li>
+        </ul>
+      </div>
+      <div class="compare-card pink-card">
+        <h4>Git Workflow</h4>
+        <ul>
+          <li>Commit frequently with clear messages</li>
+          <li>Use branches for each project</li>
+          <li>Never commit large data files (use .gitignore)</li>
+          <li>Tag milestone versions</li>
+          <li>Write a good commit history</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  EBA3530 Machine Learning &middot; GitHub Portfolio Guide &middot; BI Norwegian Business School &middot; Spring 2026<br>
+  25 projects organized by lecture topic &mdash; from clustering to autoencoders
+</footer>
+
+<script>
+function updateProgress() {
+  const checkboxes = document.querySelectorAll('#projectChecklist input[type="checkbox"]');
+  const total = checkboxes.length;
+  let checked = 0;
+  checkboxes.forEach(cb => { if (cb.checked) checked++; });
+  const pct = Math.round((checked / total) * 100);
+  document.getElementById('progressText').textContent = checked + ' / ' + total + ' completed (' + pct + '%)';
+  document.getElementById('progressBar').style.width = pct + '%';
+}
+</script>
+
+</body>
+</html>

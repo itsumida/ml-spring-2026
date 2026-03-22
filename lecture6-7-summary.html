@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EBA3530 Lectures 6 &amp; 7 — Visual Summary</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  :root {
+    --bg: #0f0f13;
+    --surface: #1a1a24;
+    --surface2: #22223a;
+    --border: #2d2d4a;
+    --text: #e4e4ef;
+    --text-muted: #8888a8;
+    --accent: #6c63ff;
+    --accent-light: #8b83ff;
+    --green: #22c55e;
+    --green-bg: rgba(34,197,94,0.1);
+    --red: #ef4444;
+    --red-bg: rgba(239,68,68,0.1);
+    --orange: #f59e0b;
+    --orange-bg: rgba(245,158,11,0.1);
+    --blue: #3b82f6;
+    --blue-bg: rgba(59,130,246,0.1);
+    --pink: #ec4899;
+    --pink-bg: rgba(236,72,153,0.1);
+    --cyan: #06b6d4;
+    --cyan-bg: rgba(6,182,212,0.1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    text-align: center;
+    padding: 4rem 2rem;
+    margin-bottom: 3rem;
+    background: linear-gradient(135deg, #1e1b4b, #312e81, #1e1b4b);
+    border-radius: 24px;
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 40%, rgba(108,99,255,0.15), transparent 60%),
+                radial-gradient(circle at 70% 60%, rgba(236,72,153,0.1), transparent 60%);
+  }
+  .hero * { position: relative; }
+  .hero h1 {
+    font-size: 2.8rem;
+    font-weight: 900;
+    letter-spacing: -1px;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(135deg, #fff, #c7d2fe);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero .subtitle {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+  }
+  .hero .tag {
+    display: inline-block;
+    background: rgba(108,99,255,0.2);
+    border: 1px solid rgba(108,99,255,0.3);
+    padding: 0.35rem 1rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    color: var(--accent-light);
+    font-weight: 600;
+  }
+
+  /* ── Exam Alert ── */
+  .exam-alert {
+    background: linear-gradient(135deg, rgba(245,158,11,0.08), rgba(239,68,68,0.06));
+    border: 1px solid rgba(245,158,11,0.25);
+    border-radius: 16px;
+    padding: 1.5rem 2rem;
+    margin-bottom: 3rem;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+  .exam-alert .icon { font-size: 1.6rem; flex-shrink: 0; margin-top: 2px; }
+  .exam-alert h3 { color: var(--orange); font-size: 1rem; margin-bottom: 0.3rem; }
+  .exam-alert p { font-size: 0.9rem; color: var(--text-muted); }
+  .exam-alert ul { font-size: 0.88rem; color: var(--text-muted); margin-top: 0.4rem; padding-left: 1.2rem; }
+  .exam-alert li { margin-bottom: 0.2rem; }
+
+  /* ── Section ── */
+  .section {
+    margin-bottom: 3rem;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+  .section-num {
+    width: 40px; height: 40px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .section-header h2 {
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+
+  /* ── Cards ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.8rem;
+    margin-bottom: 1.25rem;
+  }
+  .card h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+  }
+  .card p, .card li {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+  }
+  .card ul { padding-left: 1.2rem; }
+  .card li { margin-bottom: 0.3rem; }
+
+  /* ── Visual Diagrams ── */
+  .diagram {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin: 1rem 0;
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    overflow-x: auto;
+  }
+
+  /* ── Compare Grid ── */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+  @media (max-width: 700px) {
+    .compare-grid { grid-template-columns: 1fr; }
+  }
+  .compare-card {
+    border-radius: 16px;
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+  }
+  .compare-card h4 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .compare-card p, .compare-card li {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.75;
+  }
+  .compare-card ul { padding-left: 1.1rem; }
+
+  /* Color Variants */
+  .green-card { background: var(--green-bg); border-color: rgba(34,197,94,0.2); }
+  .green-card h4 { color: var(--green); }
+  .red-card { background: var(--red-bg); border-color: rgba(239,68,68,0.2); }
+  .red-card h4 { color: var(--red); }
+  .blue-card { background: var(--blue-bg); border-color: rgba(59,130,246,0.2); }
+  .blue-card h4 { color: var(--blue); }
+  .pink-card { background: var(--pink-bg); border-color: rgba(236,72,153,0.2); }
+  .pink-card h4 { color: var(--pink); }
+  .orange-card { background: var(--orange-bg); border-color: rgba(245,158,11,0.2); }
+  .orange-card h4 { color: var(--orange); }
+  .cyan-card { background: var(--cyan-bg); border-color: rgba(6,182,212,0.2); }
+  .cyan-card h4 { color: var(--cyan); }
+
+  /* ── Formula Box ── */
+  .formula {
+    background: var(--surface2);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 10px 10px 0;
+    padding: 1.2rem 1.5rem;
+    margin: 1rem 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.92rem;
+    color: var(--accent-light);
+    overflow-x: auto;
+  }
+  .formula .label {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+  }
+
+  /* ── Pipeline ── */
+  .pipeline {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 1rem 0;
+  }
+  .pipe-step {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 0.7rem 1.1rem;
+    border-radius: 10px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .pipe-arrow {
+    color: var(--accent);
+    font-size: 1.2rem;
+    padding: 0 0.3rem;
+    font-weight: 700;
+  }
+
+  /* ── Table ── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.88rem;
+  }
+  th {
+    background: var(--surface2);
+    color: var(--accent-light);
+    padding: 0.75rem 1rem;
+    text-align: left;
+    font-weight: 600;
+    border-bottom: 2px solid var(--border);
+  }
+  td {
+    padding: 0.65rem 1rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+  tr:hover td { background: rgba(108,99,255,0.04); }
+
+  /* ── SVG Diagrams ── */
+  svg text { font-family: 'Inter', sans-serif; }
+
+  /* ── Key Takeaway ── */
+  .takeaway {
+    background: linear-gradient(135deg, rgba(108,99,255,0.08), rgba(59,130,246,0.06));
+    border: 1px solid rgba(108,99,255,0.2);
+    border-radius: 14px;
+    padding: 1.3rem 1.6rem;
+    margin: 1rem 0;
+  }
+  .takeaway strong { color: var(--accent-light); }
+  .takeaway p { font-size: 0.9rem; color: var(--text-muted); }
+
+  /* ── Spacing helpers ── */
+  .mt { margin-top: 1rem; }
+  .mb { margin-bottom: 1rem; }
+
+  /* ── Three-col grid ── */
+  .three-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+  @media (max-width: 800px) {
+    .three-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ── Inline highlight ── */
+  .hl {
+    background: rgba(108,99,255,0.15);
+    padding: 0.15rem 0.5rem;
+    border-radius: 5px;
+    font-weight: 600;
+    color: var(--accent-light);
+    font-size: 0.88rem;
+  }
+
+  /* ── Footer ── */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    border-top: 1px solid var(--border);
+    margin-top: 2rem;
+  }
+</style>
+</head>
+<body>
+
+<!-- ════════════════ HERO ════════════════ -->
+<div class="hero">
+  <h1>Machine Learning &mdash; Lectures 6 &amp; 7</h1>
+  <p class="subtitle">EBA3530 &middot; BI Norwegian Business School &middot; Spring 2026</p>
+  <span class="tag">Decision Theory &amp; Bayesian Linear Regression</span>
+</div>
+
+<!-- ════════════════ EXAM ALERT ════════════════ -->
+<div class="exam-alert">
+  <span class="icon">&#9888;&#65039;</span>
+  <div>
+    <h3>What the Exam Tests from Lectures 6 &amp; 7</h3>
+    <p>Based on past exams (2023&ndash;2025), these lectures appear in the following question types:</p>
+    <ul>
+      <li><strong>Decision boundary computation</strong> &mdash; given class priors and Gaussian class-conditionals, find the optimal threshold</li>
+      <li><strong>Expected loss minimization</strong> &mdash; construct loss matrix, compute E[L] for each action, pick optimal</li>
+      <li><strong>Three approaches comparison</strong> &mdash; explain generative vs. discriminative vs. discriminant, give pros/cons</li>
+      <li><strong>Bayesian posterior derivation</strong> &mdash; given prior and data, compute posterior mean m<sub>N</sub> and covariance S<sub>N</sub></li>
+      <li><strong>Predictive distribution</strong> &mdash; compute predictive mean and variance for a new test point</li>
+      <li><strong>Design matrix construction</strong> &mdash; write out &Phi; for given basis functions and data points</li>
+      <li><strong>Regularization interpretation</strong> &mdash; explain Ridge vs. Lasso, MAP connection to penalty terms</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<!--                    LECTURE 6: DECISION THEORY                      -->
+<!-- ══════════════════════════════════════════════════════════════════ -->
+
+<div style="text-align:center;margin-bottom:2rem;">
+  <span style="display:inline-block;background:linear-gradient(135deg,rgba(59,130,246,0.15),rgba(108,99,255,0.15));border:1px solid rgba(59,130,246,0.3);padding:0.5rem 2rem;border-radius:999px;font-size:1rem;color:var(--blue);font-weight:700;letter-spacing:1px;">LECTURE 6 &mdash; DECISION THEORY</span>
+</div>
+
+<!-- ════════════════ SECTION 1: INTRODUCTION ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--blue-bg);color:var(--blue);">1</div>
+    <h2>Introduction &mdash; Two-Stage Framework</h2>
+  </div>
+
+  <div class="card">
+    <h3>Inference Then Decision</h3>
+    <p>Decision theory provides a principled framework for making <strong>optimal decisions</strong> under uncertainty. The key insight is to decompose the problem into two <strong>decoupled stages</strong>:</p>
+
+    <div class="pipeline mt">
+      <div class="pipe-step" style="border-color:var(--blue);color:var(--blue);">Observe<br>input x</div>
+      <span class="pipe-arrow">&rarr;</span>
+      <div class="pipe-step" style="border-color:var(--cyan);color:var(--cyan);">Stage 1: Inference<br>Learn p(C<sub>k</sub>|x)</div>
+      <span class="pipe-arrow">&rarr;</span>
+      <div class="pipe-step" style="border-color:var(--green);color:var(--green);">Stage 2: Decision<br>Choose optimal action</div>
+      <span class="pipe-arrow">&rarr;</span>
+      <div class="pipe-step" style="border-color:var(--orange);color:var(--orange);">Output<br>class / action</div>
+    </div>
+
+    <div class="takeaway">
+      <p><strong>Why decouple?</strong> The inference stage (learning posteriors) is solved <em>once</em>. The decision stage can be changed without re-doing inference. For example, if the loss function changes (e.g., cost of misdiagnosis increases), you only need to update the decision rule, not re-train the model.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 2: MINIMIZING MISCLASSIFICATION ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--green-bg);color:var(--green);">2</div>
+    <h2>Minimizing Misclassification Rate</h2>
+  </div>
+
+  <div class="card">
+    <h3>Binary Classification Case</h3>
+    <p>For two classes C<sub>1</sub> and C<sub>2</sub>, a decision boundary divides input space into regions R<sub>1</sub> and R<sub>2</sub>. The probability of making a mistake is:</p>
+
+    <div class="formula">
+      <div class="label">Probability of Mistake</div>
+      P(mistake) = P(x &isin; R<sub>1</sub>, C<sub>2</sub>) + P(x &isin; R<sub>2</sub>, C<sub>1</sub>)<br><br>
+      = &int;<sub>R<sub>1</sub></sub> p(x, C<sub>2</sub>) dx + &int;<sub>R<sub>2</sub></sub> p(x, C<sub>1</sub>) dx
+    </div>
+
+    <div class="diagram">
+      <svg width="560" height="240" viewBox="0 0 560 240">
+        <!-- Axes -->
+        <line x1="40" y1="200" x2="520" y2="200" stroke="#444" stroke-width="1.5"/>
+        <line x1="40" y1="200" x2="40" y2="20" stroke="#444" stroke-width="1.5"/>
+        <text x="530" y="205" fill="#888" font-size="12">x</text>
+        <text x="25" y="15" fill="#888" font-size="12">p</text>
+
+        <!-- Class 1 Gaussian (blue) -->
+        <path d="M60,200 Q120,198 160,180 Q200,130 220,60 Q240,130 260,180 Q300,198 340,200"
+              fill="rgba(59,130,246,0.15)" stroke="#3b82f6" stroke-width="2"/>
+        <text x="195" y="45" fill="#3b82f6" font-size="12" font-weight="700">p(x|C<tspan baseline-shift="sub" font-size="9">1</tspan>)&pi;<tspan baseline-shift="sub" font-size="9">1</tspan></text>
+
+        <!-- Class 2 Gaussian (red) -->
+        <path d="M220,200 Q280,198 320,180 Q360,130 380,70 Q400,130 420,180 Q460,198 500,200"
+              fill="rgba(239,68,68,0.15)" stroke="#ef4444" stroke-width="2"/>
+        <text x="355" y="55" fill="#ef4444" font-size="12" font-weight="700">p(x|C<tspan baseline-shift="sub" font-size="9">2</tspan>)&pi;<tspan baseline-shift="sub" font-size="9">2</tspan></text>
+
+        <!-- Decision boundary -->
+        <line x1="300" y1="20" x2="300" y2="200" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6,4"/>
+        <text x="305" y="35" fill="#f59e0b" font-size="11" font-weight="700">x&#770; (boundary)</text>
+
+        <!-- Region labels -->
+        <text x="140" y="220" fill="#3b82f6" font-size="12" font-weight="600">R<tspan baseline-shift="sub" font-size="9">1</tspan> (decide C<tspan baseline-shift="sub" font-size="9">1</tspan>)</text>
+        <text x="370" y="220" fill="#ef4444" font-size="12" font-weight="600">R<tspan baseline-shift="sub" font-size="9">2</tspan> (decide C<tspan baseline-shift="sub" font-size="9">2</tspan>)</text>
+
+        <!-- Error shading labels -->
+        <text x="310" y="165" fill="#ef4444" font-size="10" opacity="0.8">error</text>
+        <text x="250" y="185" fill="#3b82f6" font-size="10" opacity="0.8">error</text>
+      </svg>
+    </div>
+
+    <p>To <strong>minimize P(mistake)</strong>, assign x to the class with the <strong>highest posterior</strong>:</p>
+
+    <div class="formula">
+      <div class="label">Optimal Decision Rule (Binary)</div>
+      Assign x to C<sub>1</sub> if p(C<sub>1</sub>|x) &gt; p(C<sub>2</sub>|x), otherwise assign to C<sub>2</sub>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>K-Class Generalization</h3>
+    <p>For K classes, the probability of being <strong>correct</strong> is:</p>
+
+    <div class="formula">
+      <div class="label">Probability Correct</div>
+      P(correct) = &sum;<sub>k=1</sub><sup>K</sup> &int;<sub>R<sub>k</sub></sub> p(x, C<sub>k</sub>) dx = &sum;<sub>k=1</sub><sup>K</sup> &int;<sub>R<sub>k</sub></sub> p(C<sub>k</sub>|x) p(x) dx
+    </div>
+
+    <div class="formula">
+      <div class="label">Optimal Rule &mdash; MAP Decision</div>
+      k&#770; = argmax<sub>k</sub> p(C<sub>k</sub>|x)
+    </div>
+
+    <div class="takeaway">
+      <p><strong>Key insight:</strong> To maximize P(correct), assign each x to the class with the <strong>largest posterior probability</strong>. This is the <strong>Maximum A Posteriori (MAP)</strong> decision rule. It is optimal when all misclassification costs are equal.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 3: LOSS FUNCTIONS ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--pink-bg);color:var(--pink);">3</div>
+    <h2>Loss Functions &amp; Expected Loss</h2>
+  </div>
+
+  <div class="card">
+    <h3>Loss Matrix L<sub>kj</sub></h3>
+    <p>Not all errors are equally costly. A <strong>loss matrix</strong> assigns a penalty L<sub>kj</sub> for assigning class C<sub>j</sub> when the true class is C<sub>k</sub>.</p>
+
+    <div class="compare-grid mt">
+      <div class="compare-card pink-card">
+        <h4>Medical Diagnosis Example</h4>
+        <table>
+          <thead><tr><th></th><th>Decide: Healthy</th><th>Decide: Cancer</th></tr></thead>
+          <tbody>
+            <tr><td><strong>True: Healthy</strong></td><td style="color:var(--green);">L = 0</td><td style="color:var(--orange);">L = 1 (false alarm)</td></tr>
+            <tr><td><strong>True: Cancer</strong></td><td style="color:var(--red);">L = 1000 (missed!)</td><td style="color:var(--green);">L = 0</td></tr>
+          </tbody>
+        </table>
+        <p class="mt" style="font-size:0.85rem;">Missing cancer is <strong>1000x worse</strong> than a false alarm. The loss matrix encodes this asymmetry.</p>
+      </div>
+      <div class="compare-card blue-card">
+        <h4>General Loss Matrix</h4>
+        <table>
+          <thead><tr><th>L<sub>kj</sub></th><th>Decide C<sub>1</sub></th><th>Decide C<sub>2</sub></th><th>...</th><th>Decide C<sub>K</sub></th></tr></thead>
+          <tbody>
+            <tr><td><strong>True C<sub>1</sub></strong></td><td>0</td><td>L<sub>12</sub></td><td>...</td><td>L<sub>1K</sub></td></tr>
+            <tr><td><strong>True C<sub>2</sub></strong></td><td>L<sub>21</sub></td><td>0</td><td>...</td><td>L<sub>2K</sub></td></tr>
+            <tr><td><strong>True C<sub>K</sub></strong></td><td>L<sub>K1</sub></td><td>L<sub>K2</sub></td><td>...</td><td>0</td></tr>
+          </tbody>
+        </table>
+        <p class="mt" style="font-size:0.85rem;">Diagonal is usually 0 (correct decisions incur no loss).</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Minimizing Expected Loss</h3>
+    <p>The goal is to choose the action (class assignment) that minimizes the <strong>expected loss</strong> averaged over the true class uncertainty:</p>
+
+    <div class="formula">
+      <div class="label">Expected Loss for Assigning x to Class j</div>
+      E[L]<sub>j</sub> = &sum;<sub>k</sub> L<sub>kj</sub> &middot; p(C<sub>k</sub>|x)
+    </div>
+
+    <div class="formula">
+      <div class="label">Optimal Weighted Posterior Rule</div>
+      Choose class j* = argmin<sub>j</sub> &sum;<sub>k</sub> L<sub>kj</sub> &middot; p(C<sub>k</sub>|x)
+    </div>
+
+    <div class="takeaway">
+      <p><strong>Special case:</strong> When the loss matrix is the 0/1 loss (L<sub>kj</sub> = 1 &minus; &delta;<sub>kj</sub>), minimizing expected loss reduces to the <strong>MAP rule</strong> (pick the class with highest posterior). The loss matrix generalizes MAP to handle asymmetric costs.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 4: REJECT OPTION ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--cyan-bg);color:var(--cyan);">4</div>
+    <h2>The Reject Option</h2>
+  </div>
+
+  <div class="card">
+    <h3>When Uncertainty Is Too High, Abstain</h3>
+    <p>If the posterior probabilities are not confident enough, it may be better to <strong>reject</strong> (abstain from deciding) and defer to a human expert.</p>
+
+    <div class="formula">
+      <div class="label">Reject Rule</div>
+      Reject x if max<sub>k</sub> p(C<sub>k</sub>|x) &le; &theta;
+    </div>
+
+    <div class="diagram">
+      <svg width="560" height="260" viewBox="0 0 560 260">
+        <!-- Axes -->
+        <line x1="40" y1="200" x2="520" y2="200" stroke="#444" stroke-width="1.5"/>
+        <line x1="40" y1="200" x2="40" y2="20" stroke="#444" stroke-width="1.5"/>
+        <text x="530" y="205" fill="#888" font-size="12">x</text>
+
+        <!-- Class 1 posterior -->
+        <path d="M60,60 Q100,58 160,70 Q220,100 280,150 Q320,170 380,185 Q440,195 500,198"
+              fill="none" stroke="#3b82f6" stroke-width="2.5"/>
+        <text x="65" y="50" fill="#3b82f6" font-size="12" font-weight="700">p(C<tspan baseline-shift="sub" font-size="9">1</tspan>|x)</text>
+
+        <!-- Class 2 posterior -->
+        <path d="M60,198 Q100,195 160,185 Q220,170 280,150 Q320,100 380,70 Q440,58 500,60"
+              fill="none" stroke="#ef4444" stroke-width="2.5"/>
+        <text x="430" y="50" fill="#ef4444" font-size="12" font-weight="700">p(C<tspan baseline-shift="sub" font-size="9">2</tspan>|x)</text>
+
+        <!-- Theta line -->
+        <line x1="40" y1="130" x2="520" y2="130" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="6,4"/>
+        <text x="525" y="135" fill="#f59e0b" font-size="11" font-weight="600">&theta;</text>
+
+        <!-- Reject region -->
+        <rect x="210" y="130" width="140" height="70" rx="5" fill="rgba(245,158,11,0.1)" stroke="rgba(245,158,11,0.3)" stroke-width="1" stroke-dasharray="4,3"/>
+        <text x="245" y="175" fill="#f59e0b" font-size="12" font-weight="700">REJECT</text>
+        <text x="240" y="192" fill="#888" font-size="10">region</text>
+
+        <!-- Decide regions -->
+        <text x="100" y="230" fill="#3b82f6" font-size="12" font-weight="600">Decide C<tspan baseline-shift="sub" font-size="9">1</tspan></text>
+        <text x="400" y="230" fill="#ef4444" font-size="12" font-weight="600">Decide C<tspan baseline-shift="sub" font-size="9">2</tspan></text>
+
+        <!-- 1/K line -->
+        <line x1="40" y1="150" x2="520" y2="150" stroke="#888" stroke-width="1" stroke-dasharray="3,5"/>
+        <text x="525" y="155" fill="#888" font-size="10">1/K</text>
+      </svg>
+    </div>
+
+    <div class="compare-grid mt">
+      <div class="compare-card cyan-card">
+        <h4>Threshold &theta; Controls</h4>
+        <ul>
+          <li><strong>&theta; = 0:</strong> Never reject (always decide)</li>
+          <li><strong>&theta; = 1 &minus; 1/K:</strong> Reject everything except the most confident</li>
+          <li><strong>&theta; = 1:</strong> Reject everything</li>
+        </ul>
+      </div>
+      <div class="compare-card orange-card">
+        <h4>When to Use</h4>
+        <ul>
+          <li>Medical diagnosis (uncertain? refer to specialist)</li>
+          <li>Fraud detection (uncertain? flag for manual review)</li>
+          <li>Autonomous driving (uncertain? hand control to human)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 5: THREE APPROACHES ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--orange-bg);color:var(--orange);">5</div>
+    <h2>Three Approaches to Classification</h2>
+  </div>
+
+  <div class="three-grid">
+    <div class="compare-card green-card">
+      <h4>A. Generative</h4>
+      <p><strong>Model:</strong> p(x|C<sub>k</sub>) and p(C<sub>k</sub>)</p>
+      <p><strong>Then use Bayes:</strong><br>p(C<sub>k</sub>|x) &propto; p(x|C<sub>k</sub>) p(C<sub>k</sub>)</p>
+      <ul class="mt">
+        <li>Models full data distribution</li>
+        <li>Can generate synthetic samples</li>
+        <li>Can detect outliers via p(x)</li>
+        <li>Needs more data / assumptions</li>
+        <li>Example: Naive Bayes, GMMs</li>
+      </ul>
+    </div>
+    <div class="compare-card blue-card">
+      <h4>B. Discriminative</h4>
+      <p><strong>Model:</strong> p(C<sub>k</sub>|x) directly</p>
+      <p><strong>No need for p(x|C<sub>k</sub>)</strong></p>
+      <ul class="mt">
+        <li>Focuses on decision boundary</li>
+        <li>Typically more accurate</li>
+        <li>Gives calibrated probabilities</li>
+        <li>Cannot generate data or detect outliers</li>
+        <li>Example: Logistic regression</li>
+      </ul>
+    </div>
+    <div class="compare-card pink-card">
+      <h4>C. Discriminant Function</h4>
+      <p><strong>Model:</strong> f(x) &rarr; class label</p>
+      <p><strong>No probabilities at all</strong></p>
+      <ul class="mt">
+        <li>Simplest approach</li>
+        <li>Maps input to label directly</li>
+        <li>No posterior probabilities</li>
+        <li>Cannot adjust for loss changes</li>
+        <li>Example: SVM, perceptron</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Comparison Summary</h3>
+    <table>
+      <thead><tr><th>Property</th><th>Generative</th><th>Discriminative</th><th>Discriminant</th></tr></thead>
+      <tbody>
+        <tr><td><strong>What it models</strong></td><td>p(x|C<sub>k</sub>), p(C<sub>k</sub>)</td><td>p(C<sub>k</sub>|x)</td><td>f(x) &rarr; label</td></tr>
+        <tr><td><strong>Posterior available?</strong></td><td style="color:var(--green);">Yes (via Bayes)</td><td style="color:var(--green);">Yes (direct)</td><td style="color:var(--red);">No</td></tr>
+        <tr><td><strong>Can generate data?</strong></td><td style="color:var(--green);">Yes</td><td style="color:var(--red);">No</td><td style="color:var(--red);">No</td></tr>
+        <tr><td><strong>Outlier detection?</strong></td><td style="color:var(--green);">Yes (via p(x))</td><td style="color:var(--red);">No</td><td style="color:var(--red);">No</td></tr>
+        <tr><td><strong>Adapt to loss changes?</strong></td><td style="color:var(--green);">Yes</td><td style="color:var(--green);">Yes</td><td style="color:var(--red);">No (retrain)</td></tr>
+        <tr><td><strong>Data efficiency</strong></td><td>Needs more data</td><td>Medium</td><td>Most efficient</td></tr>
+      </tbody>
+    </table>
+
+    <div class="takeaway">
+      <p><strong>Exam tip:</strong> If asked "which approach should you use?", consider: (1) Do you need probabilities? If no &rarr; discriminant. (2) Do you need to generate data or detect outliers? If yes &rarr; generative. (3) Otherwise &rarr; discriminative is usually best for classification accuracy.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 6: REGRESSION DECISION THEORY ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--red-bg);color:var(--red);">6</div>
+    <h2>Regression Decision Theory</h2>
+  </div>
+
+  <div class="card">
+    <h3>Squared Loss &amp; Conditional Mean</h3>
+    <p>For regression, we predict a continuous target t given input x. Under <strong>squared loss</strong>, the optimal prediction is the <strong>conditional mean</strong>:</p>
+
+    <div class="formula">
+      <div class="label">Expected Squared Loss</div>
+      E[L] = &int;&int; (y(x) &minus; t)&sup2; p(x, t) dx dt
+    </div>
+
+    <div class="formula">
+      <div class="label">Optimal Prediction (Minimizes Squared Loss)</div>
+      y*(x) = E[t|x] = &int; t &middot; p(t|x) dt
+    </div>
+
+    <div class="takeaway">
+      <p><strong>Key result:</strong> Under squared loss, the best you can do is predict the <strong>mean of the conditional distribution</strong> p(t|x). Any other prediction will have higher expected loss.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Bias-Variance Decomposition</h3>
+    <p>The expected squared loss decomposes into three irreducible components:</p>
+
+    <div class="formula">
+      <div class="label">Decomposition</div>
+      E[(y(x) &minus; t)&sup2;] = (Bias)&sup2; + Variance + Noise<br><br>
+      = (E[y(x)] &minus; E[t|x])&sup2; + E[(y(x) &minus; E[y(x)])&sup2;] + E[(t &minus; E[t|x])&sup2;]
+    </div>
+
+    <div class="three-grid mt">
+      <div class="compare-card red-card">
+        <h4>Bias&sup2;</h4>
+        <p>How far the <strong>average prediction</strong> is from the true function. High bias = underfitting.</p>
+      </div>
+      <div class="compare-card orange-card">
+        <h4>Variance</h4>
+        <p>How much predictions <strong>fluctuate</strong> across different training sets. High variance = overfitting.</p>
+      </div>
+      <div class="compare-card blue-card">
+        <h4>Noise</h4>
+        <p>Irreducible error inherent in the data. Cannot be eliminated by any model.</p>
+      </div>
+    </div>
+
+    <div class="diagram">
+      <svg width="500" height="160" viewBox="0 0 500 160">
+        <!-- Low bias, low variance -->
+        <circle cx="80" cy="80" r="35" fill="none" stroke="#444" stroke-width="1.5"/>
+        <circle cx="80" cy="80" r="3" fill="#f59e0b"/>
+        <circle cx="78" cy="76" r="3" fill="#3b82f6"/><circle cx="82" cy="83" r="3" fill="#3b82f6"/>
+        <circle cx="77" cy="81" r="3" fill="#3b82f6"/><circle cx="83" cy="78" r="3" fill="#3b82f6"/>
+        <text x="80" y="135" fill="#22c55e" font-size="11" font-weight="700" text-anchor="middle">Low bias</text>
+        <text x="80" y="150" fill="#22c55e" font-size="11" font-weight="700" text-anchor="middle">Low variance</text>
+
+        <!-- Low bias, high variance -->
+        <circle cx="210" cy="80" r="35" fill="none" stroke="#444" stroke-width="1.5"/>
+        <circle cx="210" cy="80" r="3" fill="#f59e0b"/>
+        <circle cx="195" cy="60" r="3" fill="#3b82f6"/><circle cx="228" cy="98" r="3" fill="#3b82f6"/>
+        <circle cx="190" cy="95" r="3" fill="#3b82f6"/><circle cx="225" cy="65" r="3" fill="#3b82f6"/>
+        <text x="210" y="135" fill="#f59e0b" font-size="11" font-weight="700" text-anchor="middle">Low bias</text>
+        <text x="210" y="150" fill="#f59e0b" font-size="11" font-weight="700" text-anchor="middle">High variance</text>
+
+        <!-- High bias, low variance -->
+        <circle cx="340" cy="80" r="35" fill="none" stroke="#444" stroke-width="1.5"/>
+        <circle cx="340" cy="80" r="3" fill="#f59e0b"/>
+        <circle cx="356" cy="64" r="3" fill="#3b82f6"/><circle cx="360" cy="67" r="3" fill="#3b82f6"/>
+        <circle cx="358" cy="62" r="3" fill="#3b82f6"/><circle cx="354" cy="66" r="3" fill="#3b82f6"/>
+        <text x="340" y="135" fill="#ef4444" font-size="11" font-weight="700" text-anchor="middle">High bias</text>
+        <text x="340" y="150" fill="#ef4444" font-size="11" font-weight="700" text-anchor="middle">Low variance</text>
+
+        <!-- High bias, high variance -->
+        <circle cx="470" cy="80" r="35" fill="none" stroke="#444" stroke-width="1.5"/>
+        <circle cx="470" cy="80" r="3" fill="#f59e0b"/>
+        <circle cx="483" cy="55" r="3" fill="#3b82f6"/><circle cx="495" cy="95" r="3" fill="#3b82f6"/>
+        <circle cx="488" cy="100" r="3" fill="#3b82f6"/><circle cx="498" cy="62" r="3" fill="#3b82f6"/>
+        <text x="470" y="135" fill="#ef4444" font-size="11" font-weight="700" text-anchor="middle">High bias</text>
+        <text x="470" y="150" fill="#ef4444" font-size="11" font-weight="700" text-anchor="middle">High variance</text>
+
+        <!-- Bullseye center label -->
+        <text x="80" y="18" fill="#f59e0b" font-size="10" text-anchor="middle">target</text>
+        <text x="210" y="18" fill="#f59e0b" font-size="10" text-anchor="middle">target</text>
+        <text x="340" y="18" fill="#f59e0b" font-size="10" text-anchor="middle">target</text>
+        <text x="470" y="18" fill="#f59e0b" font-size="10" text-anchor="middle">target</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Minkowski Loss (Generalization)</h3>
+    <p>The squared loss is a special case of the <strong>Minkowski loss</strong> with parameter q:</p>
+
+    <div class="formula">
+      <div class="label">Minkowski Loss</div>
+      E[L<sub>q</sub>] = &int;&int; |y(x) &minus; t|<sup>q</sup> p(x, t) dx dt
+    </div>
+
+    <table>
+      <thead><tr><th>q value</th><th>Optimal y*(x)</th><th>Name</th><th>Properties</th></tr></thead>
+      <tbody>
+        <tr><td><strong>q = 2</strong></td><td>Conditional <strong>mean</strong> E[t|x]</td><td>Squared loss</td><td>Smooth, differentiable, sensitive to outliers</td></tr>
+        <tr><td><strong>q = 1</strong></td><td>Conditional <strong>median</strong></td><td>Absolute loss</td><td>More robust to outliers than q=2</td></tr>
+        <tr><td><strong>q &rarr; 0</strong></td><td>Conditional <strong>mode</strong></td><td>&mdash;</td><td>Most probable value (MAP estimate)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 7: WORKED EXERCISES (LECTURE 6) ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:rgba(108,99,255,0.12);color:var(--accent);">7</div>
+    <h2>Worked Exercises &mdash; Decision Theory</h2>
+  </div>
+
+  <div class="card" style="border-color:var(--accent);border-width:2px;">
+    <h3 style="color:var(--accent-light);">Exercise 1: Gaussian Class-Conditionals &amp; Decision Boundary</h3>
+    <p>Two classes with equal priors &pi;<sub>1</sub> = &pi;<sub>2</sub> = 0.5 and 1D Gaussians:<br>
+    <span class="hl">p(x|C<sub>1</sub>) = N(2, 1)</span> and <span class="hl">p(x|C<sub>2</sub>) = N(5, 1)</span>. Find the optimal decision boundary.</p>
+
+    <details style="margin:0.75rem 0;">
+      <summary style="cursor:pointer;color:var(--accent-light);font-weight:600;font-size:0.9rem;">Show Solution</summary>
+      <div style="margin-top:0.75rem;">
+        <p style="font-size:0.9rem;color:var(--text-muted);">Since priors are equal, the boundary is where the likelihoods are equal: p(x|C<sub>1</sub>) = p(x|C<sub>2</sub>).</p>
+        <div class="formula" style="margin-top:0.5rem;">
+          <div class="label">Step 1: Set likelihoods equal</div>
+          exp(&minus;(x&minus;2)&sup2;/2) = exp(&minus;(x&minus;5)&sup2;/2)
+        </div>
+        <div class="formula">
+          <div class="label">Step 2: Take log of both sides</div>
+          &minus;(x&minus;2)&sup2;/2 = &minus;(x&minus;5)&sup2;/2<br>
+          (x&minus;2)&sup2; = (x&minus;5)&sup2;<br>
+          x&sup2; &minus; 4x + 4 = x&sup2; &minus; 10x + 25<br>
+          6x = 21<br>
+          <strong>x = 3.5</strong>
+        </div>
+        <p style="font-size:0.88rem;color:var(--text-muted);">The decision boundary is at <strong>x = 3.5</strong> (midpoint of the two means, as expected when variances and priors are equal). For x &lt; 3.5, assign C<sub>1</sub>; for x &gt; 3.5, assign C<sub>2</sub>.</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="card" style="border-color:var(--accent);border-width:2px;">
+    <h3 style="color:var(--accent-light);">Exercise 2: Expected Loss Minimization</h3>
+    <p>Medical test with loss matrix: L(Healthy, decide Cancer) = 10, L(Cancer, decide Healthy) = 1000, correct decisions = 0. For patient x, posteriors are p(Healthy|x) = 0.95, p(Cancer|x) = 0.05. What is the optimal decision?</p>
+
+    <details style="margin:0.75rem 0;">
+      <summary style="cursor:pointer;color:var(--accent-light);font-weight:600;font-size:0.9rem;">Show Solution</summary>
+      <div style="margin-top:0.75rem;">
+        <div class="formula" style="margin-top:0.5rem;">
+          <div class="label">Expected loss of deciding "Healthy"</div>
+          E[L|decide Healthy] = 0 &times; p(H|x) + 1000 &times; p(C|x)<br>
+          = 0 &times; 0.95 + 1000 &times; 0.05 = <strong>50</strong>
+        </div>
+        <div class="formula">
+          <div class="label">Expected loss of deciding "Cancer"</div>
+          E[L|decide Cancer] = 10 &times; p(H|x) + 0 &times; p(C|x)<br>
+          = 10 &times; 0.95 + 0 &times; 0.05 = <strong>9.5</strong>
+        </div>
+        <p style="font-size:0.88rem;color:var(--text-muted);">Since 9.5 &lt; 50, we should decide <strong>"Cancer"</strong> even though p(Healthy|x) = 0.95! The asymmetric loss shifts the boundary. MAP would pick Healthy (wrong under this loss).</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="card" style="border-color:var(--accent);border-width:2px;">
+    <h3 style="color:var(--accent-light);">Exercise 3: Regression &mdash; Triangular Distribution</h3>
+    <p>Given a triangular conditional distribution p(t|x) with support [0, 2] and mode at t=1. Under squared, absolute, and Minkowski-0 loss, what are the optimal predictions?</p>
+
+    <details style="margin:0.75rem 0;">
+      <summary style="cursor:pointer;color:var(--accent-light);font-weight:600;font-size:0.9rem;">Show Solution</summary>
+      <div style="margin-top:0.75rem;">
+        <div class="formula" style="margin-top:0.5rem;">
+          <div class="label">For symmetric triangular on [0, 2]</div>
+          q=2 (squared loss): y*(x) = E[t|x] = <strong>1</strong> (mean)<br>
+          q=1 (absolute loss): y*(x) = median = <strong>1</strong><br>
+          q&rarr;0: y*(x) = mode = <strong>1</strong>
+        </div>
+        <p style="font-size:0.88rem;color:var(--text-muted);">For a symmetric triangular distribution, mean = median = mode, so all three give y*(x) = 1. They differ only when the distribution is asymmetric.</p>
+      </div>
+    </details>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════════ -->
+<!--              LECTURE 7: BAYESIAN LINEAR REGRESSION                 -->
+<!-- ══════════════════════════════════════════════════════════════════ -->
+
+<div style="text-align:center;margin:3rem 0 2rem 0;">
+  <span style="display:inline-block;background:linear-gradient(135deg,rgba(236,72,153,0.15),rgba(108,99,255,0.15));border:1px solid rgba(236,72,153,0.3);padding:0.5rem 2rem;border-radius:999px;font-size:1rem;color:var(--pink);font-weight:700;letter-spacing:1px;">LECTURE 7 &mdash; BAYESIAN LINEAR REGRESSION</span>
+</div>
+
+<!-- ════════════════ SECTION 8: BASIS FUNCTION MODELS ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--blue-bg);color:var(--blue);">8</div>
+    <h2>Linear Basis Function Models</h2>
+  </div>
+
+  <div class="card">
+    <h3>The Model</h3>
+    <p>Instead of fitting a linear function of x directly, we apply <strong>nonlinear basis functions</strong> &phi;(x) and fit a model that is linear <em>in the parameters</em> w:</p>
+
+    <div class="formula">
+      <div class="label">Linear Basis Function Model</div>
+      y(x, w) = w<sup>T</sup>&phi;(x) = w<sub>0</sub>&phi;<sub>0</sub>(x) + w<sub>1</sub>&phi;<sub>1</sub>(x) + ... + w<sub>M-1</sub>&phi;<sub>M-1</sub>(x)
+    </div>
+
+    <p class="mt">where &phi;<sub>0</sub>(x) = 1 (bias term) and &phi;<sub>1</sub>, ..., &phi;<sub>M-1</sub> are the basis functions.</p>
+
+    <div class="takeaway">
+      <p><strong>Key insight:</strong> "Linear" refers to linearity in <strong>w</strong>, not in x. The basis functions &phi;(x) can be highly nonlinear, enabling the model to capture complex patterns while keeping parameter estimation tractable.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Types of Basis Functions</h3>
+    <div class="three-grid mt">
+      <div class="compare-card blue-card">
+        <h4>Polynomial</h4>
+        <p>&phi;<sub>j</sub>(x) = x<sup>j</sup></p>
+        <p class="mt">Simple, global. Degree M&minus;1 polynomial. Can oscillate badly for high M (Runge's phenomenon).</p>
+      </div>
+      <div class="compare-card green-card">
+        <h4>Gaussian (RBF)</h4>
+        <p>&phi;<sub>j</sub>(x) = exp(&minus;(x &minus; &mu;<sub>j</sub>)&sup2; / 2s&sup2;)</p>
+        <p class="mt">Localized. Each basis function is a bump centered at &mu;<sub>j</sub>. Good for interpolation.</p>
+      </div>
+      <div class="compare-card pink-card">
+        <h4>Sigmoidal</h4>
+        <p>&phi;<sub>j</sub>(x) = &sigma;((x &minus; &mu;<sub>j</sub>) / s)</p>
+        <p class="mt">Where &sigma;(a) = 1/(1+e<sup>&minus;a</sup>). Step-like transitions. Used in neural networks.</p>
+      </div>
+    </div>
+
+    <div class="diagram">
+      <svg width="560" height="180" viewBox="0 0 560 180">
+        <!-- Polynomial -->
+        <text x="90" y="18" fill="#3b82f6" font-size="12" font-weight="700" text-anchor="middle">Polynomial</text>
+        <line x1="20" y1="150" x2="170" y2="150" stroke="#444" stroke-width="1"/>
+        <line x1="20" y1="150" x2="20" y2="30" stroke="#444" stroke-width="1"/>
+        <path d="M25,140 Q50,145 70,130 Q90,80 110,50 Q130,80 150,130 Q160,145 165,140" fill="none" stroke="#3b82f6" stroke-width="2"/>
+        <text x="90" y="170" fill="#888" font-size="10" text-anchor="middle">x^j (global)</text>
+
+        <!-- Gaussian -->
+        <text x="290" y="18" fill="#22c55e" font-size="12" font-weight="700" text-anchor="middle">Gaussian RBF</text>
+        <line x1="210" y1="150" x2="370" y2="150" stroke="#444" stroke-width="1"/>
+        <line x1="210" y1="150" x2="210" y2="30" stroke="#444" stroke-width="1"/>
+        <path d="M220,148 Q245,145 260,110 Q275,50 290,40 Q305,50 320,110 Q335,145 360,148" fill="none" stroke="#22c55e" stroke-width="2"/>
+        <circle cx="290" cy="155" r="2" fill="#22c55e"/>
+        <text x="290" y="170" fill="#888" font-size="10" text-anchor="middle">&mu;_j (localized)</text>
+
+        <!-- Sigmoidal -->
+        <text x="480" y="18" fill="#ec4899" font-size="12" font-weight="700" text-anchor="middle">Sigmoidal</text>
+        <line x1="400" y1="150" x2="560" y2="150" stroke="#444" stroke-width="1"/>
+        <line x1="400" y1="150" x2="400" y2="30" stroke="#444" stroke-width="1"/>
+        <path d="M410,140 Q440,140 460,135 Q475,120 480,90 Q485,60 490,50 Q510,42 550,40" fill="none" stroke="#ec4899" stroke-width="2"/>
+        <text x="480" y="170" fill="#888" font-size="10" text-anchor="middle">&mu;_j (step-like)</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>The Design Matrix &Phi;</h3>
+    <p>For N data points and M basis functions, the <strong>design matrix</strong> &Phi; is an N &times; M matrix:</p>
+
+    <div class="formula">
+      <div class="label">Design Matrix</div>
+      &Phi; = [ &phi;<sub>j</sub>(x<sub>n</sub>) ] , shape N &times; M<br><br>
+      &Phi; = <br>
+      | &phi;<sub>0</sub>(x<sub>1</sub>)  &phi;<sub>1</sub>(x<sub>1</sub>)  ...  &phi;<sub>M-1</sub>(x<sub>1</sub>) |<br>
+      | &phi;<sub>0</sub>(x<sub>2</sub>)  &phi;<sub>1</sub>(x<sub>2</sub>)  ...  &phi;<sub>M-1</sub>(x<sub>2</sub>) |<br>
+      |   ...             ...            ...             ...           |<br>
+      | &phi;<sub>0</sub>(x<sub>N</sub>)  &phi;<sub>1</sub>(x<sub>N</sub>)  ...  &phi;<sub>M-1</sub>(x<sub>N</sub>) |
+    </div>
+
+    <p class="mt">Row n = basis functions evaluated at data point x<sub>n</sub>. Column j = basis function &phi;<sub>j</sub> evaluated at all data points. First column is all 1s (bias).</p>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 9: MLE / LEAST SQUARES ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--green-bg);color:var(--green);">9</div>
+    <h2>Maximum Likelihood / Least Squares</h2>
+  </div>
+
+  <div class="card">
+    <h3>Normal Equations</h3>
+    <p>Assuming Gaussian noise, t<sub>n</sub> = w<sup>T</sup>&phi;(x<sub>n</sub>) + &epsilon;, with &epsilon; ~ N(0, 1/&beta;), the MLE solution for w is:</p>
+
+    <div class="formula">
+      <div class="label">MLE Solution (Normal Equations)</div>
+      w<sub>ML</sub> = (&Phi;<sup>T</sup>&Phi;)<sup>&minus;1</sup> &Phi;<sup>T</sup> t
+    </div>
+
+    <div class="formula">
+      <div class="label">Moore-Penrose Pseudo-Inverse</div>
+      &Phi;<sup>&dagger;</sup> = (&Phi;<sup>T</sup>&Phi;)<sup>&minus;1</sup> &Phi;<sup>T</sup><br><br>
+      So: w<sub>ML</sub> = &Phi;<sup>&dagger;</sup> t
+    </div>
+
+    <div class="pipeline mt">
+      <div class="pipe-step" style="border-color:var(--green);color:var(--green);">Data<br>(x<sub>n</sub>, t<sub>n</sub>)</div>
+      <span class="pipe-arrow">&rarr;</span>
+      <div class="pipe-step" style="border-color:var(--blue);color:var(--blue);">Build<br>&Phi;</div>
+      <span class="pipe-arrow">&rarr;</span>
+      <div class="pipe-step" style="border-color:var(--cyan);color:var(--cyan);">Compute<br>&Phi;<sup>T</sup>&Phi;</div>
+      <span class="pipe-arrow">&rarr;</span>
+      <div class="pipe-step" style="border-color:var(--orange);color:var(--orange);">Invert<br>(&Phi;<sup>T</sup>&Phi;)<sup>&minus;1</sup></div>
+      <span class="pipe-arrow">&rarr;</span>
+      <div class="pipe-step" style="border-color:var(--pink);color:var(--pink);">w<sub>ML</sub> =<br>&Phi;<sup>&dagger;</sup>t</div>
+    </div>
+
+    <div class="takeaway">
+      <p><strong>Note on &beta;:</strong> The noise precision &beta; = 1/&sigma;<sup>2</sup> can also be estimated via MLE: 1/&beta;<sub>ML</sub> = (1/N) &sum;(t<sub>n</sub> &minus; w<sub>ML</sub><sup>T</sup>&phi;(x<sub>n</sub>))&sup2;</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 10: REGULARIZATION ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--pink-bg);color:var(--pink);">10</div>
+    <h2>Regularized Least Squares</h2>
+  </div>
+
+  <div class="card">
+    <h3>Why Regularize?</h3>
+    <p>MLE can <strong>overfit</strong> when the model is complex (many basis functions) relative to the data. Regularization adds a penalty on the weights to keep them small.</p>
+
+    <div class="formula">
+      <div class="label">Regularized Error Function</div>
+      E(w) = (1/2) &sum;<sub>n=1</sub><sup>N</sup> (t<sub>n</sub> &minus; w<sup>T</sup>&phi;(x<sub>n</sub>))&sup2; + (&lambda;/2) ||w||<sub>q</sub><sup>q</sup>
+    </div>
+  </div>
+
+  <div class="compare-grid">
+    <div class="compare-card blue-card">
+      <h4>Ridge Regression (q = 2)</h4>
+      <p><strong>Penalty:</strong> &lambda;/2 &middot; ||w||&sup2; = &lambda;/2 &middot; &sum; w<sub>j</sub>&sup2;</p>
+      <div class="formula" style="margin-top:0.5rem;border-left-color:var(--blue);">
+        <div class="label">Closed-Form Solution</div>
+        w<sub>Ridge</sub> = (&lambda;I + &Phi;<sup>T</sup>&Phi;)<sup>&minus;1</sup> &Phi;<sup>T</sup> t
+      </div>
+      <ul>
+        <li>Shrinks all weights toward zero</li>
+        <li>Closed-form (just add &lambda;I)</li>
+        <li>Keeps all features (no sparsity)</li>
+        <li>Equivalent to Bayesian MAP with Gaussian prior</li>
+      </ul>
+    </div>
+    <div class="compare-card pink-card">
+      <h4>Lasso Regression (q = 1)</h4>
+      <p><strong>Penalty:</strong> &lambda; &middot; ||w||<sub>1</sub> = &lambda; &middot; &sum; |w<sub>j</sub>|</p>
+      <ul class="mt">
+        <li>Drives some weights <strong>exactly to zero</strong></li>
+        <li>No closed form (requires optimization)</li>
+        <li>Performs automatic <strong>feature selection</strong></li>
+        <li>Equivalent to MAP with Laplace prior</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Geometric Intuition</h3>
+    <div class="diagram">
+      <svg width="500" height="220" viewBox="0 0 500 220">
+        <!-- Ridge (L2) side -->
+        <text x="125" y="20" fill="#3b82f6" font-size="13" font-weight="700" text-anchor="middle">Ridge (L2)</text>
+
+        <!-- Circle constraint -->
+        <ellipse cx="125" cy="120" rx="50" ry="50" fill="rgba(59,130,246,0.08)" stroke="#3b82f6" stroke-width="1.5"/>
+        <!-- Contour ellipses -->
+        <ellipse cx="180" cy="75" rx="30" ry="55" fill="none" stroke="#888" stroke-width="1" stroke-dasharray="4,3" transform="rotate(30,180,75)"/>
+        <ellipse cx="180" cy="75" rx="50" ry="80" fill="none" stroke="#888" stroke-width="0.8" stroke-dasharray="4,3" transform="rotate(30,180,75)"/>
+        <!-- Solution point -->
+        <circle cx="155" cy="83" r="5" fill="#3b82f6"/>
+        <text x="163" y="78" fill="#3b82f6" font-size="10" font-weight="600">w*</text>
+
+        <!-- Axes -->
+        <line x1="50" y1="120" x2="200" y2="120" stroke="#444" stroke-width="1"/>
+        <line x1="125" y1="40" x2="125" y2="200" stroke="#444" stroke-width="1"/>
+        <text x="200" y="117" fill="#888" font-size="10">w<tspan baseline-shift="sub" font-size="8">1</tspan></text>
+        <text x="128" y="42" fill="#888" font-size="10">w<tspan baseline-shift="sub" font-size="8">2</tspan></text>
+        <text x="125" y="210" fill="#888" font-size="10" text-anchor="middle">Circle &rarr; no sparsity</text>
+
+        <!-- Lasso (L1) side -->
+        <text x="375" y="20" fill="#ec4899" font-size="13" font-weight="700" text-anchor="middle">Lasso (L1)</text>
+
+        <!-- Diamond constraint -->
+        <polygon points="375,70 425,120 375,170 325,120" fill="rgba(236,72,153,0.08)" stroke="#ec4899" stroke-width="1.5"/>
+        <!-- Contour ellipses -->
+        <ellipse cx="430" cy="75" rx="30" ry="55" fill="none" stroke="#888" stroke-width="1" stroke-dasharray="4,3" transform="rotate(30,430,75)"/>
+        <ellipse cx="430" cy="75" rx="50" ry="80" fill="none" stroke="#888" stroke-width="0.8" stroke-dasharray="4,3" transform="rotate(30,430,75)"/>
+        <!-- Solution point at corner -->
+        <circle cx="425" cy="120" r="5" fill="#ec4899"/>
+        <text x="433" y="118" fill="#ec4899" font-size="10" font-weight="600">w*</text>
+
+        <!-- Axes -->
+        <line x1="300" y1="120" x2="450" y2="120" stroke="#444" stroke-width="1"/>
+        <line x1="375" y1="40" x2="375" y2="200" stroke="#444" stroke-width="1"/>
+        <text x="450" y="117" fill="#888" font-size="10">w<tspan baseline-shift="sub" font-size="8">1</tspan></text>
+        <text x="378" y="42" fill="#888" font-size="10">w<tspan baseline-shift="sub" font-size="8">2</tspan></text>
+        <text x="375" y="210" fill="#888" font-size="10" text-anchor="middle">Diamond &rarr; sparsity at corners</text>
+      </svg>
+    </div>
+
+    <div class="takeaway">
+      <p><strong>Why corners?</strong> The diamond (L1) constraint has corners on the axes. The likelihood contours are more likely to first touch the constraint at a corner, where one weight is exactly 0. The circle (L2) has no corners, so the intersection is typically not on an axis.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 11: SEQUENTIAL LEARNING / SGD ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--cyan-bg);color:var(--cyan);">11</div>
+    <h2>Sequential Learning / SGD</h2>
+  </div>
+
+  <div class="card">
+    <h3>LMS (Least Mean Squares) Algorithm</h3>
+    <p>Instead of using all data at once (batch), update weights one data point at a time. This is <strong>stochastic gradient descent</strong> (SGD) applied to squared error:</p>
+
+    <div class="formula">
+      <div class="label">SGD Update Rule (LMS)</div>
+      w<sup>(new)</sup> = w<sup>(old)</sup> &minus; &eta; &nabla;E<sub>n</sub><br><br>
+      w<sup>(new)</sup> = w<sup>(old)</sup> + &eta; (t<sub>n</sub> &minus; w<sup>T</sup>&phi;(x<sub>n</sub>)) &phi;(x<sub>n</sub>)
+    </div>
+
+    <p class="mt">where &eta; is the <strong>learning rate</strong> and (t<sub>n</sub> &minus; w<sup>T</sup>&phi;(x<sub>n</sub>)) is the prediction error for sample n.</p>
+
+    <div class="compare-grid mt">
+      <div class="compare-card green-card">
+        <h4>Advantages of SGD</h4>
+        <ul>
+          <li>Memory efficient (one sample at a time)</li>
+          <li>Can handle streaming data</li>
+          <li>Implicit regularization from noise</li>
+          <li>Faster for very large datasets</li>
+        </ul>
+      </div>
+      <div class="compare-card red-card">
+        <h4>Disadvantages</h4>
+        <ul>
+          <li>Noisy updates (stochastic)</li>
+          <li>Requires tuning learning rate &eta;</li>
+          <li>May not converge to exact minimum</li>
+          <li>Order of data matters</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 12: BAYESIAN LINEAR REGRESSION ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--orange-bg);color:var(--orange);">12</div>
+    <h2>Bayesian Linear Regression</h2>
+  </div>
+
+  <div class="card">
+    <h3>The Bayesian Approach to Weights</h3>
+    <p>Instead of finding a single point estimate w<sub>ML</sub>, we maintain a full <strong>probability distribution</strong> over w. This naturally handles uncertainty and avoids overfitting.</p>
+
+    <div class="pipeline mt">
+      <div class="pipe-step" style="border-color:var(--orange);color:var(--orange);">Prior<br>p(w)</div>
+      <span class="pipe-arrow">&times;</span>
+      <div class="pipe-step" style="border-color:var(--blue);color:var(--blue);">Likelihood<br>p(t|w)</div>
+      <span class="pipe-arrow">&rarr;</span>
+      <div class="pipe-step" style="border-color:var(--green);color:var(--green);">Posterior<br>p(w|t)</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Prior Distribution</h3>
+    <p>We place a Gaussian prior on the weights:</p>
+
+    <div class="formula">
+      <div class="label">Prior</div>
+      p(w) = N(w | m<sub>0</sub>, S<sub>0</sub>)
+    </div>
+
+    <p class="mt">Common choice: m<sub>0</sub> = 0 and S<sub>0</sub> = &alpha;<sup>&minus;1</sup>I (isotropic prior), where &alpha; controls how tightly the weights are constrained around zero.</p>
+  </div>
+
+  <div class="card">
+    <h3>Posterior Distribution</h3>
+    <p>With Gaussian prior and Gaussian likelihood, the posterior is also Gaussian (conjugate prior):</p>
+
+    <div class="formula">
+      <div class="label">Posterior</div>
+      p(w|t) = N(w | m<sub>N</sub>, S<sub>N</sub>)
+    </div>
+
+    <div class="formula">
+      <div class="label">Posterior Covariance</div>
+      S<sub>N</sub><sup>&minus;1</sup> = S<sub>0</sub><sup>&minus;1</sup> + &beta; &Phi;<sup>T</sup>&Phi;
+    </div>
+
+    <div class="formula">
+      <div class="label">Posterior Mean</div>
+      m<sub>N</sub> = S<sub>N</sub> (S<sub>0</sub><sup>&minus;1</sup> m<sub>0</sub> + &beta; &Phi;<sup>T</sup> t)
+    </div>
+
+    <div class="takeaway">
+      <p><strong>Intuition:</strong> The posterior precision (S<sub>N</sub><sup>&minus;1</sup>) is the sum of the prior precision (S<sub>0</sub><sup>&minus;1</sup>) and the data precision (&beta;&Phi;<sup>T</sup>&Phi;). More data = more certain about w. The posterior mean is a <strong>precision-weighted average</strong> of the prior mean and the MLE.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>MAP Equivalence to Regularization</h3>
+    <p>The MAP estimate (mode of the posterior) with an isotropic Gaussian prior is equivalent to Ridge regression:</p>
+
+    <div class="formula">
+      <div class="label">MAP Estimate</div>
+      w<sub>MAP</sub> = argmax<sub>w</sub> p(w|t) = m<sub>N</sub><br><br>
+      With m<sub>0</sub> = 0, S<sub>0</sub> = &alpha;<sup>&minus;1</sup>I:<br>
+      w<sub>MAP</sub> = (&alpha;I + &beta;&Phi;<sup>T</sup>&Phi;)<sup>&minus;1</sup> &beta;&Phi;<sup>T</sup>t
+    </div>
+
+    <p class="mt">Compare to Ridge: w<sub>Ridge</sub> = (&lambda;I + &Phi;<sup>T</sup>&Phi;)<sup>&minus;1</sup>&Phi;<sup>T</sup>t. The regularization parameter &lambda; corresponds to <span class="hl">&lambda; = &alpha;/&beta;</span>.</p>
+
+    <div class="compare-grid mt">
+      <div class="compare-card orange-card">
+        <h4>Bayesian View</h4>
+        <p>Gaussian prior with precision &alpha; pulls weights toward zero. Higher &alpha; = stronger prior = more regularization.</p>
+      </div>
+      <div class="compare-card blue-card">
+        <h4>Frequentist View</h4>
+        <p>Ridge penalty &lambda;||w||&sup2; shrinks weights. Higher &lambda; = more regularization. Same math, different interpretation.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Sequential Bayesian Update</h3>
+    <p>A key advantage of the Bayesian approach: when new data arrives, the <strong>current posterior becomes the prior</strong> for the next update. No need to retrain from scratch.</p>
+
+    <div class="diagram">
+      <svg width="560" height="120" viewBox="0 0 560 120">
+        <rect x="10" y="30" width="100" height="50" rx="10" fill="none" stroke="#f59e0b" stroke-width="1.5"/>
+        <text x="60" y="52" fill="#f59e0b" font-size="11" font-weight="700" text-anchor="middle">Prior p(w)</text>
+        <text x="60" y="68" fill="#888" font-size="10" text-anchor="middle">N(m<tspan baseline-shift="sub" font-size="8">0</tspan>,S<tspan baseline-shift="sub" font-size="8">0</tspan>)</text>
+
+        <text x="130" y="58" fill="#6c63ff" font-size="16" font-weight="700">+</text>
+        <text x="145" y="58" fill="#888" font-size="11">data<tspan baseline-shift="sub" font-size="8">1</tspan></text>
+
+        <text x="185" y="58" fill="#888" font-size="16">&rarr;</text>
+
+        <rect x="200" y="30" width="100" height="50" rx="10" fill="none" stroke="#3b82f6" stroke-width="1.5"/>
+        <text x="250" y="52" fill="#3b82f6" font-size="11" font-weight="700" text-anchor="middle">Posterior<tspan baseline-shift="sub" font-size="8">1</tspan></text>
+        <text x="250" y="68" fill="#888" font-size="10" text-anchor="middle">N(m<tspan baseline-shift="sub" font-size="8">1</tspan>,S<tspan baseline-shift="sub" font-size="8">1</tspan>)</text>
+
+        <text x="320" y="58" fill="#6c63ff" font-size="16" font-weight="700">+</text>
+        <text x="335" y="58" fill="#888" font-size="11">data<tspan baseline-shift="sub" font-size="8">2</tspan></text>
+
+        <text x="375" y="58" fill="#888" font-size="16">&rarr;</text>
+
+        <rect x="390" y="30" width="100" height="50" rx="10" fill="none" stroke="#22c55e" stroke-width="1.5"/>
+        <text x="440" y="52" fill="#22c55e" font-size="11" font-weight="700" text-anchor="middle">Posterior<tspan baseline-shift="sub" font-size="8">2</tspan></text>
+        <text x="440" y="68" fill="#888" font-size="10" text-anchor="middle">N(m<tspan baseline-shift="sub" font-size="8">2</tspan>,S<tspan baseline-shift="sub" font-size="8">2</tspan>)</text>
+
+        <text x="505" y="58" fill="#888" font-size="16">&rarr; ...</text>
+
+        <!-- Arrow indicating today's posterior = tomorrow's prior -->
+        <path d="M250,85 Q250,105 340,105 Q430,105 440,85" fill="none" stroke="#ec4899" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arrowPink2)"/>
+        <defs><marker id="arrowPink2" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#ec4899"/></marker></defs>
+        <text x="340" y="118" fill="#ec4899" font-size="10" font-weight="600" text-anchor="middle">today's posterior = tomorrow's prior</text>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 13: PREDICTIVE DISTRIBUTION ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--green-bg);color:var(--green);">13</div>
+    <h2>Predictive Distribution</h2>
+  </div>
+
+  <div class="card">
+    <h3>Making Predictions with Uncertainty</h3>
+    <p>The Bayesian approach doesn't just give a point prediction; it gives a full <strong>distribution</strong> over the predicted value, capturing both noise and parameter uncertainty:</p>
+
+    <div class="formula">
+      <div class="label">Predictive Distribution</div>
+      p(t|x, data) = N(t | m<sub>N</sub><sup>T</sup>&phi;(x), &sigma;<sub>N</sub>&sup2;(x))
+    </div>
+
+    <div class="formula">
+      <div class="label">Predictive Mean</div>
+      E[t|x] = m<sub>N</sub><sup>T</sup>&phi;(x)
+    </div>
+
+    <div class="formula">
+      <div class="label">Predictive Variance</div>
+      &sigma;<sub>N</sub>&sup2;(x) = 1/&beta; + &phi;(x)<sup>T</sup> S<sub>N</sub> &phi;(x)
+    </div>
+
+    <div class="compare-grid mt">
+      <div class="compare-card blue-card">
+        <h4>1/&beta; (Data Noise)</h4>
+        <p>Irreducible noise in the observations. Present even with infinite data. This is the <strong>aleatoric</strong> uncertainty.</p>
+      </div>
+      <div class="compare-card orange-card">
+        <h4>&phi;(x)<sup>T</sup>S<sub>N</sub>&phi;(x) (Model Uncertainty)</h4>
+        <p>Uncertainty from limited data about w. Shrinks as N &rarr; &infin;. This is the <strong>epistemic</strong> uncertainty. Depends on x!</p>
+      </div>
+    </div>
+
+    <div class="diagram">
+      <svg width="560" height="220" viewBox="0 0 560 220">
+        <!-- Axes -->
+        <line x1="40" y1="180" x2="520" y2="180" stroke="#444" stroke-width="1.5"/>
+        <line x1="40" y1="180" x2="40" y2="20" stroke="#444" stroke-width="1.5"/>
+        <text x="530" y="185" fill="#888" font-size="12">x</text>
+        <text x="25" y="15" fill="#888" font-size="12">t</text>
+
+        <!-- True function -->
+        <path d="M60,140 Q150,60 280,100 Q400,140 520,80" fill="none" stroke="#22c55e" stroke-width="2"/>
+        <text x="480" y="70" fill="#22c55e" font-size="11" font-weight="600">true f(x)</text>
+
+        <!-- Predictive mean -->
+        <path d="M60,145 Q150,65 280,105 Q400,145 520,85" fill="none" stroke="#6c63ff" stroke-width="2" stroke-dasharray="6,3"/>
+        <text x="480" y="95" fill="#6c63ff" font-size="11" font-weight="600">m_N^T &phi;(x)</text>
+
+        <!-- Confidence band (wider away from data) -->
+        <path d="M60,120 Q150,30 280,75 Q400,115 520,45" fill="none" stroke="rgba(108,99,255,0.3)" stroke-width="1"/>
+        <path d="M60,170 Q150,100 280,135 Q400,175 520,125" fill="none" stroke="rgba(108,99,255,0.3)" stroke-width="1"/>
+
+        <!-- Shaded region -->
+        <path d="M60,120 Q150,30 280,75 Q400,115 520,45 L520,125 Q400,175 280,135 Q150,100 60,170 Z" fill="rgba(108,99,255,0.07)"/>
+
+        <!-- Data points -->
+        <circle cx="100" cy="135" r="4" fill="#f59e0b"/>
+        <circle cx="160" cy="80" r="4" fill="#f59e0b"/>
+        <circle cx="220" cy="95" r="4" fill="#f59e0b"/>
+        <circle cx="300" cy="115" r="4" fill="#f59e0b"/>
+        <circle cx="380" cy="140" r="4" fill="#f59e0b"/>
+
+        <!-- Labels -->
+        <text x="320" y="55" fill="rgba(108,99,255,0.6)" font-size="10">wider = more uncertainty</text>
+        <text x="140" y="170" fill="rgba(108,99,255,0.6)" font-size="10">narrower near data</text>
+      </svg>
+    </div>
+
+    <div class="takeaway">
+      <p><strong>Key insight:</strong> The predictive variance is <strong>input-dependent</strong>. Near observed data, the model is confident (small &sigma;<sub>N</sub>&sup2;). Far from data, uncertainty grows. This is a major advantage over MLE, which gives no uncertainty estimate.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 14: EQUIVALENT KERNEL ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--pink-bg);color:var(--pink);">14</div>
+    <h2>Equivalent Kernel</h2>
+  </div>
+
+  <div class="card">
+    <h3>Prediction as Weighted Average</h3>
+    <p>The Bayesian predictive mean can be rewritten as a <strong>weighted average</strong> of training targets:</p>
+
+    <div class="formula">
+      <div class="label">Predictive Mean via Equivalent Kernel</div>
+      y(x) = m<sub>N</sub><sup>T</sup>&phi;(x) = &sum;<sub>n=1</sub><sup>N</sup> k(x, x<sub>n</sub>) t<sub>n</sub>
+    </div>
+
+    <div class="formula">
+      <div class="label">Equivalent Kernel</div>
+      k(x, x') = &beta; &phi;(x)<sup>T</sup> S<sub>N</sub> &phi;(x')
+    </div>
+
+    <div class="compare-grid mt">
+      <div class="compare-card pink-card">
+        <h4>Interpretation</h4>
+        <ul>
+          <li>k(x, x<sub>n</sub>) is the weight given to training point n when predicting at x</li>
+          <li>Points close to x (in feature space) get larger weights</li>
+          <li>The kernel is localized: distant points have little influence</li>
+          <li>Weights sum to approximately 1: &sum;<sub>n</sub> k(x, x<sub>n</sub>) &asymp; 1</li>
+        </ul>
+      </div>
+      <div class="compare-card cyan-card">
+        <h4>Properties</h4>
+        <ul>
+          <li>Connects parametric (basis function) and non-parametric (kernel) models</li>
+          <li>Shape depends on the choice of basis functions</li>
+          <li>Not a fixed kernel &mdash; depends on the data through S<sub>N</sub></li>
+          <li>Gaussian basis functions &rarr; approximately Gaussian kernel</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 15: WORKED EXERCISES (LECTURE 7) ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:rgba(108,99,255,0.12);color:var(--accent);">15</div>
+    <h2>Worked Exercises &mdash; Bayesian Linear Regression</h2>
+  </div>
+
+  <div class="card" style="border-color:var(--accent);border-width:2px;">
+    <h3 style="color:var(--accent-light);">Exercise 1: Design Matrix Construction</h3>
+    <p>Given data points x = {1, 2, 3} and polynomial basis functions &phi;<sub>0</sub>(x) = 1, &phi;<sub>1</sub>(x) = x, &phi;<sub>2</sub>(x) = x&sup2;. Write the design matrix &Phi;.</p>
+
+    <details style="margin:0.75rem 0;">
+      <summary style="cursor:pointer;color:var(--accent-light);font-weight:600;font-size:0.9rem;">Show Solution</summary>
+      <div class="formula" style="margin-top:0.75rem;">
+        <div class="label">Design Matrix &Phi; (3 &times; 3)</div>
+        &Phi; = | 1  1  1 |<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| 1  2  4 |<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| 1  3  9 |<br><br>
+        Row 1: &phi;(x<sub>1</sub>=1) = (1, 1, 1)<br>
+        Row 2: &phi;(x<sub>2</sub>=2) = (1, 2, 4)<br>
+        Row 3: &phi;(x<sub>3</sub>=3) = (1, 3, 9)
+      </div>
+    </details>
+  </div>
+
+  <div class="card" style="border-color:var(--accent);border-width:2px;">
+    <h3 style="color:var(--accent-light);">Exercise 2: Sequential Bayesian Learning</h3>
+    <p>Scalar case (M=1, single weight w). Prior: p(w) = N(0, 1). First observation: x<sub>1</sub> = 1, t<sub>1</sub> = 2, &beta; = 1. Compute the posterior after this observation.</p>
+
+    <details style="margin:0.75rem 0;">
+      <summary style="cursor:pointer;color:var(--accent-light);font-weight:600;font-size:0.9rem;">Show Solution</summary>
+      <div style="margin-top:0.75rem;">
+        <p style="font-size:0.9rem;color:var(--text-muted);">With scalar w and single basis function &phi;(x) = x:</p>
+        <div class="formula" style="margin-top:0.5rem;">
+          <div class="label">Step 1: Prior Parameters</div>
+          m<sub>0</sub> = 0, S<sub>0</sub> = 1, S<sub>0</sub><sup>&minus;1</sup> = 1
+        </div>
+        <div class="formula">
+          <div class="label">Step 2: Posterior Precision</div>
+          S<sub>1</sub><sup>&minus;1</sup> = S<sub>0</sub><sup>&minus;1</sup> + &beta; &phi;(x<sub>1</sub>)&sup2; = 1 + 1 &times; 1&sup2; = 2<br>
+          S<sub>1</sub> = 1/2 = <strong>0.5</strong>
+        </div>
+        <div class="formula">
+          <div class="label">Step 3: Posterior Mean</div>
+          m<sub>1</sub> = S<sub>1</sub>(S<sub>0</sub><sup>&minus;1</sup> m<sub>0</sub> + &beta; &phi;(x<sub>1</sub>) t<sub>1</sub>)<br>
+          = 0.5 &times; (1 &times; 0 + 1 &times; 1 &times; 2) = 0.5 &times; 2 = <strong>1.0</strong>
+        </div>
+        <div class="formula">
+          <div class="label">Result</div>
+          p(w|t<sub>1</sub>) = N(1.0, 0.5)
+        </div>
+        <p style="font-size:0.88rem;color:var(--text-muted);">The posterior mean has shifted from 0 toward the data (t=2 at x=1 suggests w&asymp;2), but is pulled back by the prior. The variance has shrunk from 1 to 0.5 (more certain after seeing data).</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="card" style="border-color:var(--accent);border-width:2px;">
+    <h3 style="color:var(--accent-light);">Exercise 3: Predictive Distribution</h3>
+    <p>Continuing from Exercise 2: posterior p(w|t<sub>1</sub>) = N(1.0, 0.5), &beta; = 1. What is the predictive distribution for a new test point x* = 2?</p>
+
+    <details style="margin:0.75rem 0;">
+      <summary style="cursor:pointer;color:var(--accent-light);font-weight:600;font-size:0.9rem;">Show Solution</summary>
+      <div style="margin-top:0.75rem;">
+        <div class="formula" style="margin-top:0.5rem;">
+          <div class="label">Predictive Mean</div>
+          E[t|x*] = m<sub>N</sub><sup>T</sup> &phi;(x*) = 1.0 &times; 2 = <strong>2.0</strong>
+        </div>
+        <div class="formula">
+          <div class="label">Predictive Variance</div>
+          &sigma;<sub>N</sub>&sup2;(x*) = 1/&beta; + &phi;(x*)<sup>T</sup> S<sub>N</sub> &phi;(x*)<br>
+          = 1/1 + 2 &times; 0.5 &times; 2 = 1 + 2 = <strong>3.0</strong>
+        </div>
+        <div class="formula">
+          <div class="label">Result</div>
+          p(t|x*=2, data) = N(2.0, 3.0)
+        </div>
+        <p style="font-size:0.88rem;color:var(--text-muted);">The predictive variance (3.0) is larger than the noise variance (1/&beta; = 1) because we also have uncertainty in w. Note that x*=2 is further from the training data at x=1, so the epistemic component is larger.</p>
+      </div>
+    </details>
+  </div>
+</div>
+
+<!-- ════════════════ SECTION 16: EXAM CHEAT SHEET ════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num" style="background:var(--orange-bg);color:var(--orange);">&#9733;</div>
+    <h2>Lectures 6 &amp; 7 &mdash; Exam Cheat Sheet</h2>
+  </div>
+
+  <div class="card" style="border-color:var(--orange);">
+    <h3 style="color:var(--orange);">All Key Formulas</h3>
+    <table>
+      <thead><tr><th>Topic</th><th>Formula</th></tr></thead>
+      <tbody>
+        <tr><td><strong>MAP decision</strong></td><td>k&#770; = argmax<sub>k</sub> p(C<sub>k</sub>|x)</td></tr>
+        <tr><td><strong>Expected loss</strong></td><td>E[L]<sub>j</sub> = &sum;<sub>k</sub> L<sub>kj</sub> p(C<sub>k</sub>|x)</td></tr>
+        <tr><td><strong>Reject option</strong></td><td>Reject if max<sub>k</sub> p(C<sub>k</sub>|x) &le; &theta;</td></tr>
+        <tr><td><strong>Optimal regression (L2)</strong></td><td>y*(x) = E[t|x]</td></tr>
+        <tr><td><strong>Bias-variance decomp.</strong></td><td>E[L] = (Bias)&sup2; + Variance + Noise</td></tr>
+        <tr><td><strong>Linear model</strong></td><td>y(x,w) = w<sup>T</sup>&phi;(x)</td></tr>
+        <tr><td><strong>MLE weights</strong></td><td>w<sub>ML</sub> = (&Phi;<sup>T</sup>&Phi;)<sup>&minus;1</sup>&Phi;<sup>T</sup>t</td></tr>
+        <tr><td><strong>Ridge weights</strong></td><td>w<sub>Ridge</sub> = (&lambda;I + &Phi;<sup>T</sup>&Phi;)<sup>&minus;1</sup>&Phi;<sup>T</sup>t</td></tr>
+        <tr><td><strong>SGD update</strong></td><td>w<sup>new</sup> = w<sup>old</sup> + &eta;(t<sub>n</sub> &minus; w<sup>T</sup>&phi;<sub>n</sub>)&phi;<sub>n</sub></td></tr>
+        <tr><td><strong>Posterior covariance</strong></td><td>S<sub>N</sub><sup>&minus;1</sup> = S<sub>0</sub><sup>&minus;1</sup> + &beta;&Phi;<sup>T</sup>&Phi;</td></tr>
+        <tr><td><strong>Posterior mean</strong></td><td>m<sub>N</sub> = S<sub>N</sub>(S<sub>0</sub><sup>&minus;1</sup>m<sub>0</sub> + &beta;&Phi;<sup>T</sup>t)</td></tr>
+        <tr><td><strong>Predictive mean</strong></td><td>E[t|x] = m<sub>N</sub><sup>T</sup>&phi;(x)</td></tr>
+        <tr><td><strong>Predictive variance</strong></td><td>&sigma;<sub>N</sub>&sup2;(x) = 1/&beta; + &phi;(x)<sup>T</sup>S<sub>N</sub>&phi;(x)</td></tr>
+        <tr><td><strong>Equivalent kernel</strong></td><td>k(x,x') = &beta;&phi;(x)<sup>T</sup>S<sub>N</sub>&phi;(x')</td></tr>
+        <tr><td><strong>MAP = Ridge with</strong></td><td>&lambda; = &alpha;/&beta;</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card" style="border-color:var(--accent);">
+    <h3 style="color:var(--accent-light);">Must-Know Definitions</h3>
+    <table>
+      <thead><tr><th>Term</th><th>Definition</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Decision theory</strong></td><td>Framework for making optimal predictions/actions under uncertainty by combining inference with loss functions.</td></tr>
+        <tr><td><strong>Loss matrix</strong></td><td>Table L<sub>kj</sub> encoding the cost of deciding class j when truth is class k.</td></tr>
+        <tr><td><strong>Reject option</strong></td><td>Abstaining from a decision when posterior confidence is below threshold &theta;.</td></tr>
+        <tr><td><strong>Generative model</strong></td><td>Models the joint p(x,C<sub>k</sub>) = p(x|C<sub>k</sub>)p(C<sub>k</sub>), then derives posterior via Bayes' rule.</td></tr>
+        <tr><td><strong>Discriminative model</strong></td><td>Directly models the posterior p(C<sub>k</sub>|x) without modeling the data distribution.</td></tr>
+        <tr><td><strong>Basis function</strong></td><td>Nonlinear transformation &phi;(x) applied to inputs, enabling nonlinear modeling with linear-in-parameters models.</td></tr>
+        <tr><td><strong>Design matrix</strong></td><td>Matrix &Phi; with &Phi;<sub>nj</sub> = &phi;<sub>j</sub>(x<sub>n</sub>), stacking all basis function evaluations for all data points.</td></tr>
+        <tr><td><strong>Ridge regression</strong></td><td>L2-regularized least squares. Shrinks all weights, equivalent to Gaussian prior MAP.</td></tr>
+        <tr><td><strong>Lasso regression</strong></td><td>L1-regularized least squares. Drives weights to zero (sparsity), equivalent to Laplace prior MAP.</td></tr>
+        <tr><td><strong>Bayesian posterior</strong></td><td>Distribution p(w|data) combining prior beliefs with data evidence. Gaussian prior + Gaussian likelihood = Gaussian posterior.</td></tr>
+        <tr><td><strong>Predictive distribution</strong></td><td>p(t|x,data) integrating over parameter uncertainty. Gives both prediction and confidence interval.</td></tr>
+        <tr><td><strong>Equivalent kernel</strong></td><td>Function k(x,x') showing how training targets are weighted to form the predictive mean at x.</td></tr>
+        <tr><td><strong>Epistemic uncertainty</strong></td><td>Model uncertainty from limited data, captured by &phi;<sup>T</sup>S<sub>N</sub>&phi;. Reducible with more data.</td></tr>
+        <tr><td><strong>Aleatoric uncertainty</strong></td><td>Irreducible data noise 1/&beta;. Cannot be reduced by collecting more data.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card" style="border-color:var(--accent);">
+    <h3 style="color:var(--accent-light);">Common Exam Traps</h3>
+    <div class="three-grid mt">
+      <div class="compare-card red-card">
+        <h4>Trap 1</h4>
+        <p>"MAP always picks the most likely class" &mdash; Only true with 0/1 loss! With asymmetric loss, MAP can be suboptimal. Always check the loss matrix.</p>
+      </div>
+      <div class="compare-card red-card">
+        <h4>Trap 2</h4>
+        <p>"More basis functions = better" &mdash; No! More basis functions without regularization leads to overfitting. MLE with M > N is ill-posed.</p>
+      </div>
+      <div class="compare-card red-card">
+        <h4>Trap 3</h4>
+        <p>"Bayesian = no overfitting" &mdash; Bayesian methods are more resistant but not immune. Choosing bad priors or bad model structure can still fail.</p>
+      </div>
+    </div>
+    <div class="three-grid">
+      <div class="compare-card red-card">
+        <h4>Trap 4</h4>
+        <p>"Ridge and Lasso do the same thing" &mdash; No! Ridge shrinks all weights; Lasso sets some exactly to zero. This matters for feature selection.</p>
+      </div>
+      <div class="compare-card red-card">
+        <h4>Trap 5</h4>
+        <p>"Predictive variance is constant" &mdash; No! The epistemic component &phi;<sup>T</sup>S<sub>N</sub>&phi; depends on x. Uncertainty is larger far from training data.</p>
+      </div>
+      <div class="compare-card red-card">
+        <h4>Trap 6</h4>
+        <p>"Sequential Bayesian = SGD" &mdash; They are different! Sequential Bayesian maintains a full posterior distribution; SGD maintains only a point estimate.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="border-color:var(--green);">
+    <h3 style="color:var(--green);">Practice Problems</h3>
+
+    <div style="margin-top:1rem;">
+      <p><strong>Q1:</strong> For three classes with posteriors p(C<sub>1</sub>|x)=0.6, p(C<sub>2</sub>|x)=0.3, p(C<sub>3</sub>|x)=0.1, and reject threshold &theta;=0.7, what is the decision?</p>
+      <details style="margin:0.5rem 0 1rem 0;">
+        <summary style="cursor:pointer;color:var(--accent-light);font-weight:600;font-size:0.9rem;">Show Answer</summary>
+        <p style="font-size:0.88rem;color:var(--text-muted);margin-top:0.5rem;">max<sub>k</sub> p(C<sub>k</sub>|x) = 0.6. Since 0.6 &le; &theta; = 0.7, we <strong>reject</strong> (abstain). Even though C<sub>1</sub> is most likely, the confidence is below the threshold.</p>
+      </details>
+
+      <p><strong>Q2:</strong> Given &Phi; = [[1,1],[1,2],[1,3]] and t = [1, 2, 4]<sup>T</sup>, compute w<sub>ML</sub>.</p>
+      <details style="margin:0.5rem 0 1rem 0;">
+        <summary style="cursor:pointer;color:var(--accent-light);font-weight:600;font-size:0.9rem;">Show Answer</summary>
+        <div class="formula" style="margin-top:0.5rem;">
+          <div class="label">Step by Step</div>
+          &Phi;<sup>T</sup>&Phi; = [[3, 6],[6, 14]]<br>
+          &Phi;<sup>T</sup>t = [7, 17]<sup>T</sup><br>
+          (&Phi;<sup>T</sup>&Phi;)<sup>&minus;1</sup> = (1/6)[[14, &minus;6],[&minus;6, 3]]<br>
+          w<sub>ML</sub> = (1/6)[[14,&minus;6],[&minus;6,3]] [7,17]<sup>T</sup><br>
+          = (1/6)[(98&minus;102), (&minus;42+51)]<sup>T</sup><br>
+          = (1/6)[&minus;4, 9]<sup>T</sup> = [&minus;2/3, 3/2]<sup>T</sup><br>
+          <strong>w<sub>ML</sub> = (&minus;0.667, 1.5)</strong>
+        </div>
+      </details>
+
+      <p><strong>Q3:</strong> Explain why the Bayesian predictive variance is larger at x*=10 than at x*=2 when training data covers x &isin; [0, 5].</p>
+      <details style="margin:0.5rem 0 1rem 0;">
+        <summary style="cursor:pointer;color:var(--accent-light);font-weight:600;font-size:0.9rem;">Show Answer</summary>
+        <p style="font-size:0.88rem;color:var(--text-muted);margin-top:0.5rem;">The predictive variance is &sigma;&sup2;(x) = 1/&beta; + &phi;(x)<sup>T</sup>S<sub>N</sub>&phi;(x). The first term is constant (noise). The second term (epistemic uncertainty) depends on x through the basis functions. At x*=10, the model is extrapolating far beyond the training range [0,5], so the basis function values &phi;(10) are in a region where the posterior has little information, making &phi;(10)<sup>T</sup>S<sub>N</sub>&phi;(10) large. At x*=2, we are interpolating within the training range, so S<sub>N</sub> has been well-informed by data and the epistemic term is small.</p>
+      </details>
+
+      <p><strong>Q4:</strong> Write the design matrix for data points x = {&minus;1, 0, 1} with Gaussian basis functions centered at &mu;<sub>1</sub> = &minus;1, &mu;<sub>2</sub> = 0, &mu;<sub>3</sub> = 1 with s = 1, plus a bias term.</p>
+      <details style="margin:0.5rem 0 1rem 0;">
+        <summary style="cursor:pointer;color:var(--accent-light);font-weight:600;font-size:0.9rem;">Show Answer</summary>
+        <div class="formula" style="margin-top:0.5rem;">
+          <div class="label">&phi;<sub>j</sub>(x) = exp(&minus;(x&minus;&mu;<sub>j</sub>)&sup2;/2), &phi;<sub>0</sub>(x) = 1</div>
+          &Phi; = | 1   1.000   0.607   0.135 |<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| 1   0.607   1.000   0.607 |<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| 1   0.135   0.607   1.000 |<br><br>
+          Row 1 (x=&minus;1): [1, e<sup>0</sup>=1, e<sup>&minus;0.5</sup>=0.607, e<sup>&minus;2</sup>=0.135]<br>
+          Row 2 (x=0): [1, e<sup>&minus;0.5</sup>=0.607, e<sup>0</sup>=1, e<sup>&minus;0.5</sup>=0.607]<br>
+          Row 3 (x=1): [1, e<sup>&minus;2</sup>=0.135, e<sup>&minus;0.5</sup>=0.607, e<sup>0</sup>=1]
+        </div>
+      </details>
+    </div>
+  </div>
+</div>
+
+<footer>
+  EBA3530 Machine Learning &middot; Lectures 6 &amp; 7 Summary &middot; BI Norwegian Business School &middot; Spring 2026<br>
+  Decision Theory &amp; Bayesian Linear Regression &mdash; covers all lecture content + exam patterns from 2023&ndash;2025
+</footer>
+
+</body>
+</html>
